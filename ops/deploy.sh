@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+target=/home/redcervecera/public_html
+test -f "$target/index.php"
+test -f "$repo/site/index.html"
+# Keep the legacy application's directories, PHP entry point and rewrite rules.
+cp -a "$repo/site/assets" "$target/"
+cp "$repo/site/styles.css" "$repo/site/layout.css" "$repo/site/app.js" "$target/"
+cp "$repo/site/robots.txt" "$target/robots.txt"
+mkdir -p "$target/tienda"
+cp "$repo/site/tienda/index.php" "$repo/site/tienda/.htaccess" "$target/tienda/"
+for folder in css fonts images js libraries libs storage svgs; do
+  if [ -d "$target/$folder" ] && [ ! -e "$target/tienda/$folder" ]; then
+    ln -s "../$folder" "$target/tienda/$folder"
+  fi
+done
+if ! grep -q '^# Red Cervecera landing' "$target/.htaccess"; then
+  { printf '# Red Cervecera landing\nDirectoryIndex index.html index.php\n'; cat "$target/.htaccess"; } > "$target/.htaccess.landing-new"
+  mv "$target/.htaccess.landing-new" "$target/.htaccess"
+fi
+# Publish the entry point last so assets are ready before switching the home page.
+cp "$repo/site/index.html" "$target/index.html.next"
+mv "$target/index.html.next" "$target/index.html"
+git -C "$repo" rev-parse HEAD > "$repo/.deployed-commit"
+printf 'Published commit %s\n' "$(cat "$repo/.deployed-commit")"

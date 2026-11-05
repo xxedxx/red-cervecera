@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/bash /home/redcervecera/repositories/red-cervecera/ops/deploy.sh

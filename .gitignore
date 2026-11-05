@@ -1,0 +1,7 @@
+.env
+.env.*
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+.DS_Store

@@ -1,0 +1,74 @@
+const menuButton=document.querySelector('.menu-button');
+const navigation=document.querySelector('#navigation');
+menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');navigation.classList.toggle('open',open)});
+navigation.addEventListener('click',event=>{if(event.target.closest('a')){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Abrir menú');navigation.classList.remove('open')}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navigation.classList.contains('open')){menuButton.click();menuButton.focus()}});
+const local=document.querySelector('#local'), date=document.querySelector('#date'), status=document.querySelector('#booking-status');
+function limaDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+date.min=limaDate();
+document.querySelectorAll('.venue-reserve').forEach(link=>link.addEventListener('click',()=>{local.value=link.dataset.venue;status.hidden=true}));
+function inquiryUrl(){const parts=date.value.split('-');const dateText=`${parts[2]}/${parts[1]}/${parts[0]}`;const people=document.querySelector('#people').value;const guests=people==='1'?'1 persona':`${people} personas`;const occasion=document.querySelector('#occasion').value;const notes=document.querySelector('#booking-notes').value.trim();const name=document.querySelector('#guest-name').value.trim();let message=`Hola, equipo de Red Cervecera. Soy ${name}. Me gustaría consultar una reserva en ${local.value} para ${guests}. Motivo: ${occasion}. Fecha: ${dateText}, a las ${document.querySelector('#time').value}.`;if(notes)message+=` Detalles: ${notes}`;message+=' ¿Podrían confirmar disponibilidad y ayudarme a coordinar? Gracias.';return `https://wa.me/51946221482?text=${encodeURIComponent(message)}`}
+document.querySelectorAll('[data-occasion]').forEach(link=>link.addEventListener('click',()=>{document.querySelector('#occasion').value=link.dataset.occasion;status.hidden=true}));
+date.addEventListener('input',()=>date.setCustomValidity(''));
+document.querySelector('#booking-form').addEventListener('submit',event=>{event.preventDefault();date.min=limaDate();if(date.value<date.min){date.setCustomValidity('Elige hoy o una fecha futura.');date.reportValidity();return}const url=inquiryUrl();window.open(url,'_blank','noopener,noreferrer');status.replaceChildren(document.createTextNode('Tu solicitud está lista. '));const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Continuar en WhatsApp';status.append(link);status.hidden=false;});
+
+// Continuous beer marquee with one duplicate set for a seamless wrap.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+(()=>{
+ const viewport=document.querySelector('.beer-window'),track=document.querySelector('#beer-track'),originals=[...track.children];
+ originals.forEach(slide=>{const clone=slide.cloneNode(true);clone.classList.add('marquee-copy');clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(clone)});
+ let distance=0,offset=0,last=0,frame=0,visible=false,hover=false,focused=false;
+ const measure=()=>{distance=track.children[originals.length].offsetLeft-originals[0].offsetLeft;if(distance>0)offset%=distance};
+ function animate(time){frame=0;if(!visible||hover||focused||document.hidden||reducedMotion.matches){last=0;return}if(last&&distance>0)offset=(offset+Math.min(time-last,80)*.026)%distance;last=time;track.style.transform=`translate3d(${-offset}px,0,0)`;frame=requestAnimationFrame(animate)}
+ function sync(){cancelAnimationFrame(frame);frame=0;last=0;if(reducedMotion.matches||focused){track.style.transform='none';offset=0}if(visible&&!hover&&!focused&&!document.hidden&&!reducedMotion.matches)frame=requestAnimationFrame(animate)}
+ viewport.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync()}});viewport.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;sync()}});
+ viewport.addEventListener('focusin',()=>{focused=true;viewport.classList.add('is-browsing');sync()});viewport.addEventListener('focusout',()=>setTimeout(()=>{if(!viewport.contains(document.activeElement)){focused=false;viewport.classList.remove('is-browsing');viewport.scrollLeft=0;sync()}},0));
+ new ResizeObserver(measure).observe(viewport);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1}).observe(viewport);document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',()=>{viewport.scrollLeft=0;measure();sync()});measure();sync();
+})();
+// Keep the mobile reservation shortcut out of the hero and booking form.
+const mobileReservation=document.querySelector('.mobile-reserve');
+let heroVisible=true,bookingVisible=false;
+const reservationObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.target.matches('.hero'))heroVisible=entry.isIntersecting;else bookingVisible=entry.isIntersecting}mobileReservation.classList.toggle('visible',!heroVisible&&!bookingVisible)},{threshold:0});
+reservationObserver.observe(document.querySelector('.hero'));reservationObserver.observe(document.querySelector('#reservas'));
+
+// Venue photographs stay associated with their real location.
+const venueGalleries={
+ barranco:[{src:'locales/barranco-musica.jpg',alt:'Músicos y clientes en Red Cervecera Barranco',caption:'Barranco · Música y encuentros en el local'},{src:'locales/barranco-ambiente.jpg',alt:'Ambiente del local de Red Cervecera Barranco',caption:'Barranco · Una mesa para compartir'}],
+ miraflores:[{src:'locales/miraflores-barra.jpg',alt:'Barra y grifos de cerveza de Red Cervecera Miraflores',caption:'Miraflores · Nuestra barra'}]
+};
+const photoDialog=document.querySelector('.photo-dialog'),photoStage=document.querySelector('.photo-dialog-stage'),fullPhoto=document.querySelector('.photo-full'),photoCaption=document.querySelector('.photo-caption'),photoTitle=document.querySelector('#photo-dialog-title');
+const previousPhoto=document.querySelector('.photo-previous'),nextPhoto=document.querySelector('.photo-next');
+let activeGallery=[],photoIndex=0,photoOpener=null,previousBodyOverflow='';
+function renderVenuePhoto(){const photo=activeGallery[photoIndex];fullPhoto.src='/assets/'+photo.src;fullPhoto.alt=photo.alt;photoCaption.textContent=`${photo.caption} · ${photoIndex+1} / ${activeGallery.length}`;previousPhoto.hidden=nextPhoto.hidden=activeGallery.length<2;photoStage.classList.toggle('single',activeGallery.length<2)}
+function changeVenuePhoto(step){photoIndex=(photoIndex+step+activeGallery.length)%activeGallery.length;renderVenuePhoto()}
+document.querySelectorAll('.venue-photo-button').forEach(button=>button.addEventListener('click',()=>{const venue=button.dataset.gallery;activeGallery=venueGalleries[venue];photoIndex=0;photoOpener=button;photoTitle.textContent='Red Cervecera '+(venue==='barranco'?'Barranco':'Miraflores');renderVenuePhoto();previousBodyOverflow=document.body.style.overflow;document.body.style.overflow='hidden';photoDialog.showModal()}));
+document.querySelector('.photo-close').addEventListener('click',()=>photoDialog.close());
+previousPhoto.addEventListener('click',()=>changeVenuePhoto(-1));nextPhoto.addEventListener('click',()=>changeVenuePhoto(1));
+photoDialog.addEventListener('keydown',event=>{if(activeGallery.length<2)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();changeVenuePhoto(event.key==='ArrowRight'?1:-1)}});
+photoDialog.addEventListener('click',event=>{if(event.target!==photoDialog)return;const rect=photoDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)photoDialog.close()});
+photoDialog.addEventListener('close',()=>{document.body.style.overflow=previousBodyOverflow;photoOpener?.focus({preventScroll:true})});
+
+// Google review rail resumes automatically after manual navigation.
+(()=>{
+ const section=document.querySelector('.reviews'),track=document.querySelector('#review-track'),cards=[...track.children],prev=document.querySelector('.review-prev'),next=document.querySelector('.review-next'),position=document.querySelector('#review-position');
+ let visible=false,hovered=false,interacting=false,timer;
+ const step=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap);
+ function update(){const first=Math.round(track.scrollLeft/step()),count=Math.max(1,Math.round(track.clientWidth/step()));position.textContent=`${first+1}–${Math.min(8,first+count)}`;prev.disabled=track.scrollLeft<3;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-3}
+ function schedule(){clearTimeout(timer);const active=visible&&!hovered&&!interacting&&!document.hidden&&!reducedMotion.matches&&!track.contains(document.activeElement);section.dataset.autoplay=active?'playing':'idle';if(!active)return;timer=setTimeout(()=>{track.scrollTo({left:track.scrollLeft>=track.scrollWidth-track.clientWidth-3?0:track.scrollLeft+step(),behavior:'smooth'});schedule()},6000)}
+ function move(n){track.scrollBy({left:n*step(),behavior:reducedMotion.matches?'instant':'smooth'});schedule()}
+ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}});track.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule()}});
+ track.addEventListener('focusin',schedule);track.addEventListener('focusout',()=>setTimeout(schedule,0));track.addEventListener('pointerdown',()=>{interacting=true;schedule()});window.addEventListener('pointerup',()=>{if(interacting){interacting=false;schedule()}});track.addEventListener('pointercancel',()=>{interacting=false;schedule()});
+ track.addEventListener('scroll',update,{passive:true});track.addEventListener('wheel',schedule,{passive:true});
+ track.addEventListener('keydown',e=>{if(e.target!==track)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();if(e.key==='Home'||e.key==='End')track.scrollTo({left:e.key==='Home'?0:track.scrollWidth,behavior:reducedMotion.matches?'instant':'smooth'});else move(e.key==='ArrowRight'?1:-1)}});
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.2}).observe(track);new ResizeObserver(update).observe(track);document.addEventListener('visibilitychange',schedule);reducedMotion.addEventListener('change',schedule);update();schedule();
+})();
+
+// Edited footage from the two supplied reels; responsive video and static fallback.
+(()=>{
+ const hero=document.querySelector('.hero'),video=document.querySelector('.hero-video');
+ const connection=navigator.connection,portrait=matchMedia('(max-width:1000px)');let visible=true,failed=false;
+ function sync(){const allowed=!reducedMotion.matches&&!connection?.saveData&&!failed;if(allowed&&visible&&!document.hidden){const source=portrait.matches?video.dataset.mobileSrc:video.dataset.src;if(video.getAttribute('src')!==source){video.classList.remove('is-playing');video.poster='/assets/hero-reels-'+(portrait.matches?'mobile':'triptych')+'-poster.jpg';video.src=source;video.load()}video.play().catch(()=>{video.classList.remove('is-playing')})}else{video.pause();if(!allowed)video.classList.remove('is-playing')}}
+ video.addEventListener('playing',()=>video.classList.add('is-playing'));video.addEventListener('error',()=>{failed=true;sync()});
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.05}).observe(hero);document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',sync);connection?.addEventListener('change',sync);portrait.addEventListener('change',sync);sync();
+})();
