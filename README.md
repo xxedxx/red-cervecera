@@ -27,3 +27,9 @@ La migración del 4 de noviembre de 2026 conserva:
 El archivo comprimido fue leído íntegramente y la exportación SQL comprimida se validó antes de publicar. `/old` tiene permisos 700, archivos 600 y una regla `Require all denied`; no está disponible para descarga pública. Los archivos originales de la aplicación permanecen en su ubicación.
 
 Para volver temporalmente a la portada original, detener el cron de sincronización y mover el nuevo `public_html/index.html` a una carpeta privada. El `index.php` y la aplicación original continúan presentes. No se requiere importar la base de datos para esta reversión porque sigue siendo la misma base.
+
+## Verificación de la migración
+
+Dominio publicado: https://www.redcervecera.com/ . Tienda original operativa en https://www.redcervecera.com/tienda/ y catálogo probado en `/tienda/cervezas`, con sus hojas de estilo, imágenes y productos. La portada tiene los videos, ocho reseñas y la marquesina. La aplicación PHP original y su base de datos permanecen en el hosting; no se borraron. Las rutas del respaldo devolvieron la página de acceso no disponible y no descargaron archivos.
+
+El cron de cPanel ejecuta `ops/sync.sh` cada cinco minutos. La actualización se hace desde `origin/main` por fast-forward y publica el índice al final. No hay tokens ni claves de acceso de GitHub guardados en el hosting: el repositorio contiene solo código y medios públicos.
