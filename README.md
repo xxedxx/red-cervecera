@@ -15,3 +15,15 @@ El checkout vive fuera de `public_html`, en `/home/redcervecera/repositories/red
 - La web anterior se conserva en un archivo comprimido bajo `public_html/old`, con acceso HTTP denegado. El respaldo incluye aplicación, archivos públicos, configuración y base de datos. No se copia a GitHub.
 
 Para actualizar: editar `site/`, comprobarlo localmente, hacer commit y push a `main`. El servidor recupera y publica el nuevo commit.
+
+## Respaldo y reversión
+
+La migración del 4 de noviembre de 2026 conserva:
+
+- `public_html/old/web-original-20261104-completa.tar.gz`: archivos públicos, aplicación Laravel, dependencias, almacenamiento y configuración original.
+- `public_html/old/database-20261104.sql.gz`: exportación de la base de datos.
+- `public_html/old/SHA256SUMS`: comprobación de integridad.
+
+El archivo comprimido fue leído íntegramente y la exportación SQL comprimida se validó antes de publicar. `/old` tiene permisos 700, archivos 600 y una regla `Require all denied`; no está disponible para descarga pública. Los archivos originales de la aplicación permanecen en su ubicación.
+
+Para volver temporalmente a la portada original, detener el cron de sincronización y mover el nuevo `public_html/index.html` a una carpeta privada. El `index.php` y la aplicación original continúan presentes. No se requiere importar la base de datos para esta reversión porque sigue siendo la misma base.

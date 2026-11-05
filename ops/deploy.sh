@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+export PATH=/usr/local/cpanel/3rdparty/lib/path-bin:/usr/local/bin:/usr/bin:/bin
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 target=/home/redcervecera/public_html
 test -f "$target/index.php"

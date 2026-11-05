@@ -5,3 +5,6 @@
 *.tar.gz
 *.zip
 .DS_Store
+.deployed-commit
+.sync.lock
+deploy.log
