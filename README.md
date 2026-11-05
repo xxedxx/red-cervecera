@@ -33,3 +33,7 @@ Para volver temporalmente a la portada original, detener el cron de sincronizaci
 Dominio publicado: https://www.redcervecera.com/ . Tienda original operativa en https://www.redcervecera.com/tienda/ y catálogo probado en `/tienda/cervezas`, con sus hojas de estilo, imágenes y productos. La portada tiene los videos, ocho reseñas y la marquesina. La aplicación PHP original y su base de datos permanecen en el hosting; no se borraron. Las rutas del respaldo devolvieron la página de acceso no disponible y no descargaron archivos.
 
 El cron de cPanel ejecuta `ops/sync.sh` cada cinco minutos. La actualización se hace desde `origin/main` por fast-forward y publica el índice al final. No hay tokens ni claves de acceso de GitHub guardados en el hosting: el repositorio contiene solo código y medios públicos.
+
+## Reservas por sede (2026-11-05)
+
+El formulario prepara el mensaje de WhatsApp para el local seleccionado: Barranco `+51 946 221 482`; Miraflores `+51 970 738 207`. Tanto el selector como los botones de cada sede actualizan el destino. Cambiar de sede oculta cualquier enlace de solicitud anterior para evitar continuar con un destinatario desactualizado. El botón indica «Reservemos por Whatsapp» y muestra el icono de WhatsApp.
