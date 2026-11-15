@@ -47,3 +47,7 @@ La portada presenta primero la cervecería y sus productos: hero «Somos cervece
 La foto del equipo procede de la publicación oficial de Instagram del 19 de mayo de 2025; el origen se documenta en `site/assets/media-sources.json`. Las fotos de elaboración/planta siguen pendientes del cliente; no se añaden capacidades, cifras o plazos de producción sin confirmar. La consulta de Maquila prepara un correo a `info@redcervecera.com` con nombre, marca, teléfono, estilo, volumen/formato y fecha. El usuario completa el envío en su aplicación de correo.
 
 Verificación local en Chromium a 320, 390, 768, 1024, 1440, 1920 y 2560 px: sin desbordamiento horizontal, titulares contenidos, campos dentro del formulario; menú móvil y enlaces de sección operativos. Comprobadas solicitudes de evento privado a Barranco y corporativo a Miraflores capturando `window.open` localmente, sin enviar mensajes.
+
+## Navegación de reseñas (2026-11-15)
+
+El carrusel avanza cada tres segundos y sustituye la barra de desplazamiento por puntos clicables. Los puntos se ajustan a la cantidad de tarjetas visibles: seis posiciones en escritorio, siete en tablet y ocho en móvil. Se conservan las flechas, el deslizamiento táctil, la suspensión durante lectura/interacción y la preferencia de movimiento reducido. Verificados avance automático a los tres segundos, navegación por puntos, última reseña y vuelta al inicio, sin errores de ejecución.

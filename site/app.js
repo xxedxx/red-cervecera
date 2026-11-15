@@ -52,19 +52,33 @@ photoDialog.addEventListener('keydown',event=>{if(activeGallery.length<2)return;
 photoDialog.addEventListener('click',event=>{if(event.target!==photoDialog)return;const rect=photoDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)photoDialog.close()});
 photoDialog.addEventListener('close',()=>{document.body.style.overflow=previousBodyOverflow;photoOpener?.focus({preventScroll:true})});
 
-// Google review rail resumes automatically after manual navigation.
+// Review pagination follows the number of cards visible at each viewport width.
 (()=>{
- const section=document.querySelector('.reviews'),track=document.querySelector('#review-track'),cards=[...track.children],prev=document.querySelector('.review-prev'),next=document.querySelector('.review-next'),position=document.querySelector('#review-position');
+ const section=document.querySelector('.reviews'),track=document.querySelector('#review-track'),cards=[...track.children],prev=document.querySelector('.review-prev'),next=document.querySelector('.review-next'),position=document.querySelector('#review-position'),pagination=document.querySelector('.review-pagination');
  let visible=false,hovered=false,interacting=false,timer;
  const step=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap);
- function update(){const first=Math.round(track.scrollLeft/step()),count=Math.max(1,Math.round(track.clientWidth/step()));position.textContent=`${first+1}–${Math.min(8,first+count)}`;prev.disabled=track.scrollLeft<3;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-3}
- function schedule(){clearTimeout(timer);const active=visible&&!hovered&&!interacting&&!document.hidden&&!reducedMotion.matches&&!track.contains(document.activeElement);section.dataset.autoplay=active?'playing':'idle';if(!active)return;timer=setTimeout(()=>{track.scrollTo({left:track.scrollLeft>=track.scrollWidth-track.clientWidth-3?0:track.scrollLeft+step(),behavior:'smooth'});schedule()},6000)}
- function move(n){track.scrollBy({left:n*step(),behavior:reducedMotion.matches?'instant':'smooth'});schedule()}
+ const visibleCount=()=>Math.max(1,Math.min(cards.length,Math.round((track.clientWidth+parseFloat(getComputedStyle(track).gap))/step())));
+ const lastIndex=()=>Math.max(0,cards.length-visibleCount());
+ const currentIndex=()=>Math.max(0,Math.min(lastIndex(),Math.round(track.scrollLeft/step())));
+ function update(){
+  const count=visibleCount(),last=lastIndex(),first=currentIndex();
+  if(pagination.children.length!==last+1){
+   const dots=Array.from({length:last+1},(_,index)=>{const button=document.createElement('button');button.type='button';button.className='review-dot';button.dataset.reviewIndex=index;button.setAttribute('aria-controls','review-track');return button});
+   pagination.replaceChildren(...dots);
+  }
+  [...pagination.children].forEach((button,index)=>{button.setAttribute('aria-label',count===1?`Ver reseña ${index+1} de ${cards.length}`:`Ver reseñas ${index+1} a ${index+count} de ${cards.length}`);if(index===first)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current')});
+  position.textContent=count===1?`${first+1}`:`${first+1}–${first+count}`;
+  prev.disabled=track.scrollLeft<3;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-3;
+ }
+ function goTo(index){const last=lastIndex(),target=Math.max(0,Math.min(last,index));track.scrollTo({left:target===last?track.scrollWidth-track.clientWidth:target*step(),behavior:reducedMotion.matches?'instant':'smooth'})}
+ function schedule(){clearTimeout(timer);const active=visible&&!hovered&&!interacting&&!document.hidden&&!reducedMotion.matches&&!track.contains(document.activeElement);section.dataset.autoplay=active?'playing':'idle';if(!active)return;timer=setTimeout(()=>{goTo(currentIndex()>=lastIndex()?0:currentIndex()+1);schedule()},3000)}
+ function move(n){goTo(currentIndex()+n);schedule()}
+ pagination.addEventListener('click',event=>{const button=event.target.closest('button[data-review-index]');if(!button)return;goTo(Number(button.dataset.reviewIndex));schedule()});
  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
  track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}});track.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule()}});
  track.addEventListener('focusin',schedule);track.addEventListener('focusout',()=>setTimeout(schedule,0));track.addEventListener('pointerdown',()=>{interacting=true;schedule()});window.addEventListener('pointerup',()=>{if(interacting){interacting=false;schedule()}});track.addEventListener('pointercancel',()=>{interacting=false;schedule()});
  track.addEventListener('scroll',update,{passive:true});track.addEventListener('wheel',schedule,{passive:true});
- track.addEventListener('keydown',e=>{if(e.target!==track)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();if(e.key==='Home'||e.key==='End')track.scrollTo({left:e.key==='Home'?0:track.scrollWidth,behavior:reducedMotion.matches?'instant':'smooth'});else move(e.key==='ArrowRight'?1:-1)}});
+ track.addEventListener('keydown',e=>{if(e.target!==track)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();if(e.key==='Home'||e.key==='End'){goTo(e.key==='Home'?0:lastIndex());schedule()}else move(e.key==='ArrowRight'?1:-1)}});
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.2}).observe(track);new ResizeObserver(update).observe(track);document.addEventListener('visibilitychange',schedule);reducedMotion.addEventListener('change',schedule);update();schedule();
 })();
 
