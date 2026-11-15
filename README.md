@@ -1,6 +1,6 @@
 # Red Cervecera
 
-Landing de reservas para https://www.redcervecera.com/.
+Web de la cervecería independiente Red Cervecera: https://www.redcervecera.com/.
 
 `site/` contiene únicamente el sitio público (HTML/CSS/JS y medios). La tienda Laravel existente continúa en el servidor; no se almacenan su código, secretos, clientes ni base de datos en este repositorio.
 
@@ -37,3 +37,13 @@ El cron de cPanel ejecuta `ops/sync.sh` cada cinco minutos. La actualización se
 ## Reservas por sede (2026-11-05)
 
 El formulario prepara el mensaje de WhatsApp para el local seleccionado: Barranco `+51 946 221 482`; Miraflores `+51 970 738 207`. Tanto el selector como los botones de cada sede actualizan el destino. Cambiar de sede oculta cualquier enlace de solicitud anterior para evitar continuar con un destinatario desactualizado. El botón indica «Reservemos por Whatsapp» y muestra el icono de WhatsApp.
+
+## Identidad de cervecería (2026-11-15)
+
+La portada presenta primero la cervecería y sus productos: hero «Somos cervecería. Somos La Red», Quiénes somos, cervezas, Nuestros bares, carta, eventos privados/corporativos/cumpleaños, To Go / Shop, Maquila, reseñas y reservas. Se conserva el logo original, el hero de video en bucle, la marquesina de cervezas, las ocho reseñas y las reservas por sede.
+
+`site/brewery.css` contiene la nueva capa visual: amarillo cálido con luz de neón, texto y controles con contraste, y diagramación adaptable. `ops/deploy.sh` publica esta hoja junto a los demás recursos. Las rutas `/tienda/` y la aplicación original conservan su implementación.
+
+La foto del equipo procede de la publicación oficial de Instagram del 19 de mayo de 2025; el origen se documenta en `site/assets/media-sources.json`. Las fotos de elaboración/planta siguen pendientes del cliente; no se añaden capacidades, cifras o plazos de producción sin confirmar. La consulta de Maquila prepara un correo a `info@redcervecera.com` con nombre, marca, teléfono, estilo, volumen/formato y fecha. El usuario completa el envío en su aplicación de correo.
+
+Verificación local en Chromium a 320, 390, 768, 1024, 1440, 1920 y 2560 px: sin desbordamiento horizontal, titulares contenidos, campos dentro del formulario; menú móvil y enlaces de sección operativos. Comprobadas solicitudes de evento privado a Barranco y corporativo a Miraflores capturando `window.open` localmente, sin enviar mensajes.
