@@ -38,7 +38,12 @@ reservationObserver.observe(document.querySelector('.hero'));reservationObserver
 // Venue photographs stay associated with their real location.
 const venueGalleries={
  barranco:[{src:'locales/barranco-musica.jpg',alt:'Músicos y clientes en Red Cervecera Barranco',caption:'Barranco · Música y encuentros en el local'},{src:'locales/barranco-ambiente.jpg',alt:'Ambiente del local de Red Cervecera Barranco',caption:'Barranco · Una mesa para compartir'}],
- miraflores:[{src:'locales/miraflores-barra.jpg',alt:'Barra y grifos de cerveza de Red Cervecera Miraflores',caption:'Miraflores · Nuestra barra'}]
+ miraflores:[
+  {src:'fotos/miraflores-salon.webp',alt:'Salón y barra de Red Cervecera Miraflores',caption:'Miraflores · El salón'},
+  {src:'fotos/miraflores-barra.webp',alt:'Barra de Miraflores con bancos amarillos',caption:'Miraflores · Nuestra barra'},
+  {src:'fotos/miraflores-mesas.webp',alt:'Mesa larga en Red Cervecera Miraflores',caption:'Miraflores · Mesas para compartir'},
+  {src:'fotos/miraflores-neon.webp',alt:'Letrero de neón de Red Cervecera sobre una mesa',caption:'Miraflores · El neón de La Red'}
+ ]
 };
 const photoDialog=document.querySelector('.photo-dialog'),photoStage=document.querySelector('.photo-dialog-stage'),fullPhoto=document.querySelector('.photo-full'),photoCaption=document.querySelector('.photo-caption'),photoTitle=document.querySelector('#photo-dialog-title');
 const previousPhoto=document.querySelector('.photo-previous'),nextPhoto=document.querySelector('.photo-next');

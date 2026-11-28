@@ -73,3 +73,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .review-dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:currentColor;transition:background .2s,box-shadow .2s,transform .2s}
 .review-dot:hover{color:#916719}.review-dot[aria-current=true]{color:#ad7415}.review-dot[aria-current=true]::before{transform:scale(1.25);box-shadow:0 0 8px #ffc95055}
 @media(prefers-reduced-motion:reduce){.review-dot::before{transition:none}}
+
+/* Keep the reel visible beside the new beer portrait. */
+.header nav .nav-store { color: #765017; text-decoration: underline; text-underline-offset: 5px; }
+.hero-actions .hero-store { color: #ffe29b; }
+.hero-product { width: 44%; }
+.hero-product > img { object-position: center 63%; }
+.pizza-photo > img { object-position: center 65%; }
+.shop-feature figure img { object-position: center 57%; }
+
+.supply-intro {
+  padding-top: clamp(52px, 8vw, 108px);
+  padding-bottom: clamp(44px, 6vw, 82px);
+  background: var(--ink);
+  color: var(--cream);
+}
+.supply-intro h1 { font-size: clamp(42px, 8vw, 108px); line-height: 1.13; }
+.supply-intro p { margin-top: 18px; color: #e9e0cf; font-size: clamp(16px, 2vw, 22px); }
+.supply-categories { padding-top: 28px; padding-bottom: 64px; }
+.supply-categories a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #cfc4b1;
+  font: 400 clamp(24px, 3vw, 38px)/1.2 var(--display);
+}
+.supply-categories a:hover { color: #765017; }
+.supply-categories a span:last-child { font: 500 20px/1 var(--body); color: #765017; }
+.supply-shop .shop-home { font-size: 14px; text-align: right; }
+
+@media (max-width: 760px) {
+  .hero-product { left: auto; width: 67%; height: 55%; mask-image: linear-gradient(90deg, transparent, #000 30%); }
+  .hero-product::after { background: linear-gradient(0deg, #141210, transparent 48%); }
+  .hero-product > img { object-position: center 62%; }
+  .hero-actions { gap: 18px; }
+  .supply-shop .header .brand span { font-size: clamp(16px, 5vw, 24px); }
+  .supply-shop .header .brand img { width: 48px; height: 48px; }
+}
