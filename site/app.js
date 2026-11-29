@@ -1,16 +1,42 @@
 const siteHeader = document.querySelector('.site-header');
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.querySelector('#navigation');
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+})).filter(({ section }) => section);
 
-function updateHeaderSize() {
+let currentSectionLink = null;
+let headerFrame = 0;
+
+function updateLandingHeader() {
+  headerFrame = 0;
   const threshold = siteHeader.classList.contains('is-compact') ? 16 : 64;
   siteHeader.classList.toggle('is-compact', window.scrollY > threshold);
+
+  const readingLine = Math.max(siteHeader.getBoundingClientRect().bottom + 24, window.innerHeight * 0.34);
+  const visible = sectionLinks.find(({ section }) => {
+    const { top, bottom } = section.getBoundingClientRect();
+    return top <= readingLine && bottom > readingLine;
+  });
+  const nextLink = visible?.link ?? null;
+
+  if (nextLink === currentSectionLink) return;
+  currentSectionLink?.removeAttribute('aria-current');
+  nextLink?.setAttribute('aria-current', 'location');
+  currentSectionLink = nextLink;
 }
 
-window.addEventListener('scroll', updateHeaderSize, { passive: true });
-window.addEventListener('pageshow', updateHeaderSize);
-updateHeaderSize();
+function scheduleLandingHeader() {
+  if (!headerFrame) headerFrame = requestAnimationFrame(updateLandingHeader);
+}
 
-const menuButton=document.querySelector('.menu-button');
-const navigation=document.querySelector('#navigation');
+window.addEventListener('scroll', scheduleLandingHeader, { passive: true });
+window.addEventListener('resize', scheduleLandingHeader);
+window.addEventListener('pageshow', scheduleLandingHeader);
+new ResizeObserver(scheduleLandingHeader).observe(document.querySelector('main'));
+scheduleLandingHeader();
+
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');navigation.classList.toggle('open',open)});
 navigation.addEventListener('click',event=>{if(event.target.closest('a')){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Abrir menú');navigation.classList.remove('open')}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navigation.classList.contains('open')){menuButton.click();menuButton.focus()}});

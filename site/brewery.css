@@ -178,26 +178,43 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     padding-bottom: 56px;
   }
   .events-copy { max-width: 520px; }
-  .events-photo-frame .events-photo {
-    height: calc(100% + 230px);
-    margin-top: -230px;
-    object-position: 67% center;
-  }
+  .events-photo-frame .events-photo { object-position: center 58%; }
   .events-photo-frame::after {
     background: linear-gradient(180deg, #14110f30 0%, #14110fc9 160px, #14110fef 245px, #14110ff7 100%);
   }
 }
 
-@supports (view-timeline-name: --events-photo) and (animation-timeline: --events-photo) {
+.parallax-frame {
+  --photo-travel: clamp(160px, 29vh, 270px);
+  display: block;
+  overflow: hidden;
+}
+
+.shop-feature figure.parallax-frame {
+  --photo-travel: clamp(120px, 22vh, 190px);
+  position: relative;
+  height: clamp(320px, 41vw, 510px);
+  border-radius: 14px;
+}
+
+.shop-feature .parallax-frame img { height: 100%; }
+
+@supports (view-timeline-name: --photo-view) and (animation-timeline: --photo-view) {
   @media (prefers-reduced-motion: no-preference) {
-    .events-photo-frame { view-timeline-name: --events-photo; }
-    .events-photo-frame .events-photo {
-      animation: events-photo-parallax auto linear both;
-      animation-timeline: --events-photo;
+    .parallax-frame { view-timeline-name: --photo-view; }
+
+    .events-photo-frame.parallax-frame .events-photo,
+    .shop-feature .parallax-frame img {
+      position: absolute;
+      top: calc(var(--photo-travel) / -2);
+      height: calc(100% + var(--photo-travel));
+      animation: photo-parallax auto linear both;
+      animation-timeline: --photo-view;
     }
-    @keyframes events-photo-parallax {
-      from { transform: translateY(-8%) scale(1.24); }
-      to { transform: translateY(8%) scale(1.24); }
+
+    @keyframes photo-parallax {
+      from { transform: translateY(calc(var(--photo-travel) / -2)); }
+      to { transform: translateY(calc(var(--photo-travel) / 2)); }
     }
   }
 }
@@ -273,3 +290,27 @@ html.landing {
 
 /* The landing's shared scroll padding already clears the sticky menu. */
 .landing .booking { scroll-margin-top: 0; }
+
+
+.site-header nav a[aria-current="location"]:not(.button) {
+  color: #765017;
+  text-decoration: underline;
+  text-decoration-color: #ad7415;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.site-header nav .button[aria-current="location"] {
+  background: #ffd34e;
+  border-color: #765017;
+  color: #211a0c;
+}
+
+@media (min-width: 1081px) and (max-width: 1250px) {
+  .site-header nav { gap: 13px; }
+}
+
+@media (max-width: 760px) {
+  .parallax-frame { --photo-travel: clamp(125px, 23vh, 185px); }
+  .shop-feature figure.parallax-frame { height: 340px; }
+}
