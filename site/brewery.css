@@ -128,3 +128,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .food { grid-template-columns: 1fr; }
   .food-photo > img { aspect-ratio: 4 / 3; }
 }
+
+.events-photo-frame {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.events-photo-frame .events-photo {
+  display: block;
+  border-radius: 0;
+}
+
+@supports (view-timeline-name: --events-photo) and (animation-timeline: --events-photo) {
+  @media (prefers-reduced-motion: no-preference) {
+    .events-photo-frame { view-timeline-name: --events-photo; }
+    .events-photo-frame .events-photo {
+      animation: events-photo-parallax auto linear both;
+      animation-timeline: --events-photo;
+    }
+    @keyframes events-photo-parallax {
+      from { transform: translateY(-8%) scale(1.24); }
+      to { transform: translateY(8%) scale(1.24); }
+    }
+  }
+}
