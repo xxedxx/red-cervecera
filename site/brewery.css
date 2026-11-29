@@ -118,9 +118,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .shop-feature h2{font-size:clamp(44px,5vw,70px);line-height:1.14;letter-spacing:-.02em}.shop-feature-copy>p:not(.section-label){font-size:17px;line-height:1.75;color:#5a5349;margin-top:24px;max-width:470px}
 .shop-feature .button{margin-top:28px;font-size:15px;padding:17px 22px}.shop-feature .button svg{width:22px;height:22px}.shop-all{display:block;font-size:14px;width:fit-content;margin-top:22px}
 .shop-feature-copy>.shop-detail{font-size:12px!important;max-width:360px;margin-top:24px!important}
-.contract-brewing{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;padding-top:88px;padding-bottom:88px;background:radial-gradient(ellipse at 12% 65%,#ffd6600e,transparent 60%),#1b1813;color:var(--cream);border-top:1px solid #6f532e;border-bottom:1px solid #6f532e}
+.contract-brewing {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 500px);
+  align-content: center;
+  gap: 22px;
+  padding-block: clamp(52px, 5.2vw, 82px);
+  background: #14110f;
+  color: var(--cream);
+  border-block: 1px solid #6f532e;
+}
 .contract-brewing .section-label{color:#e9bd64}.contract-brewing h2{font-size:clamp(48px,5.1vw,72px);line-height:1.13;letter-spacing:-.02em}
-.maquila-copy{padding-top:32px}.maquila-lead{font-size:24px;font-weight:500;line-height:1.45;letter-spacing:-.5px}.maquila-copy>p:not(.maquila-lead){font-size:16px;line-height:1.8;color:#cdbfa9;margin-top:20px;max-width:510px}
+.maquila-lead{font-size:24px;font-weight:500;line-height:1.45;letter-spacing:-.5px}.maquila-copy>p:not(.maquila-lead){font-size:16px;line-height:1.8;color:#cdbfa9;margin-top:20px;max-width:510px}
 .maquila-details{margin:26px 0 0}.maquila-details>div{display:grid;grid-template-columns:145px minmax(0,1fr);gap:20px;padding:15px 0;border-top:1px solid #534936;font-size:13px;line-height:1.6}.maquila-details dt{color:#fff0c4;font-weight:600}.maquila-details dd{margin:0;color:#cdbfa9}
 .contract-brewing .button{margin-top:24px;font-size:14px;padding:16px 20px}.contract-brewing .button svg{width:22px;height:22px}.maquila-email{display:block;font-size:12px;color:#cdbfa9;margin-top:17px}
 .reviews{padding-top:80px;padding-bottom:72px;background:#eee9df}.reviews h2{font-size:clamp(40px,4vw,58px)}.review-reservation{border-color:#cec3b2}.review-reservation>p{font-size:27px}
@@ -130,9 +141,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .footer{background:#151310}.footer-top>p{color:#d1c6b5}.footer nav{max-width:800px;gap:16px 24px}.footer nav a{font-size:13px}.footer nav a:hover{color:#ffe19a}.responsible{color:#b7aa96}
 .mobile-reserve{background:linear-gradient(145deg,#ffe78e,#ffd04a);border-color:#d7ad53;box-shadow:0 0 25px #ffca4a40,0 4px 18px #0002}
 @media(min-width:1600px){.hero h1{font-size:94px}.hero{min-height:740px}.hero-product{width:50%}}
-@media(max-width:1250px){.header nav{gap:16px;font-size:13px}.header .brand span{font-size:26px}.header .brand img{width:66px;height:66px}.header .button{font-size:13px;padding:13px 15px}.hero h1{font-size:7vw}.hero-copy{width:58%}.hero-product{width:47%}.hero-copy>p:not(.hero-kicker){max-width:440px}.brewery-story{gap:0 48px}.contract-brewing{gap:48px}.beers{column-gap:38px}.events{gap:40px}}
-@media(max-width:1080px){.header{height:94px}.menu-button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;width:44px;height:44px;background:transparent;border:1px solid var(--ink)}.menu-button span{height:2px;width:21px;background:var(--ink);transition:transform .2s}.menu-button[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}.menu-button[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}.header nav{display:none;position:absolute;top:94px;left:0;right:0;padding:24px var(--edge);background:var(--cream);border-bottom:1px solid #cfc4b1;white-space:normal;gap:12px;align-items:stretch;box-shadow:0 16px 28px #0001}.header nav.open{display:flex;flex-direction:column}.header nav>a:not(.button){font-size:17px;padding:10px 0}.header nav>.button{font-size:15px}.hero{min-height:650px}.hero h1{font-size:7.4vw}.hero-copy{width:60%;padding:48px 0}.hero-copy>p:not(.hero-kicker){font-size:17px;max-width:390px}.hero-actions{gap:24px;align-items:flex-start;flex-direction:column}.hero-actions .button{font-size:14px;padding:16px 19px}.hero-product{width:47%}.hero-product>span{font-size:18px;bottom:30px}.ticker{font-size:17px;gap:16px}.brewery-story{column-gap:36px}.story-photo{align-self:center}.story-copy .story-lead{font-size:21px}.story-intro h2{font-size:50px}.events{gap:32px}.events h2{font-size:45px}.events-copy>.section-label{font-size:10px}.occasion-options a{font-size:18px}.shop-feature h2{font-size:52px}.contract-brewing h2{font-size:54px}.maquila-details>div{grid-template-columns:110px 1fr;gap:14px}.maquila-lead{font-size:22px}.maquila-copy{padding-top:28px}.footer-top{flex-wrap:wrap}.footer nav{width:100%;max-width:none;margin:0;justify-content:flex-start}}
-@media(max-width:760px){:root{--section-space:56px}.header{height:88px}.header .brand{gap:12px}.header .brand img{width:62px;height:62px}.header .brand span{font-size:24px;padding-left:12px}.header nav{top:88px}.hero{min-height:740px;align-items:flex-end}.hero-copy{width:calc(100% - var(--edge) - var(--edge));margin-left:var(--edge);padding:260px 0 44px}.hero h1{font-size:clamp(40px,10.6vw,73px);line-height:1.16}.hero-copy>p:not(.hero-kicker){font-size:16px;line-height:1.7;max-width:460px;margin-top:22px}.hero-actions{flex-direction:row;align-items:center;flex-wrap:wrap;gap:22px;margin-top:26px}.hero-actions .button{font-size:14px;padding:16px 18px}.hero-actions .text-link{font-size:14px}.hero-product{inset:0;width:100%;height:56%;mask-image:linear-gradient(0deg,transparent,#000 45%)}.hero-product>img{object-position:50% 47%}.hero-product>span{display:none}.hero::after{background:linear-gradient(0deg,#141210fc 0%,#141210ee 39%,#14121030 88%,#14121010 100%)}.ticker{flex-wrap:wrap;justify-content:center;padding:20px var(--edge);gap:9px 14px;min-height:0;font-size:15px;white-space:normal}.ticker i{font-size:18px}.ticker i:nth-of-type(2){display:block}.ticker span:last-of-type{flex-basis:100%;text-align:center;font-size:15px}.ticker i:nth-of-type(2){display:none}.section-label{font-size:11px;letter-spacing:1.4px;margin-bottom:16px}.brewery-story{grid-template-columns:1fr;padding-top:56px;padding-bottom:48px;gap:28px}.story-intro,.story-copy,.story-photo{grid-column:1;grid-row:auto}.brewery-story{grid-template-rows:none}.story-intro{order:0}.story-photo{order:1}.story-copy{order:2;padding:0}.story-photo img{height:auto;aspect-ratio:4/5;object-fit:contain}.story-intro h2{font-size:clamp(40px,10.8vw,58px)}.story-copy .story-lead{font-size:21px}.story-copy>p:not(.story-lead){font-size:15px;line-height:1.8;margin-top:16px}.story-copy .text-link{font-size:14px}.beers{padding-top:42px;padding-bottom:40px;margin:0}.beers h2{font-size:38px}.beers .section-heading p{font-size:15px}.beer-bottom .button{width:fit-content;max-width:100%}.locations{padding-top:56px;padding-bottom:44px}.locations .section-heading{display:block;margin-bottom:30px}.locations .section-heading h2{font-size:40px}.locations .section-heading p{font-size:16px;margin-top:18px}.venue h3{font-size:58px}.venue p{font-size:16px}.venue-label{font-size:10px}.food{padding-top:0;padding-bottom:56px}.food-heading{padding-top:30px}.food-heading h2{font-size:34px}.events{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px;gap:30px}.events h2{font-size:43px}.events-copy>p{font-size:15px}.events-copy>.section-label{font-size:10px}.occasion-options a{font-size:19px}.occasion-options small{font-size:12px}.shop-feature h2{font-size:46px}.shop-feature-copy>p:not(.section-label){font-size:16px;margin-top:20px}.shop-feature .button{font-size:14px;margin-top:24px}.shop-all{font-size:14px}.contract-brewing{grid-template-columns:1fr;gap:30px;padding-top:56px;padding-bottom:56px}.contract-brewing h2{font-size:clamp(42px,11.8vw,62px)}.maquila-copy{padding:0}.maquila-lead{font-size:22px}.maquila-copy>p:not(.maquila-lead){font-size:15px}.maquila-details>div{grid-template-columns:110px 1fr;font-size:12px}.reviews{padding-top:52px;padding-bottom:48px}.reviews h2{font-size:38px}.review-reservation>p{font-size:24px}.plan{padding-top:48px;padding-bottom:48px}.experience h2{font-size:39px}.booking h2{font-size:36px}.footer nav{gap:18px 22px}.footer nav a{font-size:12px}.footer-top>p{font-size:14px}}
+@media(max-width:1250px){.header nav{gap:16px;font-size:13px}.header .brand span{font-size:26px}.header .brand img{width:66px;height:66px}.header .button{font-size:13px;padding:13px 15px}.hero h1{font-size:7vw}.hero-copy{width:58%}.hero-product{width:47%}.hero-copy>p:not(.hero-kicker){max-width:440px}.brewery-story{gap:0 48px}.beers{column-gap:38px}.events{gap:40px}}
+@media(max-width:1080px){.header{height:94px}.menu-button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;width:44px;height:44px;background:transparent;border:1px solid var(--ink)}.menu-button span{height:2px;width:21px;background:var(--ink);transition:transform .2s}.menu-button[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}.menu-button[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}.header nav{display:none;position:absolute;top:94px;left:0;right:0;padding:24px var(--edge);background:var(--cream);border-bottom:1px solid #cfc4b1;white-space:normal;gap:12px;align-items:stretch;box-shadow:0 16px 28px #0001}.header nav.open{display:flex;flex-direction:column}.header nav>a:not(.button){font-size:17px;padding:10px 0}.header nav>.button{font-size:15px}.hero{min-height:650px}.hero h1{font-size:7.4vw}.hero-copy{width:60%;padding:48px 0}.hero-copy>p:not(.hero-kicker){font-size:17px;max-width:390px}.hero-actions{gap:24px;align-items:flex-start;flex-direction:column}.hero-actions .button{font-size:14px;padding:16px 19px}.hero-product{width:47%}.hero-product>span{font-size:18px;bottom:30px}.ticker{font-size:17px;gap:16px}.brewery-story{column-gap:36px}.story-photo{align-self:center}.story-copy .story-lead{font-size:21px}.story-intro h2{font-size:50px}.events{gap:32px}.events h2{font-size:45px}.events-copy>.section-label{font-size:10px}.occasion-options a{font-size:18px}.shop-feature h2{font-size:52px}.contract-brewing h2{font-size:54px}.maquila-details>div{grid-template-columns:110px 1fr;gap:14px}.maquila-lead{font-size:22px}.footer-top{flex-wrap:wrap}.footer nav{width:100%;max-width:none;margin:0;justify-content:flex-start}}
+@media(max-width:760px){:root{--section-space:56px}.header{height:88px}.header .brand{gap:12px}.header .brand img{width:62px;height:62px}.header .brand span{font-size:24px;padding-left:12px}.header nav{top:88px}.hero{min-height:740px;align-items:flex-end}.hero-copy{width:calc(100% - var(--edge) - var(--edge));margin-left:var(--edge);padding:260px 0 44px}.hero h1{font-size:clamp(40px,10.6vw,73px);line-height:1.16}.hero-copy>p:not(.hero-kicker){font-size:16px;line-height:1.7;max-width:460px;margin-top:22px}.hero-actions{flex-direction:row;align-items:center;flex-wrap:wrap;gap:22px;margin-top:26px}.hero-actions .button{font-size:14px;padding:16px 18px}.hero-actions .text-link{font-size:14px}.hero-product{inset:0;width:100%;height:56%;mask-image:linear-gradient(0deg,transparent,#000 45%)}.hero-product>img{object-position:50% 47%}.hero-product>span{display:none}.hero::after{background:linear-gradient(0deg,#141210fc 0%,#141210ee 39%,#14121030 88%,#14121010 100%)}.ticker{flex-wrap:wrap;justify-content:center;padding:20px var(--edge);gap:9px 14px;min-height:0;font-size:15px;white-space:normal}.ticker i{font-size:18px}.ticker i:nth-of-type(2){display:block}.ticker span:last-of-type{flex-basis:100%;text-align:center;font-size:15px}.ticker i:nth-of-type(2){display:none}.section-label{font-size:11px;letter-spacing:1.4px;margin-bottom:16px}.brewery-story{grid-template-columns:1fr;padding-top:56px;padding-bottom:48px;gap:28px}.story-intro,.story-copy,.story-photo{grid-column:1;grid-row:auto}.brewery-story{grid-template-rows:none}.story-intro{order:0}.story-photo{order:1}.story-copy{order:2;padding:0}.story-photo img{height:auto;aspect-ratio:4/5;object-fit:contain}.story-intro h2{font-size:clamp(40px,10.8vw,58px)}.story-copy .story-lead{font-size:21px}.story-copy>p:not(.story-lead){font-size:15px;line-height:1.8;margin-top:16px}.story-copy .text-link{font-size:14px}.beers{padding-top:42px;padding-bottom:40px;margin:0}.beers h2{font-size:38px}.beers .section-heading p{font-size:15px}.beer-bottom .button{width:fit-content;max-width:100%}.locations{padding-top:56px;padding-bottom:44px}.locations .section-heading{display:block;margin-bottom:30px}.locations .section-heading h2{font-size:40px}.locations .section-heading p{font-size:16px;margin-top:18px}.venue h3{font-size:58px}.venue p{font-size:16px}.venue-label{font-size:10px}.food{padding-top:0;padding-bottom:56px}.food-heading{padding-top:30px}.food-heading h2{font-size:34px}.events{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px;gap:30px}.events h2{font-size:43px}.events-copy>p{font-size:15px}.events-copy>.section-label{font-size:10px}.occasion-options a{font-size:19px}.occasion-options small{font-size:12px}.shop-feature h2{font-size:46px}.shop-feature-copy>p:not(.section-label){font-size:16px;margin-top:20px}.shop-feature .button{font-size:14px;margin-top:24px}.shop-all{font-size:14px}.contract-brewing h2{font-size:clamp(42px,11.8vw,62px)}.maquila-lead{font-size:22px}.maquila-copy>p:not(.maquila-lead){font-size:15px}.maquila-details>div{grid-template-columns:110px 1fr;font-size:12px}.reviews{padding-top:52px;padding-bottom:48px}.reviews h2{font-size:38px}.review-reservation>p{font-size:24px}.plan{padding-top:48px;padding-bottom:48px}.experience h2{font-size:39px}.booking h2{font-size:36px}.footer nav{gap:18px 22px}.footer nav a{font-size:12px}.footer-top>p{font-size:14px}}
 @media(max-width:360px){.header .brand img{width:54px;height:54px}.header .brand span{font-size:21px}.hero{min-height:720px}.hero-copy{padding-top:220px}.hero h1{font-size:10.6vw}.hero-actions{align-items:flex-start;flex-direction:column;gap:22px}.hero-product{height:48%}.hero-copy>p:not(.hero-kicker){font-size:15px}.ticker{font-size:13px}.ticker span:last-of-type{font-size:14px}.story-intro h2{font-size:36px}.story-copy .story-lead{font-size:19px}.maquila-details>div{grid-template-columns:96px 1fr}.contract-brewing h2{font-size:39px}.booking h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.button,.shop-link,.mobile-reserve{transition:none}}
 
@@ -229,12 +240,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .shop-feature .button:hover { background: #ffe29b; }
 
 .contract-brewing .parallax-frame {
-  --photo-focus: center 55%;
+  --photo-travel: clamp(780px, 98svh, 1020px);
+  --photo-focus: 44% center;
+  --photo-range: cover 16% cover 84%;
+  left: max(29%, calc(500px + var(--edge) - 160px));
 }
 
 .contract-brewing .parallax-frame::after {
-  background: linear-gradient(90deg, #14110f91, #14110f85 32%, #14110fd9 57%, #14110ff7),
-    linear-gradient(0deg, #14110fc0, #14110f12 52%, #14110f34);
+  background: linear-gradient(90deg, #14110f, #14110fdc 12%, #14110f45 29%, transparent 46%);
 }
 
 .parallax-frame img {
@@ -275,7 +288,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       height: calc(100% + var(--photo-travel));
       animation: photo-parallax auto linear both;
       animation-timeline: --photo-view;
-      animation-range: cover 12% cover 88%;
+      animation-range: var(--photo-range, cover 12% cover 88%);
     }
 
     @keyframes photo-parallax {
@@ -307,9 +320,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 @media (max-width: 760px) {
-  .contract-brewing .parallax-frame { --photo-focus: 47% center; }
+  .contract-brewing {
+    --maquila-photo-height: clamp(405px, 84vw, 490px);
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: calc(var(--maquila-photo-height) - 58px) 56px;
+  }
+  .contract-brewing .parallax-frame {
+    --photo-travel: clamp(470px, 64svh, 620px);
+    --photo-focus: 43% center;
+    left: 0;
+    bottom: auto;
+    height: var(--maquila-photo-height);
+  }
   .contract-brewing .parallax-frame::after {
-    background: linear-gradient(180deg, #14110f40, #14110fa8 27%, #14110fef 62%, #14110ff7);
+    background: linear-gradient(180deg, transparent 63%, #14110fb0 83%, #14110f);
   }
 }
 
