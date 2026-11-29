@@ -112,3 +112,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .supply-shop .header .brand span { font-size: clamp(16px, 5vw, 24px); }
   .supply-shop .header .brand img { width: 48px; height: 48px; }
 }
+
+/* The food photographs use a shared frame, with the focus on each dish. */
+.food { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 24px; }
+.food-photo > img { height: auto; aspect-ratio: 1; border-radius: 14px; }
+.food-photo figcaption { padding-top: 16px; }
+.food-photo h3 { font-size: clamp(23px, 2.2vw, 32px); text-transform: uppercase; }
+.food-photo p { color: #5a5349; font-size: 15px; }
+.burger-photo > img { object-position: center 60%; }
+.wings-photo > img { object-position: center 53%; }
+@media (max-width: 900px) {
+  .food { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .food { grid-template-columns: 1fr; }
+  .food-photo > img { aspect-ratio: 4 / 3; }
+}
