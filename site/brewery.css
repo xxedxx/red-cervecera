@@ -129,14 +129,63 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .food-photo > img { aspect-ratio: 4 / 3; }
 }
 
+.events {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-height: 720px;
+  padding-block: clamp(72px, 8vw, 124px);
+  background: #161311;
+  color: #fff7e7;
+}
+
 .events-photo-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
-  border-radius: 14px;
 }
 
 .events-photo-frame .events-photo {
   display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 0;
+  object-position: center 60%;
+}
+
+.events-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #14110ff7 0%, #14110fe8 26%, #14110fbf 47%, #14110f45 67%, #14110f1a 100%);
+}
+
+.events-copy { max-width: min(510px, 48vw); }
+.events-copy > .section-label { color: #ffe29b; }
+.events-copy > p,
+.events-copy > .events-note,
+.occasion-options small { color: #eee3d0; }
+.occasion-options,
+.occasion-options a { border-color: #fff7e750; }
+.occasion-options a:hover { color: #ffe29b; }
+.occasion-options a:focus-visible { outline-color: #ffe29b; }
+
+@media (max-width: 760px) {
+  .events {
+    min-height: 0;
+    padding-top: clamp(190px, 46vw, 300px);
+    padding-bottom: 56px;
+  }
+  .events-copy { max-width: 520px; }
+  .events-photo-frame .events-photo {
+    height: calc(100% + 230px);
+    margin-top: -230px;
+    object-position: 67% center;
+  }
+  .events-photo-frame::after {
+    background: linear-gradient(180deg, #14110f30 0%, #14110fc9 160px, #14110fef 245px, #14110ff7 100%);
+  }
 }
 
 @supports (view-timeline-name: --events-photo) and (animation-timeline: --events-photo) {
