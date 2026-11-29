@@ -201,3 +201,75 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     }
   }
 }
+
+html.landing {
+  --landing-header-height: 104px;
+  --landing-logo-size: 74px;
+  --landing-brand-size: 30px;
+  scroll-padding-top: calc(var(--landing-header-height) + 12px);
+}
+
+.site-header {
+  --header-scale: 1;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  height: calc(var(--landing-header-height) * var(--header-scale));
+  transition: height 240ms ease, box-shadow 240ms ease;
+}
+
+.site-header.is-compact {
+  --header-scale: 0.8;
+  box-shadow: 0 4px 20px #19171418;
+}
+
+.site-header .brand img {
+  width: calc(var(--landing-logo-size) * var(--header-scale));
+  height: calc(var(--landing-logo-size) * var(--header-scale));
+  transition: width 240ms ease, height 240ms ease;
+}
+
+.site-header .brand span {
+  font-size: calc(var(--landing-brand-size) * var(--header-scale));
+  transition: font-size 240ms ease;
+}
+
+@media (max-width: 1250px) {
+  html.landing { --landing-logo-size: 66px; --landing-brand-size: 26px; }
+}
+
+@media (max-width: 1080px) {
+  html.landing { --landing-header-height: 94px; }
+  .site-header nav {
+    display: flex;
+    flex-direction: column;
+    top: 100%;
+    max-height: calc(100dvh - var(--landing-header-height));
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+  }
+
+  .site-header nav.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  html.landing {
+    --landing-header-height: 88px;
+    --landing-logo-size: 62px;
+    --landing-brand-size: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  html.landing { --landing-logo-size: 54px; --landing-brand-size: 21px; }
+}
+
+/* The landing's shared scroll padding already clears the sticky menu. */
+.landing .booking { scroll-margin-top: 0; }
