@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1440" viewBox="0 0 960 1440">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
   <defs>
-    <path id="stream" d="M440-8C439 52 439 110 437 167S434 260 435 320C435 349 429 353 432 372S432 437 433 481"/>
+    <path id="stream" d="M466-8C464 63 465 125 464 192S462 300 464 349C466 379 460 393 463 415S463 484 465 519"/>
     <linearGradient id="amber" x1="0" x2="0" y1="0" y2="1">
       <stop stop-color="#e5c686" stop-opacity=".45"/>
       <stop offset=".76" stop-color="#ffdc89" stop-opacity=".7"/>
@@ -15,7 +15,7 @@
     </style>
   </defs>
   <g fill="none" stroke-linecap="round">
-    <use href="#stream" stroke="url(#amber)" stroke-width="6" opacity=".45"/>
+    <use href="#stream" stroke="url(#amber)" stroke-width="7" opacity=".86"/>
     <use href="#stream" class="glints" stroke="#ffe6b2" stroke-width="4" stroke-dasharray="16 8 39 19" opacity=".74"/>
     <use href="#stream" class="flicker" stroke="#fff9e5" stroke-width="2" stroke-dasharray="3 12 21 25" opacity=".73"/>
   </g>

@@ -15,5 +15,10 @@
   "fotos/maquila-malta.webp": {
     "source": "OpenAI ImageGen",
     "description": "Imagen referencial generada para Maquila. Escena de elaboración artesanal con malta triturada y un tanque de acero iluminado en tonos ámbar. Variante móvil redimensionada a 900 px."
+  },
+  "fotos/hero-copa-transparente.webp": {
+    "source": "OpenAI ImageGen",
+    "original": "fotos/hero-copa.webp",
+    "description": "Recorte transparente de la copa de Red Cervecera a partir de la fotografía original, para componer sobre el video del hero."
   }
 }
