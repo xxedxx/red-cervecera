@@ -184,7 +184,7 @@ const syncHeroTyping = (() => {
   const word = hero.querySelector('.hero-word');
   if (!word) return () => {};
 
-  const words = ['CERVECERÍA.', 'ARTESANALES.', 'MÚSICA.', 'AMBIENTE.'];
+  const words = ['CERVECERÍA,', 'ARTESANALES,', 'MÚSICA,', 'AMBIENTE,'];
   let index = 0;
   let length = words[0].length;
   let deleting = true;
