@@ -647,6 +647,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   .ticker.ticker-marquee { padding-block: 12px; }
   .ticker-marquee .ticker-items { gap: 18px; }
+  .ticker-marquee .ticker-items > i:nth-of-type(n) { font-size: 0; text-shadow: none; }
+  .ticker-marquee .ticker-items > i::before { content: "|"; font: 400 16px/1 var(--body); }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   .ticker-marquee .ticker-items { justify-content: flex-start; }
