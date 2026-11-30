@@ -17,13 +17,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero-actions .button:hover,.beer-bottom .button:hover,.whatsapp:hover,.contract-brewing .button:hover{background:#ffdf7c;box-shadow:0 0 28px #ffc43b40}
 .hero-actions .text-link:hover{color:var(--yellow)}
 .hero-image{z-index:0}.hero::after{z-index:1;background:linear-gradient(90deg,#12110ff5 0%,#12110fdb 31%,#12110f85 51%,#12110f00 73%)}
+.hero-seam { display: none; }
+
+@media (min-width: 1001px) {
+  .hero-image { container-type: size; }
+
+  .hero-seam {
+    --triptych-third: max(calc(100cqw / 3), 60cqh);
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    z-index: 2;
+    width: clamp(58px, 6vw, 122px);
+    transform: translateX(-50%);
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(19px);
+    backdrop-filter: blur(19px);
+    mask-image: linear-gradient(90deg, transparent, #000 42%, #000 58%, transparent);
+  }
+
+  .hero-seam-first { left: calc(50% - var(--triptych-third) / 2); }
+  .hero-seam-second { left: calc(50% + var(--triptych-third) / 2); }
+}
 .hero-product{position:absolute;z-index:1;right:0;top:0;width:49%;height:100%;pointer-events:none}
 .hero-product::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse at 54% 43%, #0c0b0ae0 0%, #0c0b0aae 37%, #0c0b0a34 67%, transparent 79%);
+  background: #090a0bd9;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  mask-image: radial-gradient(ellipse 58% 77% at 58% 50%, #000 28%, #000b 58%, #0004 80%, transparent 100%);
 }
 .hero-product>img{width:100%;height:100%;object-fit:contain;object-position:center top}
 .hero-product > .hero-pour { position: absolute; inset: 0; }

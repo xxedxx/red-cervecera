@@ -1,46 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
   <defs>
-    <path id="stream" d="M466-8C464 63 465 125 464 192S462 300 464 349C466 379 460 393 463 415S463 484 465 519"/>
-    <linearGradient id="pour-color" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="#fffdf2" stop-opacity=".88"/>
-      <stop offset=".76" stop-color="#fffdf8" stop-opacity=".96"/>
-      <stop offset="1" stop-color="#fff3d7" stop-opacity=".53"/>
+    <path id="stream" d="M465-6C463 45 468 91 463 137S467 208 463 251S460 313 464 350S459 399 462 431S462 488 465 519"/>
+    <linearGradient id="pour-color" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#d9a76a" stop-opacity=".48"/>
+      <stop offset=".3" stop-color="#fff5d9" stop-opacity=".93"/>
+      <stop offset=".62" stop-color="#fffdf5"/>
+      <stop offset="1" stop-color="#c8a479" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="contact-color">
+      <stop stop-color="#fff9e7" stop-opacity="0"/>
+      <stop offset=".51" stop-color="#fff9e7" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff9e7" stop-opacity="0"/>
     </linearGradient>
     <style>
-      .glints { animation: pour .64s linear infinite }
-      .flicker { animation: pour-faster .44s linear infinite }
-      .bubble {
-        animation: rise var(--rise-time, 3.6s) linear infinite;
-        animation-delay: var(--delay, 0s);
-      }
-      @keyframes pour { to { stroke-dashoffset: -82 } }
-      @keyframes pour-faster { to { stroke-dashoffset: -61 } }
-      @keyframes rise {
-        from { transform: translate(0, 65px); opacity: 0 }
-        22% { opacity: .8 }
-        78% { opacity: .58 }
-        to { transform: translate(var(--drift, 12px), -160px); opacity: 0 }
-      }
+      .glints { animation: pour .6s linear infinite }
+      .flicker { animation: pour-faster .72s linear infinite }
+      .contact { animation: hit .6s ease-in-out infinite alternate }
+      @keyframes pour { to { stroke-dashoffset: -78 } }
+      @keyframes pour-faster { to { stroke-dashoffset: -108 } }
+      @keyframes hit { to { opacity: .26 } }
       @media (prefers-reduced-motion: reduce) {
-        .glints, .flicker, .bubble { display: none }
+        .glints, .flicker, .contact { display: none }
       }
     </style>
   </defs>
+  <path fill="url(#pour-color)" d="M458-8C456 47 461 90 457 137S462 209 457 251S453 314 459 350S451 400 456 431S454 486 462 519L468 519C474 487 466 460 469 431S474 377 469 350S467 284 470 251S471 177 469 137S475 42 473-8Z"/>
   <g fill="none" stroke-linecap="round">
-    <use href="#stream" stroke="#e9bc75" stroke-width="22" opacity=".24"/>
-    <use href="#stream" stroke="url(#pour-color)" stroke-width="15"/>
-    <use href="#stream" class="glints" stroke="#fff" stroke-width="7" stroke-dasharray="16 8 39 19" opacity=".81"/>
-    <use href="#stream" class="flicker" stroke="#ffdda9" stroke-width="4" stroke-dasharray="3 12 21 25" opacity=".55"/>
-  </g>
-  <g fill="#ffecc34a" stroke="#fff1c9" stroke-width="2.2">
-    <circle class="bubble" cx="268" cy="899" r="5" style="--rise-time: 3s; --delay: -1.4s"/>
-    <circle class="bubble" cx="304" cy="969" r="7" style="--rise-time: 3.8s; --delay: -2.4s; --drift: -10px"/>
-    <circle class="bubble" cx="347" cy="1032" r="4" style="--rise-time: 2.6s; --delay: -.9s"/>
-    <circle class="bubble" cx="380" cy="1059" r="6" style="--rise-time: 4.1s; --delay: -3.4s"/>
-    <circle class="bubble" cx="475" cy="1102" r="4" style="--rise-time: 3.2s; --delay: -1.8s; --drift: -9px"/>
-    <circle class="bubble" cx="533" cy="1046" r="7" style="--rise-time: 3.5s; --delay: -.5s"/>
-    <circle class="bubble" cx="574" cy="905" r="5" style="--rise-time: 2.9s; --delay: -2s"/>
-    <circle class="bubble" cx="611" cy="974" r="6" style="--rise-time: 3.3s; --delay: -1.1s; --drift: -11px"/>
-    <circle class="bubble" cx="651" cy="906" r="4" style="--rise-time: 2.7s; --delay: -1.6s; --drift: -18px"/>
+    <use href="#stream" class="glints" stroke="#fffdf7" stroke-width="5" stroke-dasharray="10 16 33 19" opacity=".84"/>
+    <use href="#stream" class="flicker" stroke="#a87943" stroke-width="3" stroke-dasharray="18 48 6 36" stroke-dashoffset="-31" opacity=".46"/>
+    <path class="contact" d="M444 520Q465 515 486 520" stroke="url(#contact-color)" stroke-width="3"/>
   </g>
 </svg>
