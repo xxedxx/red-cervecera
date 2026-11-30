@@ -11,6 +11,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero-copy{position:relative;z-index:2;width:min(660px,calc(100% - var(--edge) - var(--edge)));padding:64px 0}
 .hero h1{font-size:clamp(54px,6.5vw,94px);line-height:1.14;letter-spacing:-.025em}
 .hero h1 span:last-child{color:var(--neon-core)}
+.hero-word { min-height: 1.14em; }
+.hero-word.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: .045em;
+  height: .86em;
+  margin-inline-start: .075em;
+  vertical-align: -.025em;
+  background: var(--neon-core);
+}
 .neon-text{color:var(--neon-core);text-shadow:0 0 2px #fff8d5,0 0 14px #ffce6370,0 0 42px #ffb82d35}
 .hero-copy>p:not(.hero-kicker){font-size:18px;line-height:1.75;max-width:490px;margin-top:28px;color:#f0e9da}
 .hero-actions{gap:26px;margin-top:30px}.hero-actions .button,.beer-bottom .button,.whatsapp,.contract-brewing .button{background:linear-gradient(145deg,#ffe78e,#ffd04a);border-color:#ffe192;box-shadow:0 0 22px #ffc43b20;color:#211a0c}

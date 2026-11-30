@@ -26,6 +26,7 @@ function updateLandingHeader() {
     hero.classList.toggle('is-covered', !heroVisible);
     updateReservationShortcut();
     syncHeroVideo();
+    syncHeroTyping();
   }
 
   const readingLine = Math.max(headerBottom + 24, window.innerHeight * 0.34);
@@ -178,3 +179,51 @@ const syncHeroVideo = (()=>{
  return sync;
 })();
 syncHeroVideo();
+
+const syncHeroTyping = (() => {
+  const word = hero.querySelector('.hero-word');
+  if (!word) return () => {};
+
+  const words = ['CERVECERÍA.', 'ARTESANALES.', 'MÚSICA.', 'AMBIENTE.'];
+  let index = 0;
+  let length = words[0].length;
+  let deleting = true;
+  let timer;
+
+  function step() {
+    length += deleting ? -1 : 1;
+    word.textContent = words[index].slice(0, length);
+    let delay = deleting ? 45 : 85;
+    word.classList.add('is-typing');
+
+    if (length === 0) {
+      index = (index + 1) % words.length;
+      deleting = false;
+      delay = 130;
+    } else if (!deleting && length === words[index].length) {
+      deleting = true;
+      delay = 1900;
+      word.classList.remove('is-typing');
+    }
+    timer = setTimeout(step, delay);
+  }
+
+  function sync() {
+    clearTimeout(timer);
+    word.classList.remove('is-typing');
+
+    if (reducedMotion.matches) {
+      index = 0;
+      length = words[0].length;
+      deleting = true;
+      word.textContent = words[0];
+    } else if (heroVisible && !document.hidden) {
+      timer = setTimeout(step, 2100);
+    }
+  }
+
+  document.addEventListener('visibilitychange', sync);
+  reducedMotion.addEventListener('change', sync);
+  return sync;
+})();
+syncHeroTyping();

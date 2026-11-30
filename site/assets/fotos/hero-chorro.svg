@@ -2,10 +2,10 @@
   <defs>
     <path id="stream" d="M465-6C463 45 468 91 463 137S467 208 463 251S460 313 464 350S459 399 462 431S462 488 465 519"/>
     <linearGradient id="pour-color" x1="0" x2="1" y1="0" y2="0">
-      <stop stop-color="#d9a76a" stop-opacity=".48"/>
-      <stop offset=".3" stop-color="#fff5d9" stop-opacity=".93"/>
-      <stop offset=".62" stop-color="#fffdf5"/>
-      <stop offset="1" stop-color="#c8a479" stop-opacity=".5"/>
+      <stop stop-color="#b08239" stop-opacity=".54"/>
+      <stop offset=".3" stop-color="#efc575" stop-opacity=".91"/>
+      <stop offset=".62" stop-color="#ffe5a9"/>
+      <stop offset="1" stop-color="#ad7432" stop-opacity=".53"/>
     </linearGradient>
     <linearGradient id="contact-color">
       <stop stop-color="#fff9e7" stop-opacity="0"/>
@@ -13,21 +13,30 @@
       <stop offset="1" stop-color="#fff9e7" stop-opacity="0"/>
     </linearGradient>
     <style>
-      .glints { animation: pour .6s linear infinite }
-      .flicker { animation: pour-faster .72s linear infinite }
+      .flow { transform-origin: 465px 519px; animation: sway 1.35s ease-in-out infinite }
+      .glints { animation: pour .38s linear infinite }
+      .flicker { animation: pour-faster .54s linear infinite }
       .contact { animation: hit .6s ease-in-out infinite alternate }
+      @keyframes sway {
+        0%, 100% { transform: skewX(-.25deg) }
+        40% { transform: skewX(.32deg) }
+        73% { transform: skewX(-.08deg) }
+      }
       @keyframes pour { to { stroke-dashoffset: -78 } }
       @keyframes pour-faster { to { stroke-dashoffset: -108 } }
       @keyframes hit { to { opacity: .26 } }
       @media (prefers-reduced-motion: reduce) {
+        .flow { animation: none }
         .glints, .flicker, .contact { display: none }
       }
     </style>
   </defs>
-  <path fill="url(#pour-color)" d="M458-8C456 47 461 90 457 137S462 209 457 251S453 314 459 350S451 400 456 431S454 486 462 519L468 519C474 487 466 460 469 431S474 377 469 350S467 284 470 251S471 177 469 137S475 42 473-8Z"/>
-  <g fill="none" stroke-linecap="round">
-    <use href="#stream" class="glints" stroke="#fffdf7" stroke-width="5" stroke-dasharray="10 16 33 19" opacity=".84"/>
-    <use href="#stream" class="flicker" stroke="#a87943" stroke-width="3" stroke-dasharray="18 48 6 36" stroke-dashoffset="-31" opacity=".46"/>
-    <path class="contact" d="M444 520Q465 515 486 520" stroke="url(#contact-color)" stroke-width="3"/>
+  <g class="flow">
+    <path fill="url(#pour-color)" d="M461-8C459 48 464 91 459 139S464 209 460 253S456 315 461 351S455 401 458 432S456 485 463 519L467 519C471 486 464 460 466 431S470 378 467 350S465 285 467 251S469 176 467 137S473 44 471-8Z"/>
+    <g fill="none" stroke-linecap="round">
+      <use href="#stream" class="glints" stroke="#fff7d9" stroke-width="2.3" stroke-dasharray="10 16 33 19" opacity=".82"/>
+      <use href="#stream" class="flicker" stroke="#ad7432" stroke-width="2" stroke-dasharray="18 48 6 36" stroke-dashoffset="-31" opacity=".58"/>
+      <path class="contact" d="M450 520Q465 517 480 520" stroke="url(#contact-color)" stroke-width="2"/>
+    </g>
   </g>
 </svg>
