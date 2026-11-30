@@ -36,16 +36,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .landing main { position: relative; z-index: 1; }
+  .site-footer.can-unveil { position: sticky; bottom: 0; }
+  .site-footer.can-unveil:focus-within { position: relative; }
+}
+
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
   @media (prefers-reduced-motion: no-preference) {
-    .site-footer {
+    .site-footer:not(.can-unveil) {
       position: relative;
       isolation: isolate;
       view-timeline-name: --footer-view;
       overflow: clip;
     }
 
-    .site-footer::after {
+    .site-footer:not(.can-unveil)::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -57,7 +63,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       animation-range: entry 0% entry 100%;
     }
 
-    .site-footer:focus-within::after { animation: none; visibility: hidden; }
+    .site-footer:not(.can-unveil):focus-within::after { animation: none; visibility: hidden; }
 
     @keyframes footer-unveil {
       from { transform: translateY(0); }
@@ -334,6 +340,80 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .contract-brewing .parallax-frame::after {
     background: linear-gradient(180deg, transparent 62%, #14110f75 83%, #14110f);
   }
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: max(18px, var(--edge));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 8;
+}
+
+.whatsapp-float > summary {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin-left: auto;
+  border: 1px solid #d6b378;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 5px 22px #0003;
+  cursor: pointer;
+  list-style: none;
+}
+
+.whatsapp-float > summary::-webkit-details-marker { display: none; }
+.whatsapp-float > summary:hover,
+.whatsapp-float[open] > summary { background: #fff7df; }
+
+.whatsapp-isotype {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 76px;
+  height: 76px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  clip-path: polygon(50% 21%, 78% 37%, 78% 63%, 50% 79%, 22% 63%, 22% 37%);
+}
+
+.whatsapp-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+  border: 1px solid white;
+  border-radius: 50%;
+  color: white;
+  background: #146c43;
+}
+
+.whatsapp-float-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: min(244px, calc(100vw - 36px));
+  padding: 14px;
+  border: 1px solid #d3b785;
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 8px 28px #0003;
+}
+.whatsapp-float-panel p { margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.whatsapp-float-panel a {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 8px;
+  border-top: 1px solid #d8c9ae;
+  font-size: 15px;
+}
+.whatsapp-float-panel a:hover { color: #146c43; }
+
+@media (max-width: 760px) {
+  .mobile-reserve.visible + .whatsapp-float { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
 .site-footer {

@@ -90,6 +90,32 @@ new IntersectionObserver(([entry]) => {
   updateReservationShortcut();
 }).observe(document.querySelector('#reservas'));
 
+// A footer taller than the available viewport follows the normal page flow.
+const siteFooter = document.querySelector('.site-footer');
+function updateFooterUnveil() {
+  const headerHeight = siteHeader.getBoundingClientRect().height;
+  siteFooter.classList.toggle('can-unveil', siteFooter.offsetHeight <= window.innerHeight - headerHeight);
+}
+new ResizeObserver(updateFooterUnveil).observe(siteFooter);
+window.addEventListener('resize', updateFooterUnveil);
+updateFooterUnveil();
+
+const whatsappFloat = document.querySelector('.whatsapp-float');
+if (whatsappFloat) {
+  document.addEventListener('click', event => {
+    if (whatsappFloat.open && !whatsappFloat.contains(event.target)) whatsappFloat.open = false;
+  });
+  whatsappFloat.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && whatsappFloat.open) {
+      whatsappFloat.open = false;
+      whatsappFloat.querySelector('summary').focus();
+    }
+  });
+  whatsappFloat.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { whatsappFloat.open = false; });
+  });
+}
+
 // Venue photographs stay associated with their real location.
 const venueGalleries={
  barranco:[{src:'locales/barranco-musica.jpg',alt:'Músicos y clientes en Red Cervecera Barranco',caption:'Barranco · Música y encuentros en el local'},{src:'locales/barranco-ambiente.jpg',alt:'Ambiente del local de Red Cervecera Barranco',caption:'Barranco · Una mesa para compartir'}],
