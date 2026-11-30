@@ -623,6 +623,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 @media (max-width: 760px) {
   .hero-copy { padding-bottom: 44px; }
+  .hero::after {
+    background: linear-gradient(0deg, #141210fa, #141210d9 34%, #14121073 53%, #1412100d 88%);
+  }
+  .hero-product::before {
+    background: #090a0b8c;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .hero-video-play {
+    top: 16px;
+    bottom: auto;
+    left: var(--edge);
+    right: auto;
+    z-index: 3;
+  }
   .hero-pour-motion { opacity: .9; }
 
   .whatsapp-float {

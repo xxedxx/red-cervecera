@@ -22,8 +22,11 @@ function updateLandingHeader() {
   const scrollY = Math.max(0, window.scrollY);
   siteHeader.classList.toggle('is-compact', scrollY > threshold);
 
+  const headerBottom = siteHeader.offsetHeight;
+  const heroInView = curtainEdge.getBoundingClientRect().top > headerBottom;
+
   // Ignore scroll shifts caused by the 20% height change.
-  if (!mobileLayout.matches || scrollY <= 20 || navigation.classList.contains('open')) {
+  if (!mobileLayout.matches || heroInView || scrollY <= 20 || navigation.classList.contains('open')) {
     siteHeader.classList.remove('is-hidden-mobile');
     mobileScrollAnchor = scrollY;
   } else if (Math.abs(scrollY - mobileScrollAnchor) >= 24) {
@@ -31,8 +34,6 @@ function updateLandingHeader() {
     mobileScrollAnchor = scrollY;
   }
 
-  const headerBottom = siteHeader.offsetHeight;
-  const heroInView = curtainEdge.getBoundingClientRect().top > headerBottom;
   if (heroVisible !== heroInView) {
     heroVisible = heroInView;
     hero.classList.toggle('is-covered', !heroVisible);
@@ -214,13 +215,50 @@ photoDialog.addEventListener('close',()=>{document.body.style.overflow=previousB
 })();
 
 // Edited footage from the two supplied reels; responsive video and static fallback.
-const syncHeroVideo = (()=>{
- const video=document.querySelector('.hero-video');
- const connection=navigator.connection,portrait=matchMedia('(max-width:1000px)');let failed=false;
- function sync(){const allowed=!reducedMotion.matches&&!connection?.saveData&&!failed;if(allowed&&heroVisible&&!document.hidden){const source=portrait.matches?video.dataset.mobileSrc:video.dataset.src;if(video.getAttribute('src')!==source){video.classList.remove('is-playing');video.poster='/assets/hero-reels-'+(portrait.matches?'mobile':'triptych')+'-poster.jpg';video.src=source;video.load()}video.play().catch(()=>{video.classList.remove('is-playing')})}else{video.pause();if(!allowed)video.classList.remove('is-playing')}}
- video.addEventListener('playing',()=>video.classList.add('is-playing'));video.addEventListener('error',()=>{failed=true;sync()});
- document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',sync);connection?.addEventListener('change',sync);portrait.addEventListener('change',sync);
- return sync;
+const syncHeroVideo = (() => {
+  const video = document.querySelector('.hero-video');
+  const playButton = document.querySelector('.hero-video-play');
+  const portrait = matchMedia('(max-width: 1000px)');
+  const connection = navigator.connection;
+
+  function sync() {
+    const source = portrait.matches ? video.dataset.mobileSrc : video.dataset.src;
+    const allowed = !reducedMotion.matches && !connection?.saveData;
+    playButton.hidden = true;
+
+    if (!allowed || !heroVisible || document.hidden) {
+      video.pause();
+      if (!allowed) video.classList.remove('is-playing');
+      return;
+    }
+
+    if (video.getAttribute('src') !== source) {
+      video.classList.remove('is-playing');
+      video.poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
+      video.src = source;
+    }
+    if (video.error) return;
+
+    video.muted = true;
+    video.play().catch(error => {
+      if (error.name === 'NotAllowedError' && heroVisible && mobileLayout.matches) {
+        playButton.hidden = false;
+      }
+    });
+  }
+
+  video.addEventListener('playing', () => {
+    video.classList.add('is-playing');
+    playButton.hidden = true;
+  });
+  video.addEventListener('error', () => video.classList.remove('is-playing'));
+  playButton.addEventListener('click', sync);
+  document.addEventListener('visibilitychange', sync);
+  reducedMotion.addEventListener('change', sync);
+  connection?.addEventListener('change', sync);
+  portrait.addEventListener('change', sync);
+  mobileLayout.addEventListener('change', sync);
+  return sync;
 })();
 syncHeroVideo();
 
