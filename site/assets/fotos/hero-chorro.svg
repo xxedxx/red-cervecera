@@ -32,10 +32,14 @@
     </style>
   </defs>
   <g class="flow">
-    <path fill="url(#pour-color)" d="M461-8C459 48 464 91 459 139S464 209 460 253S456 315 461 351S455 401 458 432S456 485 463 519L467 519C471 486 464 460 466 431S470 378 467 350S465 285 467 251S469 176 467 137S473 44 471-8Z"/>
+    <g transform="translate(465) scale(3 1) translate(-465)">
+      <path fill="url(#pour-color)" d="M461-8C459 48 464 91 459 139S464 209 460 253S456 315 461 351S455 401 458 432S456 485 463 519L467 519C471 486 464 460 466 431S470 378 467 350S465 285 467 251S469 176 467 137S473 44 471-8Z"/>
+      <g fill="none" stroke-linecap="round">
+        <use href="#stream" class="glints" stroke="#fff7d9" stroke-width="2.3" stroke-dasharray="10 16 33 19" opacity=".82"/>
+        <use href="#stream" class="flicker" stroke="#ad7432" stroke-width="2" stroke-dasharray="18 48 6 36" stroke-dashoffset="-31" opacity=".58"/>
+      </g>
+    </g>
     <g fill="none" stroke-linecap="round">
-      <use href="#stream" class="glints" stroke="#fff7d9" stroke-width="2.3" stroke-dasharray="10 16 33 19" opacity=".82"/>
-      <use href="#stream" class="flicker" stroke="#ad7432" stroke-width="2" stroke-dasharray="18 48 6 36" stroke-dashoffset="-31" opacity=".58"/>
       <path class="contact" d="M450 520Q465 517 480 520" stroke="url(#contact-color)" stroke-width="2"/>
     </g>
   </g>
