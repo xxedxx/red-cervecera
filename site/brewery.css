@@ -783,6 +783,13 @@ html.landing {
     --landing-logo-size: 62px;
     --landing-brand-size: 24px;
   }
+  .site-header { transition: height 240ms ease, box-shadow 240ms ease, transform 240ms ease; }
+  .site-header.is-hidden-mobile { transform: translateY(-105%); }
+  .site-header.is-hidden-mobile:has(:focus-visible) { transform: none; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
 }
 
 @media (max-width: 360px) {

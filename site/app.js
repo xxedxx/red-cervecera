@@ -14,13 +14,23 @@ let currentSectionLink = null;
 let headerFrame = 0;
 let heroVisible = true;
 let bookingVisible = false;
+let mobileScrollAnchor = Math.max(0, window.scrollY);
 
 function updateLandingHeader() {
   headerFrame = 0;
   const threshold = siteHeader.classList.contains('is-compact') ? 16 : 64;
-  siteHeader.classList.toggle('is-compact', window.scrollY > threshold);
+  const scrollY = Math.max(0, window.scrollY);
+  siteHeader.classList.toggle('is-compact', scrollY > threshold);
 
-  const headerBottom = siteHeader.getBoundingClientRect().bottom;
+  if (!mobileLayout.matches || scrollY <= 20 || navigation.classList.contains('open')) {
+    siteHeader.classList.remove('is-hidden-mobile');
+    mobileScrollAnchor = scrollY;
+  } else if (Math.abs(scrollY - mobileScrollAnchor) >= 12) {
+    siteHeader.classList.toggle('is-hidden-mobile', scrollY > mobileScrollAnchor);
+    mobileScrollAnchor = scrollY;
+  }
+
+  const headerBottom = siteHeader.offsetHeight;
   const heroInView = curtainEdge.getBoundingClientRect().top > headerBottom;
   if (heroVisible !== heroInView) {
     heroVisible = heroInView;
