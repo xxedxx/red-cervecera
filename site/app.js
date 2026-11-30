@@ -3,7 +3,8 @@ const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('#navigation');
 const hero = document.querySelector('.hero');
 const curtainEdge = document.querySelector('.ticker');
-const mobileReservation = document.querySelector('.mobile-reserve');
+const whatsappFloat = document.querySelector('.whatsapp-float');
+const mobileLayout = matchMedia('(max-width: 760px)');
 const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
   link,
   section: document.getElementById(link.hash.slice(1))
@@ -24,7 +25,7 @@ function updateLandingHeader() {
   if (heroVisible !== heroInView) {
     heroVisible = heroInView;
     hero.classList.toggle('is-covered', !heroVisible);
-    updateReservationShortcut();
+    updateMobileWhatsApp();
     syncHeroVideo();
     syncHeroTyping();
   }
@@ -81,14 +82,18 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
  viewport.addEventListener('focusin',()=>{focused=true;viewport.classList.add('is-browsing');sync()});viewport.addEventListener('focusout',()=>setTimeout(()=>{if(!viewport.contains(document.activeElement)){focused=false;viewport.classList.remove('is-browsing');viewport.scrollLeft=0;sync()}},0));
  new ResizeObserver(measure).observe(viewport);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1}).observe(viewport);document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',()=>{viewport.scrollLeft=0;measure();sync()});measure();sync();
 })();
-// Keep the mobile reservation shortcut out of the hero and booking form.
-function updateReservationShortcut() {
-  mobileReservation.classList.toggle('visible', !heroVisible && !bookingVisible);
+// Keep the mobile WhatsApp bar out of the hero and booking form.
+function updateMobileWhatsApp() {
+  const visible = !heroVisible && !bookingVisible;
+  whatsappFloat.classList.toggle('mobile-visible', visible);
+  if (mobileLayout.matches && !visible) whatsappFloat.open = false;
 }
+
+mobileLayout.addEventListener('change', updateMobileWhatsApp);
 
 new IntersectionObserver(([entry]) => {
   bookingVisible = entry.isIntersecting;
-  updateReservationShortcut();
+  updateMobileWhatsApp();
 }).observe(document.querySelector('#reservas'));
 
 // A footer taller than the available viewport follows the normal page flow.
@@ -101,7 +106,6 @@ new ResizeObserver(updateFooterUnveil).observe(siteFooter);
 window.addEventListener('resize', updateFooterUnveil);
 updateFooterUnveil();
 
-const whatsappFloat = document.querySelector('.whatsapp-float');
 if (whatsappFloat) {
   document.addEventListener('click', event => {
     if (whatsappFloat.open && !whatsappFloat.contains(event.target)) whatsappFloat.open = false;

@@ -40,5 +40,10 @@
     "source": "OpenAI ImageGen",
     "original": "tequenos.jpg",
     "prompt": "Create a square alternate editorial food photograph of the exact same golden tequeños and chunky guacamole in a white ramekin on a deep blue plate from this reference. Show a slightly lower three-quarter view with the tequeños arranged around the same sauce, one with a torn end showing the melted cheese beside the bowl, without a hand in frame. Natural soft side light, same light wood table, faithful golden color and texture, center the food for 4:3 website crop. No text or new ingredients."
+  },
+  "fotos/maquila-malta-enfoque-movil.webp": {
+    "source": "OpenAI ImageGen",
+    "original": "fotos/maquila-malta.webp",
+    "description": "Encuadre móvil centrado en la malta y el tanque de la imagen referencial de Maquila."
   }
 }
