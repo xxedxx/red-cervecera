@@ -209,6 +209,57 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .plan{padding-top:80px;padding-bottom:80px;background:#1c1915}.booking-eyebrow{color:#f0c365}.experience h2{font-size:clamp(36px,3.6vw,52px);line-height:1.22}.experience>p{color:#d0c5b3}.booking-steps span{color:#cbbfae}.booking-steps li::before{border-color:#86714c;color:#f0c365}
 .booking h2{color:var(--neon-core);text-shadow:0 0 25px #ffd05a30}.booking>p{color:#d0c5b3}.experience .social-link{color:#ffe19a}
 .fields input:focus,.fields select:focus,.fields textarea:focus{outline-color:#a57525;border-color:#a57525}.booking-status{background:#f4e6c3;color:#5f4516}
+.booking-date-control { position: relative; display: block; }
+.booking-date-preview { display: none; }
+
+@media (max-width: 760px) {
+  #booking-form .booking-date-control > input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  #booking-form .booking-date-control > input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .booking-date-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 52px;
+    padding: 10px;
+    border: 1px solid #c5c9bc;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .booking-date-preview svg { width: 17px; height: 17px; flex: none; }
+  .booking-date-control:focus-within .booking-date-preview {
+    outline: 2px solid #a57525;
+    outline-offset: 2px;
+  }
+  .booking-date-control > :user-invalid + .booking-date-preview { border-color: #af3830; }
+}
+
+@media (min-width: 390px) and (max-width: 760px) {
+  #booking-form .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #booking-form .fields :is(.booking-date-label, .booking-time-label):nth-child(n) { grid-column: auto; }
+}
+
 .footer{background:#151310}.footer-top>p{color:#d1c6b5}.footer nav{max-width:800px;gap:16px 24px}.footer nav a{font-size:13px}.footer nav a:hover{color:#ffe19a}.responsible{color:#b7aa96}
 @media(min-width:1600px){.hero h1{font-size:94px}.hero{min-height:740px}.hero-product{width:50%}}
 @media(max-width:1250px){.header nav{gap:16px;font-size:13px}.header .brand span{font-size:26px}.header .brand img{width:66px;height:66px}.header .button{font-size:13px;padding:13px 15px}.hero h1{font-size:7vw}.hero-copy{width:58%}.hero-product{width:47%}.hero-copy>p:not(.hero-kicker){max-width:440px}.brewery-story{gap:0 48px}.beers{column-gap:38px}.events{gap:40px}}

@@ -64,9 +64,22 @@ syncBookingVenue();
 function limaDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 date.min=limaDate();
 document.querySelectorAll('.venue-reserve').forEach(link=>link.addEventListener('click',()=>{local.value=link.dataset.venue;syncBookingVenue()}));
-function inquiryUrl(){const parts=date.value.split('-');const dateText=`${parts[2]}/${parts[1]}/${parts[0]}`;const people=document.querySelector('#people').value;const guests=people==='1'?'1 persona':`${people} personas`;const occasion=document.querySelector('#occasion').value;const notes=document.querySelector('#booking-notes').value.trim();const name=document.querySelector('#guest-name').value.trim();let message=`Hola, equipo de Red Cervecera. Soy ${name}. Me gustaría consultar una reserva en ${local.value} para ${guests}. Motivo: ${occasion}. Fecha: ${dateText}, a las ${document.querySelector('#time').value}.`;if(notes)message+=` Detalles: ${notes}`;message+=' ¿Podrían confirmar disponibilidad y ayudarme a coordinar? Gracias.';return `https://wa.me/${reservationPhones[local.value]}?text=${encodeURIComponent(message)}`}
+function inquiryUrl(){const dateText=formatBookingDate(date.value);const people=document.querySelector('#people').value;const guests=people==='1'?'1 persona':`${people} personas`;const occasion=document.querySelector('#occasion').value;const notes=document.querySelector('#booking-notes').value.trim();const name=document.querySelector('#guest-name').value.trim();let message=`Hola, equipo de Red Cervecera. Soy ${name}. Me gustaría consultar una reserva en ${local.value} para ${guests}. Motivo: ${occasion}. Fecha: ${dateText}, a las ${document.querySelector('#time').value}.`;if(notes)message+=` Detalles: ${notes}`;message+=' ¿Podrían confirmar disponibilidad y ayudarme a coordinar? Gracias.';return `https://wa.me/${reservationPhones[local.value]}?text=${encodeURIComponent(message)}`}
 document.querySelectorAll('[data-occasion]').forEach(link=>link.addEventListener('click',()=>{document.querySelector('#occasion').value=link.dataset.occasion;status.hidden=true}));
-date.addEventListener('input',()=>date.setCustomValidity(''));
+const bookingDateValue = document.querySelector('#booking-date-value');
+function formatBookingDate(value) {
+  return value.split('-').reverse().join('/');
+}
+function updateBookingDatePreview() {
+  if (bookingDateValue) bookingDateValue.textContent = formatBookingDate(date.value) || 'Elegir fecha';
+}
+date.addEventListener('input', () => {
+  date.setCustomValidity('');
+  updateBookingDatePreview();
+});
+date.addEventListener('change', updateBookingDatePreview);
+window.addEventListener('pageshow', updateBookingDatePreview);
+updateBookingDatePreview();
 document.querySelector('#booking-form').addEventListener('submit',event=>{event.preventDefault();date.min=limaDate();if(date.value<date.min){date.setCustomValidity('Elige hoy o una fecha futura.');date.reportValidity();return}const url=inquiryUrl();window.open(url,'_blank','noopener,noreferrer');status.replaceChildren(document.createTextNode(`Tu solicitud para ${local.value} está lista. `));const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Continuar en WhatsApp';status.append(link);status.hidden=false;});
 
 // Continuous beer marquee with one duplicate set for a seamless wrap.
