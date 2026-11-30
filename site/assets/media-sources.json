@@ -20,5 +20,25 @@
     "source": "OpenAI ImageGen",
     "original": "fotos/hero-copa.webp",
     "description": "Recorte transparente de la copa de Red Cervecera a partir de la fotografía original, para componer sobre el video del hero."
+  },
+  "fotos/pizza-carta-alternativa.webp": {
+    "source": "OpenAI ImageGen",
+    "original": "fotos/pizza-carta.webp",
+    "prompt": "Make a square photorealistic alternate restaurant photograph of the exact same Red Cervecera ham and cheese pizza shown in the reference. Preserve its pink thin folded ham, melted white cheese, red sauce and blistered crust, black plate and light wood table. New high three-quarter viewpoint with one slice lifted just above the rest by a metal pizza server, appetizing natural side light, realistic, centered safe crop for a website food tile. No new toppings, text, type or decorative graphics."
+  },
+  "fotos/hamburguesa-carta-alternativa.webp": {
+    "source": "OpenAI ImageGen",
+    "original": "fotos/hamburguesa-carta.webp",
+    "prompt": "Create a square photorealistic alternate restaurant photograph featuring the exact same Red Cervecera burger in the reference: seeded bun, lettuce, tomato, cheese, egg and bacon as pictured, the same small sauces in black containers and amber beer softly out of focus. Show the burger from a low three-quarter angle from the other side, clean daylight, same neutral wood and black plate, centered so the full burger fits a square or 4:3 website crop. Preserve the dish's ingredients, no new toppings or text, avoid legible logo alterations."
+  },
+  "fotos/alitas-carta-alternativa.webp": {
+    "source": "OpenAI ImageGen",
+    "original": "fotos/alitas-carta.webp",
+    "prompt": "Create a square alternate editorial food photograph of the same Red Cervecera glazed chicken wings with golden thick-cut fries in a small stainless basket, dark dipping sauce, and blue plate from the reference. Use a closer, low oblique angle with glossy wings as the hero and the fry basket visible behind, neutral wood table and soft natural daylight. Keep the dish ingredients, glaze and serving style consistent, no text, no new garnish or presentation clutter. Keep main food in the center for a 4:3 crop."
+  },
+  "fotos/tequenos-carta-alternativa.webp": {
+    "source": "OpenAI ImageGen",
+    "original": "tequenos.jpg",
+    "prompt": "Create a square alternate editorial food photograph of the exact same golden tequeños and chunky guacamole in a white ramekin on a deep blue plate from this reference. Show a slightly lower three-quarter view with the tequeños arranged around the same sauce, one with a torn end showing the melted cheese beside the bowl, without a hand in frame. Natural soft side light, same light wood table, faithful golden color and texture, center the food for 4:3 website crop. No text or new ingredients."
   }
 }

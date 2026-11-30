@@ -1,46 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536" shape-rendering="geometricPrecision">
   <defs>
-    <path id="stream" d="M465-6C463 45 468 91 463 137S467 208 463 251S460 313 464 350S459 399 462 431S462 488 465 519"/>
-    <linearGradient id="pour-color" x1="0" x2="1" y1="0" y2="0">
-      <stop stop-color="#b08239" stop-opacity=".54"/>
-      <stop offset=".3" stop-color="#efc575" stop-opacity=".91"/>
-      <stop offset=".62" stop-color="#ffe5a9"/>
-      <stop offset="1" stop-color="#ad7432" stop-opacity=".53"/>
+    <path id="stream" d="M452-8H478C477 142 478 266 476 392C476 456 474 500 471 519H459C456 501 454 456 454 392C452 266 453 142 452-8Z"/>
+    <linearGradient id="amber">
+      <stop stop-color="#b08239" stop-opacity=".42"/>
+      <stop offset=".29" stop-color="#efc575" stop-opacity=".92"/>
+      <stop offset=".67" stop-color="#ffe5a9"/>
+      <stop offset="1" stop-color="#ad7432" stop-opacity=".48"/>
     </linearGradient>
-    <linearGradient id="contact-color">
-      <stop stop-color="#fff9e7" stop-opacity="0"/>
-      <stop offset=".51" stop-color="#fff9e7" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#fff9e7" stop-opacity="0"/>
+    <linearGradient id="reflections" gradientUnits="userSpaceOnUse" x1="465" x2="465" y1="0" y2="142" spreadMethod="repeat">
+      <stop stop-color="#fff7d9" stop-opacity="0"/>
+      <stop offset=".30" stop-color="#fff7d9" stop-opacity=".10"/>
+      <stop offset=".57" stop-color="#fff7d9" stop-opacity=".52"/>
+      <stop offset=".82" stop-color="#fff7d9" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#fff7d9" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 142" dur=".60s" repeatCount="indefinite"/>
     </linearGradient>
     <style>
-      .flow { transform-origin: 465px 519px; animation: sway 1.35s ease-in-out infinite }
-      .glints { animation: pour .38s linear infinite }
-      .flicker { animation: pour-faster .54s linear infinite }
-      .contact { animation: hit .6s ease-in-out infinite alternate }
-      @keyframes sway {
-        0%, 100% { transform: skewX(-.25deg) }
-        40% { transform: skewX(.32deg) }
-        73% { transform: skewX(-.08deg) }
-      }
-      @keyframes pour { to { stroke-dashoffset: -78 } }
-      @keyframes pour-faster { to { stroke-dashoffset: -108 } }
-      @keyframes hit { to { opacity: .26 } }
-      @media (prefers-reduced-motion: reduce) {
-        .flow { animation: none }
-        .glints, .flicker, .contact { display: none }
-      }
+      @media (prefers-reduced-motion: reduce) { .reflections { display: none } }
     </style>
   </defs>
-  <g class="flow">
-    <g transform="translate(465) scale(3 1) translate(-465)">
-      <path fill="url(#pour-color)" d="M461-8C459 48 464 91 459 139S464 209 460 253S456 315 461 351S455 401 458 432S456 485 463 519L467 519C471 486 464 460 466 431S470 378 467 350S465 285 467 251S469 176 467 137S473 44 471-8Z"/>
-      <g fill="none" stroke-linecap="round">
-        <use href="#stream" class="glints" stroke="#fff7d9" stroke-width="2.3" stroke-dasharray="10 16 33 19" opacity=".82"/>
-        <use href="#stream" class="flicker" stroke="#ad7432" stroke-width="2" stroke-dasharray="18 48 6 36" stroke-dashoffset="-31" opacity=".58"/>
-      </g>
-    </g>
-    <g fill="none" stroke-linecap="round">
-      <path class="contact" d="M450 520Q465 517 480 520" stroke="url(#contact-color)" stroke-width="2"/>
-    </g>
-  </g>
+  <use href="#stream" fill="url(#amber)"/>
+  <use class="reflections" href="#stream" fill="url(#reflections)"/>
 </svg>

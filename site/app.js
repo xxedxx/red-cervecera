@@ -117,6 +117,14 @@ if (whatsappFloat) {
   });
 }
 
+document.querySelectorAll('.food-photo-button').forEach(button => {
+  button.addEventListener('click', () => {
+    button.toggleAttribute('data-hover-suppressed', true);
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+  });
+  button.addEventListener('pointerleave', () => button.removeAttribute('data-hover-suppressed'));
+});
+
 // Venue photographs stay associated with their real location.
 const venueGalleries={
  barranco:[{src:'locales/barranco-musica.jpg',alt:'Músicos y clientes en Red Cervecera Barranco',caption:'Barranco · Música y encuentros en el local'},{src:'locales/barranco-ambiente.jpg',alt:'Ambiente del local de Red Cervecera Barranco',caption:'Barranco · Una mesa para compartir'}],
