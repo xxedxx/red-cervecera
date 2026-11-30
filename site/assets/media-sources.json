@@ -11,5 +11,9 @@
     "original": "https://www.redcervecera.com/images/cursos/redcervecera-banner-cursos-elaboracion.jpg",
     "author": "Red Cervecera",
     "description": "Fotografías del curso de elaboración de Red Cervecera, optimizadas para la web."
+  },
+  "fotos/maquila-malta.webp": {
+    "source": "OpenAI ImageGen",
+    "description": "Imagen referencial generada para Maquila. Escena de elaboración artesanal con malta triturada y un tanque de acero iluminado en tonos ámbar. Variante móvil redimensionada a 900 px."
   }
 }

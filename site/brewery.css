@@ -220,14 +220,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 .beers .parallax-frame {
   --photo-travel: clamp(310px, 49svh, 580px);
-  --photo-focus: 54% 43%;
+  --photo-focus: 60% 43%;
+  background: #14110f;
 }
 
-.beers .parallax-frame img { filter: brightness(1.22); }
+.beers .parallax-frame img {
+  position: absolute;
+  right: -6%;
+  width: 25%;
+  filter: brightness(1.17);
+}
 
 .beers .parallax-frame::after {
-  background: linear-gradient(90deg, #14110fd9, #14110f65 38%, #14110fa1 100%),
-    linear-gradient(0deg, #14110fe8, transparent 65%);
+  background: linear-gradient(90deg, #14110f 75%, #14110ff0 80%, #14110f55 91%, #14110f16),
+    linear-gradient(0deg, #14110fb3, transparent 54%);
 }
 
 .beers .beer-slide h3,
@@ -236,7 +242,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 .contract-brewing .parallax-frame {
   --photo-travel: clamp(125px, 19svh, 195px);
-  --photo-focus: center;
+  --photo-focus: center 57%;
   bottom: auto;
   height: var(--maquila-photo-height);
 }
