@@ -22,10 +22,11 @@ function updateLandingHeader() {
   const scrollY = Math.max(0, window.scrollY);
   siteHeader.classList.toggle('is-compact', scrollY > threshold);
 
+  // Ignore scroll shifts caused by the 20% height change.
   if (!mobileLayout.matches || scrollY <= 20 || navigation.classList.contains('open')) {
     siteHeader.classList.remove('is-hidden-mobile');
     mobileScrollAnchor = scrollY;
-  } else if (Math.abs(scrollY - mobileScrollAnchor) >= 12) {
+  } else if (Math.abs(scrollY - mobileScrollAnchor) >= 24) {
     siteHeader.classList.toggle('is-hidden-mobile', scrollY > mobileScrollAnchor);
     mobileScrollAnchor = scrollY;
   }
