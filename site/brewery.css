@@ -67,13 +67,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   width: 100%;
   height: 100%;
 }
-.hero-pour-motion { opacity: .64; }
+.hero-pour-motion { opacity: .66; }
+.hero-pour-still { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-pour-motion { animation: hero-pour-flow .58s linear infinite; }
   @keyframes hero-pour-flow { to { transform: translateY(142px); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-pour-motion { display: none; }
+  .hero-pour-animated { display: none; }
+  .hero-pour-still { display: inline; }
 }
 .hero.is-covered .hero-pour { display: none; }
 
@@ -567,7 +569,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 @media (max-width: 760px) {
   .hero-copy { padding-bottom: 44px; }
-  .hero-pour-motion { opacity: 1; }
+  .hero-pour-motion { opacity: .9; }
 
   .whatsapp-float {
     left: max(16px, env(safe-area-inset-left));
