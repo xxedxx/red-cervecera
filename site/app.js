@@ -1,6 +1,9 @@
 const siteHeader = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('#navigation');
+const hero = document.querySelector('.hero');
+const curtainEdge = document.querySelector('.ticker');
+const mobileReservation = document.querySelector('.mobile-reserve');
 const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
   link,
   section: document.getElementById(link.hash.slice(1))
@@ -8,13 +11,24 @@ const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link =
 
 let currentSectionLink = null;
 let headerFrame = 0;
+let heroVisible = true;
+let bookingVisible = false;
 
 function updateLandingHeader() {
   headerFrame = 0;
   const threshold = siteHeader.classList.contains('is-compact') ? 16 : 64;
   siteHeader.classList.toggle('is-compact', window.scrollY > threshold);
 
-  const readingLine = Math.max(siteHeader.getBoundingClientRect().bottom + 24, window.innerHeight * 0.34);
+  const headerBottom = siteHeader.getBoundingClientRect().bottom;
+  const heroInView = curtainEdge.getBoundingClientRect().top > headerBottom;
+  if (heroVisible !== heroInView) {
+    heroVisible = heroInView;
+    hero.classList.toggle('is-covered', !heroVisible);
+    updateReservationShortcut();
+    syncHeroVideo();
+  }
+
+  const readingLine = Math.max(headerBottom + 24, window.innerHeight * 0.34);
   const visible = sectionLinks.find(({ section }) => {
     const { top, bottom } = section.getBoundingClientRect();
     return top <= readingLine && bottom > readingLine;
@@ -67,10 +81,14 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
  new ResizeObserver(measure).observe(viewport);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1}).observe(viewport);document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',()=>{viewport.scrollLeft=0;measure();sync()});measure();sync();
 })();
 // Keep the mobile reservation shortcut out of the hero and booking form.
-const mobileReservation=document.querySelector('.mobile-reserve');
-let heroVisible=true,bookingVisible=false;
-const reservationObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.target.matches('.hero'))heroVisible=entry.isIntersecting;else bookingVisible=entry.isIntersecting}mobileReservation.classList.toggle('visible',!heroVisible&&!bookingVisible)},{threshold:0});
-reservationObserver.observe(document.querySelector('.hero'));reservationObserver.observe(document.querySelector('#reservas'));
+function updateReservationShortcut() {
+  mobileReservation.classList.toggle('visible', !heroVisible && !bookingVisible);
+}
+
+new IntersectionObserver(([entry]) => {
+  bookingVisible = entry.isIntersecting;
+  updateReservationShortcut();
+}).observe(document.querySelector('#reservas'));
 
 // Venue photographs stay associated with their real location.
 const venueGalleries={
@@ -125,10 +143,12 @@ photoDialog.addEventListener('close',()=>{document.body.style.overflow=previousB
 })();
 
 // Edited footage from the two supplied reels; responsive video and static fallback.
-(()=>{
- const hero=document.querySelector('.hero'),video=document.querySelector('.hero-video');
- const connection=navigator.connection,portrait=matchMedia('(max-width:1000px)');let visible=true,failed=false;
- function sync(){const allowed=!reducedMotion.matches&&!connection?.saveData&&!failed;if(allowed&&visible&&!document.hidden){const source=portrait.matches?video.dataset.mobileSrc:video.dataset.src;if(video.getAttribute('src')!==source){video.classList.remove('is-playing');video.poster='/assets/hero-reels-'+(portrait.matches?'mobile':'triptych')+'-poster.jpg';video.src=source;video.load()}video.play().catch(()=>{video.classList.remove('is-playing')})}else{video.pause();if(!allowed)video.classList.remove('is-playing')}}
+const syncHeroVideo = (()=>{
+ const video=document.querySelector('.hero-video');
+ const connection=navigator.connection,portrait=matchMedia('(max-width:1000px)');let failed=false;
+ function sync(){const allowed=!reducedMotion.matches&&!connection?.saveData&&!failed;if(allowed&&heroVisible&&!document.hidden){const source=portrait.matches?video.dataset.mobileSrc:video.dataset.src;if(video.getAttribute('src')!==source){video.classList.remove('is-playing');video.poster='/assets/hero-reels-'+(portrait.matches?'mobile':'triptych')+'-poster.jpg';video.src=source;video.load()}video.play().catch(()=>{video.classList.remove('is-playing')})}else{video.pause();if(!allowed)video.classList.remove('is-playing')}}
  video.addEventListener('playing',()=>video.classList.add('is-playing'));video.addEventListener('error',()=>{failed=true;sync()});
- new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.05}).observe(hero);document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',sync);connection?.addEventListener('change',sync);portrait.addEventListener('change',sync);sync();
+ document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',sync);connection?.addEventListener('change',sync);portrait.addEventListener('change',sync);
+ return sync;
 })();
+syncHeroVideo();

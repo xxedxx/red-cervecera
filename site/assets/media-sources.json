@@ -5,5 +5,11 @@
     "published": "2025-05-19",
     "retrieved": "2026-11-15",
     "description": "Fotografía original de la publicación del equipo, conservada sin alteraciones."
+  },
+  "fotos/maquila-elaboracion.webp": {
+    "source": "https://www.redcervecera.com/cursos",
+    "original": "https://www.redcervecera.com/images/cursos/redcervecera-banner-cursos-elaboracion.jpg",
+    "author": "Red Cervecera",
+    "description": "Fotografías del curso de elaboración de Red Cervecera, optimizadas para la web."
   }
 }
