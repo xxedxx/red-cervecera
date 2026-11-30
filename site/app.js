@@ -217,16 +217,15 @@ photoDialog.addEventListener('close',()=>{document.body.style.overflow=previousB
 // Edited footage from the two supplied reels; responsive video and static fallback.
 const syncHeroVideo = (() => {
   const video = document.querySelector('.hero-video');
-  const playButton = document.querySelector('.hero-video-play');
   const portrait = matchMedia('(max-width: 1000px)');
   const connection = navigator.connection;
 
   function sync() {
     const source = portrait.matches ? video.dataset.mobileSrc : video.dataset.src;
-    const allowed = !reducedMotion.matches && !connection?.saveData;
-    playButton.hidden = true;
+    const allowed = !reducedMotion.matches && (mobileLayout.matches || !connection?.saveData);
+    video.autoplay = allowed && heroVisible && !document.hidden;
 
-    if (!allowed || !heroVisible || document.hidden) {
+    if (!video.autoplay) {
       video.pause();
       if (!allowed) video.classList.remove('is-playing');
       return;
@@ -240,20 +239,13 @@ const syncHeroVideo = (() => {
     if (video.error) return;
 
     video.muted = true;
-    video.play().catch(error => {
-      if (error.name === 'NotAllowedError' && heroVisible && mobileLayout.matches) {
-        playButton.hidden = false;
-      }
-    });
+    video.play().catch(() => {});
   }
 
-  video.addEventListener('playing', () => {
-    video.classList.add('is-playing');
-    playButton.hidden = true;
-  });
+  video.addEventListener('playing', () => video.classList.add('is-playing'));
   video.addEventListener('error', () => video.classList.remove('is-playing'));
-  playButton.addEventListener('click', sync);
   document.addEventListener('visibilitychange', sync);
+  window.addEventListener('pageshow', sync);
   reducedMotion.addEventListener('change', sync);
   connection?.addEventListener('change', sync);
   portrait.addEventListener('change', sync);

@@ -631,13 +631,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
   }
-  .hero-video-play {
-    top: 16px;
-    bottom: auto;
-    left: var(--edge);
-    right: auto;
-    z-index: 3;
-  }
   .hero-pour-motion { opacity: .9; }
 
   .whatsapp-float {
