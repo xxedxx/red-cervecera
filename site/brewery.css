@@ -101,10 +101,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   position: relative;
   isolation: isolate;
   display: grid;
-  --maquila-photo-height: clamp(240px, 24vw, 375px);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: clamp(28px, 5vw, 78px);
-  padding-block: calc(var(--maquila-photo-height) - 24px) clamp(52px, 5.2vw, 82px);
+  min-height: clamp(565px, 70svh, 770px);
+  align-content: center;
+  padding-block: clamp(66px, 8vw, 118px);
   background: #14110f;
   color: var(--cream);
   border-block: 1px solid #6f532e;
@@ -247,14 +248,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .beers .beer-slide > .text-link { text-shadow: 0 1px 5px #000; }
 
 .contract-brewing .parallax-frame {
-  --photo-travel: clamp(125px, 19svh, 195px);
+  --photo-travel: clamp(215px, 32svh, 360px);
   --photo-focus: center 57%;
-  bottom: auto;
-  height: var(--maquila-photo-height);
 }
 
 .contract-brewing .parallax-frame::after {
-  background: linear-gradient(180deg, transparent 65%, #14110f78 84%, #14110f 100%);
+  background: linear-gradient(90deg, #14110fee, #14110fad 27%, #14110f5c 46%, #14110fce 63%, #14110feb),
+    linear-gradient(0deg, #14110f9c, transparent 57%);
 }
 
 .parallax-frame img {
@@ -330,15 +330,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 @media (max-width: 760px) {
   .contract-brewing {
-    --maquila-photo-height: clamp(250px, 54vw, 340px);
     grid-template-columns: minmax(0, 1fr);
-    padding-block: calc(var(--maquila-photo-height) - 18px) 56px;
+    min-height: 0;
+    padding-block: clamp(145px, 24svh, 218px) 56px;
   }
   .contract-brewing .parallax-frame {
-    --photo-travel: clamp(85px, 14svh, 135px);
+    --photo-travel: clamp(120px, 20svh, 190px);
   }
   .contract-brewing .parallax-frame::after {
-    background: linear-gradient(180deg, transparent 62%, #14110f75 83%, #14110f);
+    background: linear-gradient(180deg, #14110f14, #14110fbd 165px, #14110fdf 275px, #14110ff7);
   }
 }
 
@@ -569,4 +569,11 @@ html.landing {
 
 @media (min-width: 1081px) and (max-width: 1250px) {
   .site-header nav { gap: 13px; }
+}
+
+@media (min-width: 1201px) and (min-height: 845px) {
+  .hero {
+    min-height: calc(100vh - var(--landing-header-height));
+    min-height: calc(100svh - var(--landing-header-height));
+  }
 }
