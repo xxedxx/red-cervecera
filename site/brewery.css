@@ -369,8 +369,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .food { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  .food { grid-template-columns: 1fr; }
+  .food { gap: 24px 12px; }
   .food-photo-button { aspect-ratio: 4 / 3; }
+  .food-photo figcaption { padding-top: 10px; }
+  .food-photo h3 { font-size: clamp(17px, 4.6vw, 22px); }
+  .food-photo p { font-size: 13px; line-height: 1.45; }
 }
 
 
