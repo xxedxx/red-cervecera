@@ -78,6 +78,14 @@ date.addEventListener('input', () => {
   updateBookingDatePreview();
 });
 date.addEventListener('change', updateBookingDatePreview);
+date.addEventListener('click', () => {
+  if (!mobileLayout.matches || typeof date.showPicker !== 'function') return;
+  try {
+    date.showPicker();
+  } catch {
+    // The native tap behavior remains available when showPicker is restricted.
+  }
+});
 window.addEventListener('pageshow', updateBookingDatePreview);
 updateBookingDatePreview();
 document.querySelector('#booking-form').addEventListener('submit',event=>{event.preventDefault();date.min=limaDate();if(date.value<date.min){date.setCustomValidity('Elige hoy o una fecha futura.');date.reportValidity();return}const url=inquiryUrl();window.open(url,'_blank','noopener,noreferrer');status.replaceChildren(document.createTextNode(`Tu solicitud para ${local.value} está lista. `));const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Continuar en WhatsApp';status.append(link);status.hidden=false;});
