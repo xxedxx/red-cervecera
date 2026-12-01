@@ -1,0 +1,9 @@
+DirectoryIndex index.php index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond /home/redcervecera/.red-insumos/live -f
+RewriteRule ^index\.html$ /tienda/insumos/ [R=302,L]
+</IfModule>
+<Files "_bootstrap.php">
+Require all denied
+</Files>

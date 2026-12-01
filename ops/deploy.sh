@@ -13,6 +13,7 @@ mkdir -p "$target/tienda"
 cp "$repo/site/tienda/index.php" "$repo/site/tienda/.htaccess" "$target/tienda/"
 install -d "$target/tienda/insumos"
 install -m 644 "$repo/site/tienda/insumos/index.html" "$target/tienda/insumos/index.html"
+bash "$repo/ops/deploy-insumos.sh" "$repo" "$target"
 for folder in css fonts images js libraries libs storage svgs; do
   if [ -d "$target/$folder" ] && [ ! -e "$target/tienda/$folder" ]; then
     ln -s "../$folder" "$target/tienda/$folder"
