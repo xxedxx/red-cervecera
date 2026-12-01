@@ -73,7 +73,7 @@ function cartLine(id, quantity, item) {
   input.setAttribute('aria-label', (isWeight(item) ? 'Gramos de ' : 'Cantidad de ') + item.name);
   input.onchange = () => {
     if (!input.checkValidity() || !input.value) {
-      input.value = quantity;
+      input.value = basket.get(id);
       return;
     }
     const amount = input.valueAsNumber;
