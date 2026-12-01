@@ -71,37 +71,38 @@ function cartLine(id, quantity, item) {
   input.inputMode = 'numeric';
   input.value = quantity;
   input.setAttribute('aria-label', (isWeight(item) ? 'Gramos de ' : 'Cantidad de ') + item.name);
-  input.dataset.quantity = id;
   input.onchange = () => {
     if (!input.checkValidity() || !input.value) {
       input.value = quantity;
       return;
     }
-    setQuantity(id, input.valueAsNumber);
+    const amount = input.valueAsNumber;
+    basket.set(id, amount);
+    price.textContent = money(lineAmount(item, amount));
+    renderSummary();
   };
   const field = element('div', 'cart-quantity-field');
   field.append(input, element('span', '', isWeight(item) || item.unit === 'Gr' ? 'g' : 'ud.'));
-  row.append(field, element('strong', 'cart-line-price', money(lineAmount(item, quantity))));
+  const price = element('strong', 'cart-line-price', money(lineAmount(item, quantity)));
+  row.append(field, price);
   detail.append(heading, row);
   line.append(image, detail);
   return line;
 }
 
 function render() {
-  let total = 0;
   const list = document.createDocumentFragment();
-  const focusedId = document.activeElement?.dataset.quantity;
-  let nextFocus;
   for (const [id, quantity] of basket) {
-    const item = items.get(id);
-    total += lineAmount(item, quantity);
-    const line = cartLine(id, quantity, item);
-    if (focusedId === id) nextFocus = line.querySelector('input');
-    list.append(line);
+    list.append(cartLine(id, quantity, items.get(id)));
   }
   if (!basket.size) list.append(element('p', 'cart-empty', 'Agrega insumos del catálogo para armar tu pedido.'));
   byId('cart-lines').replaceChildren(list);
-  nextFocus?.focus();
+  renderSummary();
+}
+
+function renderSummary() {
+  let total = 0;
+  for (const [id, quantity] of basket) total += lineAmount(items.get(id), quantity);
   byId('cart-total').textContent = money(total);
   byId('mobile-cart-total').textContent = money(total);
   byId('cart-badge').textContent = basket.size;

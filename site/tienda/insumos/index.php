@@ -49,7 +49,7 @@ foreach ($products as $product) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="<?= shopLive() ? 'index,follow' : 'noindex,nofollow' ?>">
 <title>Insumos cerveceros | Red Cervecera</title>
-<link rel="stylesheet" href="shop.css?v=20261201-cart">
+<link rel="stylesheet" href="shop.css?v=20261201-grams">
 <header class="header">
   <div><a class="brand" href="/"><img src="https://www.redcervecera.com/assets/logo.png" alt="" width="48" height="48"> Red Cervecera</a></div>
   <nav><a href="admin.php">Administración</a></nav>
@@ -154,5 +154,5 @@ foreach ($products as $product) {
     <button class="checkout" type="submit" <?= $whatsappConfigured ? '' : 'disabled' ?>>Continuar a Whatsapp</button>
   </form>
 </dialog>
-<script src="shop.js?v=20261201-cart" defer></script>
+<script src="shop.js?v=20261201-grams" defer></script>
 </html>
