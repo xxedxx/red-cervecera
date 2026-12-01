@@ -926,3 +926,10 @@ html.landing {
   .beer-venues { grid-template-columns: minmax(0, 1fr); }
   .beer-venue-photos { height: clamp(145px, 46vw, 255px); }
 }
+
+@media (max-width: 360px) {
+  .beer-venue-info {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
