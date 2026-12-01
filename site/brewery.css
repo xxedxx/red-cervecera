@@ -173,8 +173,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 .beers{position:relative;isolation:isolate;margin:0;padding-top:64px;padding-bottom:58px;background:#1c1915;column-gap:64px;border-top:1px solid #68502b}
 .beers h2{font-size:48px;line-height:1.14;color:var(--neon-core);text-shadow:0 0 30px #ffca4125}
-.beers .section-heading p{color:#d0c5b3}.beer-meta{color:#ffd76c}.beer-bottom>p{color:#bfb29f}
-.beer-bottom .button{font-size:13px}.beer-slide>.text-link:hover{color:var(--yellow)}
 .locations{padding-top:88px;padding-bottom:72px}.locations .section-heading{align-items:flex-end;gap:40px;margin-bottom:40px}.locations .section-heading h2{font-size:clamp(42px,4.8vw,68px)}
 .locations .section-heading p{font-size:17px;line-height:1.7;min-width:0;max-width:430px;color:#5a5349}
 .venue-label{color:#6f4f15;background:#f7df9b;padding:5px 10px;font:600 10px/1.4 var(--body);letter-spacing:1.3px;border-radius:4px}
@@ -416,10 +414,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 .shop-feature .button { background: var(--neon-core); color: #211a0c; }
 .shop-feature .button:hover { background: #ffe29b; }
-
-.beers .beer-slide h3,
-.beers .beer-slide > p,
-.beers .beer-slide > .text-link { text-shadow: 0 1px 5px #000; }
 
 .contract-brewing .parallax-frame {
   --photo-travel: clamp(215px, 32svh, 360px);
@@ -817,56 +811,59 @@ html.landing {
 .beers {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: clamp(18px, 3vw, 32px);
+  place-items: center;
+  min-height: clamp(370px, 54svh, 610px);
+  padding-block: clamp(64px, 9vw, 124px);
+  text-align: center;
 }
 
-.beers > .section-heading,
-.beers > .beer-window,
-.beers > .beer-bottom {
-  grid-column: 1;
-  grid-row: auto;
+.beers .parallax-frame {
+  --photo-travel: clamp(140px, 28svh, 270px);
+  --photo-focus: 50% 55%;
 }
 
-.beers > .section-heading h2 {
-  max-width: none;
-  font-size: clamp(36px, 5.3vw, 72px);
+.beers .parallax-frame::after {
+  background: radial-gradient(ellipse at center, #100b08a8, #100b0828 78%),
+    linear-gradient(0deg, #100b0854, transparent 32%, transparent 78%, #100b0840);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beers .has-scroll-fallback img {
+    position: absolute;
+    top: -60px;
+    height: calc(100% + 120px);
+    transform: translateY(var(--beer-parallax-offset, 0px));
+  }
+}
+
+.beer-menu-content h2 {
+  max-width: 17ch;
+  margin-inline: auto;
+  font-size: clamp(34px, 5.6vw, 78px);
   text-transform: uppercase;
 }
 
-.beers > .section-heading p { display: block; margin-top: 10px; }
-
-.beer-can-collage {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(3px, 1.1vw, 18px);
-  padding-block: clamp(5px, 1vw, 16px);
-  background: radial-gradient(ellipse at center, #382b19, transparent 75%);
-}
-
-.beer-can-collage img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #a9895152;
-  border-radius: clamp(4px, 1vw, 14px);
-  box-shadow: 0 10px 25px #0005;
-  transform: translateY(clamp(2px, .6vw, 9px)) rotate(-3deg);
-}
-
-.beer-can-collage img:nth-child(even) {
-  transform: translateY(clamp(-9px, -.6vw, -2px)) rotate(3deg);
+.beer-menu-content > p {
+  max-width: 420px;
+  margin: 14px auto 0;
+  color: #ffedda;
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.55;
 }
 
 .beer-menu-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  justify-content: center;
+  gap: 12px 16px;
+  margin-top: clamp(22px, 3vw, 32px);
 }
 
 .beer-menu-links .button {
+  justify-content: center;
   gap: 10px;
-  padding: 12px 16px;
+  min-width: 175px;
+  padding: 13px 18px;
   border-color: #f5d47b;
   background: #f5d47b;
   color: #211a0c;
@@ -874,13 +871,14 @@ html.landing {
 }
 
 .beer-menu-links .button:hover { background: #ffebac; }
+.beer-menu-links .button:focus-visible { outline-color: #fff2b2; }
 
-.beer-house-title {
-  margin-top: 14px;
-  font: 400 clamp(26px, 3vw, 42px)/1.15 var(--display);
+@media (max-width: 560px) {
+  .beers .parallax-frame {
+    --photo-focus: 85% center;
+    --photo-travel: clamp(85px, 17svh, 140px);
+  }
 }
-
-.beers > .beer-window { margin-top: 0; }
 
 .venue-photo-button > img {
   position: absolute;
@@ -896,14 +894,3 @@ html.landing {
 }
 
 .venue-photo-button > span { z-index: 1; }
-
-@media (max-width: 560px) {
-  .beer-can-collage {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .beer-can-collage img { flex: 0 1 29%; width: 29%; }
-}

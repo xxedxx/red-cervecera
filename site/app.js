@@ -102,19 +102,36 @@ window.addEventListener('pageshow', updateBookingDatePreview);
 updateBookingDatePreview();
 document.querySelector('#booking-form').addEventListener('submit',event=>{event.preventDefault();date.min=limaDate();if(date.value<date.min){date.setCustomValidity('Elige hoy o una fecha futura.');date.reportValidity();return}const url=inquiryUrl();window.open(url,'_blank','noopener,noreferrer');status.replaceChildren(document.createTextNode(`Tu solicitud para ${local.value} está lista. `));const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Continuar en WhatsApp';status.append(link);status.hidden=false;});
 
-// Continuous beer marquee with one duplicate set for a seamless wrap.
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-(()=>{
- const viewport=document.querySelector('.beer-window'),track=document.querySelector('#beer-track'),originals=[...track.children];
- originals.forEach(slide=>{const clone=slide.cloneNode(true);clone.classList.add('marquee-copy');clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(clone)});
- let distance=0,offset=0,last=0,frame=0,visible=false,hover=false,focused=false;
- const measure=()=>{distance=track.children[originals.length].offsetLeft-originals[0].offsetLeft;if(distance>0)offset%=distance};
- function animate(time){frame=0;if(!visible||hover||focused||document.hidden||reducedMotion.matches){last=0;return}if(last&&distance>0)offset=(offset+Math.min(time-last,80)*.026)%distance;last=time;track.style.transform=`translate3d(${-offset}px,0,0)`;frame=requestAnimationFrame(animate)}
- function sync(){cancelAnimationFrame(frame);frame=0;last=0;if(reducedMotion.matches||focused){track.style.transform='none';offset=0}if(visible&&!hover&&!focused&&!document.hidden&&!reducedMotion.matches)frame=requestAnimationFrame(animate)}
- viewport.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync()}});viewport.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;sync()}});
- viewport.addEventListener('focusin',()=>{focused=true;viewport.classList.add('is-browsing');sync()});viewport.addEventListener('focusout',()=>setTimeout(()=>{if(!viewport.contains(document.activeElement)){focused=false;viewport.classList.remove('is-browsing');viewport.scrollLeft=0;sync()}},0));
- new ResizeObserver(measure).observe(viewport);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1}).observe(viewport);document.addEventListener('visibilitychange',sync);reducedMotion.addEventListener('change',()=>{viewport.scrollLeft=0;measure();sync()});measure();sync();
-})();
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Use the same scroll effect when CSS scroll timelines are unavailable.
+if (!CSS.supports('(view-timeline-name: --photo-view) and (animation-range: cover 12% cover 88%)')) {
+  const beerFrame = document.querySelector('#cervezas .parallax-frame');
+  let frameRequest = 0;
+
+  function updateBeerParallax() {
+    frameRequest = 0;
+    if (reducedMotion.matches) return;
+
+    const { top, bottom, height } = beerFrame.getBoundingClientRect();
+    if (bottom <= 0 || top >= innerHeight) return;
+
+    const progress = (innerHeight - top) / (innerHeight + height);
+    beerFrame.style.setProperty('--beer-parallax-offset', `${(progress - .5) * 120}px`);
+  }
+
+  function scheduleBeerParallax() {
+    if (!frameRequest && !reducedMotion.matches) {
+      frameRequest = requestAnimationFrame(updateBeerParallax);
+    }
+  }
+
+  beerFrame.classList.add('has-scroll-fallback');
+  window.addEventListener('scroll', scheduleBeerParallax, { passive: true });
+  window.addEventListener('resize', scheduleBeerParallax);
+  reducedMotion.addEventListener('change', scheduleBeerParallax);
+  scheduleBeerParallax();
+}
 // Keep the mobile WhatsApp bar out of the hero and booking form.
 function updateMobileWhatsApp() {
   const visible = !heroVisible && !bookingVisible;
