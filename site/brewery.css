@@ -832,3 +832,97 @@ html.landing {
     min-height: calc(100svh - var(--landing-header-height));
   }
 }
+
+.beers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(18px, 3vw, 32px);
+}
+
+.beers > .section-heading,
+.beers > .beer-window,
+.beers > .beer-bottom {
+  grid-column: 1;
+  grid-row: auto;
+}
+
+.beers > .section-heading h2 {
+  max-width: none;
+  font-size: clamp(36px, 5.3vw, 72px);
+  text-transform: uppercase;
+}
+
+.beers > .section-heading p { display: block; margin-top: 10px; }
+
+.beer-venues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 32px);
+}
+
+.beer-venue {
+  overflow: hidden;
+  border: 1px solid #a2814b75;
+  border-radius: 16px;
+  background: #201b16;
+}
+
+.beer-venue-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 4px;
+  height: clamp(170px, 21vw, 322px);
+  background: #201b16;
+}
+
+.beer-venue-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.beer-venue:first-child .beer-venue-photos img { object-position: center 70%; }
+
+.beer-venue-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 18px;
+  padding: clamp(15px, 2vw, 26px);
+}
+
+.beer-venue-info h3 {
+  font: 400 clamp(28px, 3.1vw, 44px)/1.15 var(--display);
+  text-transform: uppercase;
+}
+
+.beer-venue-info p {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #d0c5b3;
+}
+
+.beer-venue-info .button {
+  padding: 10px 14px;
+  border-color: #f5d47b;
+  background: #f5d47b;
+  color: #211a0c;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.beer-venue-info .button:hover { background: #ffebac; }
+
+.beer-house-title {
+  margin-top: 14px;
+  font: 400 clamp(26px, 3vw, 42px)/1.15 var(--display);
+}
+
+.beers > .beer-window { margin-top: 0; }
+
+@media (max-width: 680px) {
+  .beer-venues { grid-template-columns: minmax(0, 1fr); }
+  .beer-venue-photos { height: clamp(145px, 46vw, 255px); }
+}
