@@ -44,7 +44,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="<?= shopLive() ? 'index,follow' : 'noindex,nofollow' ?>">
 <title>Tienda cervecera | Red Cervecera</title>
-<link rel="stylesheet" href="shop.css?v=20261201-fichas">
+<link rel="stylesheet" href="shop.css?v=20261201-categorias">
 <header class="header shop-header">
   <div><a class="brand" href="/"><img src="https://www.redcervecera.com/assets/logo.png" alt="" width="48" height="48"> Red Cervecera</a></div>
   <div class="shop-search" role="search">
@@ -166,5 +166,5 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
     <button class="checkout" type="submit" <?= $whatsappConfigured ? '' : 'disabled' ?>>Continuar a Whatsapp</button>
   </form>
 </dialog>
-<script src="shop.js?v=20261201-fichas" defer></script>
+<script src="shop.js?v=20261201-categorias" defer></script>
 </html>

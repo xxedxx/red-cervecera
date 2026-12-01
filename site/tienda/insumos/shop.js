@@ -160,6 +160,74 @@ function updateFilterPanel() {
 }
 
 const search = byId('search');
+const productGrid = byId('products');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let categoryAnimations = [];
+
+function cancelCategoryTransition() {
+  for (const animation of categoryAnimations) animation.cancel();
+  categoryAnimations = [];
+  productGrid.removeAttribute('aria-busy');
+}
+
+function filterImmediately() {
+  cancelCategoryTransition();
+  filter();
+}
+
+function cardsInView() {
+  const headerBottom = document.querySelector('.shop-header').getBoundingClientRect().bottom;
+  return [...productGrid.children].filter(card => {
+    if (card.hidden) return false;
+    const bounds = card.getBoundingClientRect();
+    return bounds.bottom > headerBottom && bounds.top < innerHeight;
+  });
+}
+
+function slideCards(outgoing) {
+  const gridBounds = productGrid.getBoundingClientRect();
+  return cardsInView().map((card, index) => {
+    const bounds = card.getBoundingClientRect();
+    const offset = outgoing ? gridBounds.left - bounds.right - 10 : gridBounds.right - bounds.left + 10;
+    const outside = { transform: `translateX(${offset}px)` };
+    const resting = { transform: 'translateX(0)' };
+    return card.animate(outgoing ? [resting, outside] : [outside, resting], {
+      duration: outgoing ? 280 : 480,
+      delay: Math.min(index, 7) * (outgoing ? 12 : 18),
+      easing: outgoing ? 'cubic-bezier(.55,0,.85,.35)' : 'cubic-bezier(.2,.75,.25,1)',
+      fill: outgoing ? 'forwards' : 'backwards',
+    });
+  });
+}
+
+async function changeCategory() {
+  cancelCategoryTransition();
+  const panel = byId('filter-panel');
+  if (narrow.matches && panel.open) {
+    panel.open = false;
+    panel.querySelector('summary').focus({ preventScroll: true });
+  }
+  const count = byId('result-count');
+  const countTop = count.getBoundingClientRect().top;
+  if (countTop < document.querySelector('.shop-header').getBoundingClientRect().bottom || countTop > innerHeight - 120) {
+    count.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  if (reducedMotion.matches || typeof productGrid.animate !== 'function') {
+    filter();
+    return;
+  }
+
+  productGrid.setAttribute('aria-busy', 'true');
+  const exiting = slideCards(true);
+  categoryAnimations = exiting;
+  await Promise.allSettled(exiting.map(animation => animation.finished));
+  if (categoryAnimations !== exiting) return;
+
+  cancelCategoryTransition();
+  filter();
+  categoryAnimations = slideCards(false);
+}
+
 const searchableCards = cards.map(card => {
   const { name, collection, style, description } = card.dataset;
   return { card, keywords: normalize([name, collection, style, description].join(' ')) };
@@ -191,7 +259,7 @@ function sortProducts() {
   const direction = sort === 'price-asc' ? 1 : sort === 'price-desc' ? -1 : 0;
   const compare = (a, b) => direction * (a.dataset.price - b.dataset.price) ||
     sortName.compare(a.dataset.name, b.dataset.name);
-  byId('products').append(...[...cards].sort(compare));
+  productGrid.append(...[...cards].sort(compare));
 }
 
 function addProduct(id, amount) {
@@ -256,16 +324,21 @@ for (const card of cards) {
     quickAdd.restoreLabel = setTimeout(() => { quickAdd.textContent = 'Agregar'; }, 1500);
   });
 }
-search.addEventListener('input', filter);
+search.addEventListener('input', filterImmediately);
+reducedMotion.addEventListener('change', filterImmediately);
 filters.addEventListener('input', event => {
+  if (event.target.name === 'category') {
+    void changeCategory();
+    return;
+  }
   if (event.target.id === 'sort') sortProducts();
-  filter();
+  filterImmediately();
 });
 filters.addEventListener('reset', () => {
   search.value = '';
   requestAnimationFrame(() => {
     sortProducts();
-    filter();
+    filterImmediately();
   });
 });
 filters.addEventListener('submit', event => event.preventDefault());
