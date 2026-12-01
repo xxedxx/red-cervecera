@@ -222,7 +222,7 @@ const syncHeroVideo = (() => {
 
   function sync() {
     const source = portrait.matches ? video.dataset.mobileSrc : video.dataset.src;
-    const allowed = !reducedMotion.matches && (mobileLayout.matches || !connection?.saveData);
+    const allowed = mobileLayout.matches || (!reducedMotion.matches && !connection?.saveData);
     video.autoplay = allowed && heroVisible && !document.hidden;
 
     if (!video.autoplay) {
