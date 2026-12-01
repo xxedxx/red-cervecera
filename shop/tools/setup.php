@@ -37,8 +37,11 @@ $db->exec(<<<'SQL'
         PRIMARY KEY (order_id, product_id)
     );
     SQL);
+$db->exec('PRAGMA busy_timeout = 5000');
+$db->beginTransaction();
 $columns = array_column($db->query('PRAGMA table_info(products)')->fetchAll(PDO::FETCH_ASSOC), 'name');
 foreach ([
+    'split_weight' => 'INTEGER NOT NULL DEFAULT 0',
     'legacy_id' => 'INTEGER',
     'sale_unit' => "TEXT NOT NULL DEFAULT ''",
     'available' => 'INTEGER NOT NULL DEFAULT 1 CHECK (available IN (0, 1))',
@@ -47,12 +50,26 @@ foreach ([
         $db->exec("ALTER TABLE products ADD COLUMN $name $definition");
     }
 }
+$lineColumns = array_column($db->query('PRAGMA table_info(order_lines)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+if (!in_array('by_weight', $lineColumns, true)) {
+    $db->exec('ALTER TABLE order_lines ADD COLUMN by_weight INTEGER NOT NULL DEFAULT 0');
+}
 $catalog = json_decode(file_get_contents(dirname(__DIR__) . '/catalog.json'), true, flags: JSON_THROW_ON_ERROR);
-$upsert = $db->prepare('INSERT INTO products(id,name,category,price,image,url,legacy_id,sale_unit,available) VALUES(?,?,?,?,?,?,?,?,?)
-    ON CONFLICT(id) DO UPDATE SET name=excluded.name,category=excluded.category,price=excluded.price,image=excluded.image,url=excluded.url,legacy_id=excluded.legacy_id,sale_unit=excluded.sale_unit,available=excluded.available');
-$db->beginTransaction();
+// The hosting runtime links SQLite 3.7, which predates ON CONFLICT ... DO UPDATE.
+$update = $db->prepare('UPDATE products SET name=?,category=?,price=?,image=?,url=?,legacy_id=?,sale_unit=?,available=?,
+    stock=CASE WHEN split_weight=0 AND CAST(? AS INTEGER)=1 THEN stock*1000 WHEN split_weight=1 AND CAST(? AS INTEGER)=0 THEN NULL ELSE stock END,
+    split_weight=? WHERE id=?');
+$insert = $db->prepare('INSERT OR IGNORE INTO products(name,category,price,image,url,legacy_id,sale_unit,available,split_weight,id) VALUES(?,?,?,?,?,?,?,?,?,?)');
 foreach ($catalog['products'] as $product) {
-    $upsert->execute([$product['key'], $product['name'], $product['category'], $product['priceCents'], $product['image'], $product['url'], $product['legacyId'] ?? null, $product['saleUnit'] ?? '', (int) ($product['available'] ?? true)]);
+    // An advertised one-kilo presentation can be split. A sealed 25 kg sack keeps its original price and stock unit.
+    $splitWeight = ($product['saleUnit'] ?? '') === 'Kg' && preg_match('/\(\s*1\s*kg\.?\s*\)$/iD', $product['name']);
+    $metadata = [$product['name'], $product['category'], $product['priceCents'], $product['image'], $product['url'],
+        $product['legacyId'] ?? null, $product['saleUnit'] ?? '', (int) ($product['available'] ?? true)];
+    $weight = (int) $splitWeight;
+    $update->execute([...$metadata, $weight, $weight, $weight, $product['key']]);
+    if (!$update->rowCount()) {
+        $insert->execute([...$metadata, $weight, $product['key']]);
+    }
 }
 $db->commit();
 
@@ -63,7 +80,7 @@ if (isset($argv[1])) {
         fwrite(STDERR, "Indica un correo válido y entrega la contraseña por stdin (12 a 72 caracteres).\n");
         exit(1);
     }
-    $master = $db->prepare("INSERT INTO staff(email,password_hash,role) VALUES(?,?,'master') ON CONFLICT(email) DO NOTHING");
+    $master = $db->prepare("INSERT OR IGNORE INTO staff(email,password_hash,role) VALUES(?,?,'master')");
     $master->execute([$email, password_hash($password, PASSWORD_DEFAULT)]);
     if (!$master->rowCount()) {
         fwrite(STDERR, "La cuenta ya existe. Sus permisos y contraseña se conservaron.\n");

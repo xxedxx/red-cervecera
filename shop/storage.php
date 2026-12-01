@@ -26,6 +26,21 @@ function soles(int $cents): string
     return 'S/ ' . number_format($cents / 100, 2);
 }
 
+function displayProductName(string $name, bool $byWeight): string
+{
+    return $byWeight ? preg_replace('/\s*(?:–\s*)?\(\s*1\s*kg\.?\s*\)$/iD', '', $name) : $name;
+}
+
+function lineAmount(int $price, int $quantity, bool $byWeight): int
+{
+    return $byWeight ? intdiv($price * $quantity + 500, 1000) : $price * $quantity;
+}
+
+function lineQuantity(int $quantity, bool $byWeight): string
+{
+    return $byWeight ? $quantity . ' g' : (string) $quantity;
+}
+
 function shopSession(): void
 {
     session_name('RedInsumos');

@@ -37,20 +37,26 @@ $existing->execute([$key]);
 $order = $existing->fetch(PDO::FETCH_ASSOC);
 
 if (!$order) {
-    $lookup = $db->prepare('SELECT name,price,stock,available FROM products WHERE id=?');
+    $lookup = $db->prepare('SELECT name,price,stock,available,split_weight FROM products WHERE id=?');
     $lines = [];
     foreach ($items as $item) {
-        if (!is_array($item) || count($item) !== 2 || !is_string($item[0] ?? null) || !is_int($item[1] ?? null)) {
+        if (!is_array($item) || !in_array(count($item), [2, 3], true) || (count($item) === 3 && ($item[2] ?? null) !== 'g') || !is_string($item[0] ?? null) || !is_int($item[1] ?? null)) {
             returnToStore('El carrito contiene un artículo no válido.');
         }
         [$product, $quantity] = $item;
         $lookup->execute([$product]);
         $entry = $lookup->fetch(PDO::FETCH_ASSOC);
-        if (!$entry || $entry['available'] !== 1 || isset($lines[$product]) || $quantity < 1 || $quantity > 99
+        $byWeight = ($entry['split_weight'] ?? 0) === 1;
+        $inGrams = ($item[2] ?? '') === 'g';
+        if ($byWeight && !$inGrams && $quantity > 0 && $quantity <= 99) {
+            $quantity *= 1000;
+            $inGrams = true;
+        }
+        if (!$entry || $inGrams !== $byWeight || $entry['available'] !== 1 || isset($lines[$product]) || $quantity < 1 || $quantity > ($byWeight ? 99000 : 99)
             || ($entry['stock'] !== null && $quantity > $entry['stock'])) {
             returnToStore('Revisa el stock y las cantidades del carrito.');
         }
-        $lines[$product] = [$entry['name'], $quantity, $entry['price']];
+        $lines[$product] = [displayProductName($entry['name'], $byWeight), $quantity, $entry['price'], (int) $byWeight];
     }
 
     $id = strtoupper(bin2hex(random_bytes(5)));
@@ -58,7 +64,7 @@ if (!$order) {
     try {
         $save = $db->prepare('INSERT INTO orders(id,request_key,customer,phone) VALUES(?,?,?,?)');
         $save->execute([$id, $key, $customer, $phone]);
-        $saveLine = $db->prepare('INSERT INTO order_lines(order_id,product_id,name,quantity,price) VALUES(?,?,?,?,?)');
+        $saveLine = $db->prepare('INSERT INTO order_lines(order_id,product_id,name,quantity,price,by_weight) VALUES(?,?,?,?,?,?)');
         foreach ($lines as $product => $line) {
             $saveLine->execute([$id, $product, ...$line]);
         }
@@ -70,15 +76,15 @@ if (!$order) {
     $order = ['id' => $id, 'customer' => $customer, 'phone' => $phone];
 }
 
-$read = $db->prepare('SELECT name,quantity,price FROM order_lines WHERE order_id=? ORDER BY name');
+$read = $db->prepare('SELECT name,quantity,price,by_weight FROM order_lines WHERE order_id=? ORDER BY name');
 $read->execute([$order['id']]);
 $text = "Hola, La Red. Quisiera consultar el pedido de insumos " . $order['id'] . ".\n";
 $text .= "Soy " . $order['customer'] . " (" . $order['phone'] . ").\n";
 $total = 0;
 foreach ($read->fetchAll(PDO::FETCH_ASSOC) as $line) {
-    $amount = $line['quantity'] * $line['price'];
+    $amount = lineAmount($line['price'], $line['quantity'], (bool) $line['by_weight']);
     $total += $amount;
-    $text .= $line['quantity'] . " × " . $line['name'] . " · " . soles($amount) . "\n";
+    $text .= lineQuantity($line['quantity'], (bool) $line['by_weight']) . " × " . $line['name'] . " · " . soles($amount) . "\n";
 }
 $text .= "Subtotal: " . soles($total) . "\n¿Me pueden confirmar stock y entrega? Gracias.";
 $url = 'https://wa.me/' . $target . '?text=' . rawurlencode($text);
@@ -96,7 +102,7 @@ $_SESSION['order_prepared'] = true;
   <h1>Pedido <?= e($order['id']) ?></h1>
   <p>Abre WhatsApp y envía tu solicitud para que el equipo confirme disponibilidad y entrega.</p>
   <section><pre class="order-message"><?= e($text) ?></pre>
-  <p><a href="<?= e($url) ?>" target="_blank" rel="noopener">Abrir pedido en WhatsApp</a></p>
+  <p><a class="checkout-link" href="<?= e($url) ?>" target="_blank" rel="noopener">Abrir pedido en WhatsApp</a></p>
   <p><a href="index.php">Volver a la tienda</a></p></section>
 </main>
 </html>

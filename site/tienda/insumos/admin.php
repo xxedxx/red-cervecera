@@ -37,10 +37,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $account = $lookup->fetch(PDO::FETCH_ASSOC);
         $now = time();
         $bucket = hash('sha256', 'login:' . ($_SERVER['REMOTE_ADDR'] ?? 'local'));
-        $cleanup = $db->prepare('DELETE FROM attempts WHERE window_started < ?');
-        $cleanup->execute([$now - 900]);
-        $track = $db->prepare('INSERT INTO attempts(bucket,window_started,count) VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1');
-        $track->execute([$bucket, $now]);
+        $db->exec('BEGIN IMMEDIATE');
+        try {
+            $cleanup = $db->prepare('DELETE FROM attempts WHERE window_started < ?');
+            $cleanup->execute([$now - 900]);
+            $track = $db->prepare('INSERT OR IGNORE INTO attempts(bucket,window_started,count) VALUES(?,?,0)');
+            $track->execute([$bucket, $now]);
+            $increment = $db->prepare('UPDATE attempts SET count=count+1 WHERE bucket=?');
+            $increment->execute([$bucket]);
+            $db->exec('COMMIT');
+        } catch (Throwable $exception) {
+            $db->exec('ROLLBACK');
+            throw $exception;
+        }
         $counter = $db->prepare('SELECT count FROM attempts WHERE bucket=?');
         $counter->execute([$bucket]);
         if ((int) $counter->fetchColumn() > 30) {
@@ -81,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$email || strlen($password) < 12 || strlen($password) > 72 || !in_array($newRole, ['ventas', 'inventario'], true)) {
             adminRedirect('Completa el correo, el rol y una contraseña de 12 a 72 caracteres.');
         }
-        $query = $db->prepare('INSERT INTO staff(email,password_hash,role) VALUES(?,?,?) ON CONFLICT(email) DO NOTHING');
+        $query = $db->prepare('INSERT OR IGNORE INTO staff(email,password_hash,role) VALUES(?,?,?)');
         $query->execute([$email, password_hash($password, PASSWORD_DEFAULT), $newRole]);
         adminRedirect($query->rowCount() ? 'Usuario creado.' : 'Ese correo ya tiene una cuenta.');
     }
@@ -98,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $change->execute([$status, $id]);
             $updated = (bool) $change->rowCount();
             if ($updated && $status === 'confirmado') {
-                $lines = $db->prepare('SELECT l.product_id,l.quantity,p.stock FROM order_lines l JOIN products p ON p.id=l.product_id WHERE l.order_id=?');
+                $lines = $db->prepare('SELECT l.product_id,CASE WHEN p.split_weight=1 AND l.by_weight=0 THEN l.quantity*1000 ELSE l.quantity END AS quantity,p.stock FROM order_lines l JOIN products p ON p.id=l.product_id WHERE l.order_id=?');
                 $lines->execute([$id]);
                 $deduct = $db->prepare('UPDATE products SET stock=stock-? WHERE id=? AND stock>=?');
                 foreach ($lines->fetchAll(PDO::FETCH_ASSOC) as $line) {
@@ -124,10 +133,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit('Tu rol no tiene acceso a esta acción.');
 }
 
-$orders = $ordersAllowed ? $db->query('SELECT o.*,SUM(l.price*l.quantity) AS total FROM orders o JOIN order_lines l ON l.order_id=o.id GROUP BY o.id ORDER BY o.created DESC')->fetchAll(PDO::FETCH_ASSOC) : [];
-$products = $stockAllowed ? $db->query('SELECT id,name,stock,sale_unit,available FROM products ORDER BY name')->fetchAll(PDO::FETCH_ASSOC) : [];
+$orders = $ordersAllowed ? $db->query('SELECT o.*,SUM(CASE WHEN l.by_weight=1 THEN (l.price*l.quantity+500)/1000 ELSE l.price*l.quantity END) AS total FROM orders o JOIN order_lines l ON l.order_id=o.id GROUP BY o.id ORDER BY o.created DESC')->fetchAll(PDO::FETCH_ASSOC) : [];
+$products = $stockAllowed ? $db->query('SELECT id,name,stock,sale_unit,available,split_weight FROM products ORDER BY name')->fetchAll(PDO::FETCH_ASSOC) : [];
 $team = $role === 'master' ? $db->query('SELECT email,role FROM staff ORDER BY role,email')->fetchAll(PDO::FETCH_ASSOC) : [];
-$readLines = $db->prepare('SELECT name,quantity FROM order_lines WHERE order_id=? ORDER BY name');
+$readLines = $db->prepare('SELECT name,quantity,by_weight FROM order_lines WHERE order_id=? ORDER BY name');
 ?>
 <!doctype html>
 <html lang="es-PE">
@@ -158,7 +167,7 @@ $readLines = $db->prepare('SELECT name,quantity FROM order_lines WHERE order_id=
       <strong><?= e($order['id']) ?> · <?= e(ucfirst($order['status'])) ?> · <?= e(soles($order['total'])) ?></strong>
       <p><?= e($order['customer']) ?> · <?= e($order['phone']) ?></p>
       <?php $readLines->execute([$order['id']]); ?>
-      <ul><?php foreach ($readLines->fetchAll(PDO::FETCH_ASSOC) as $line): ?><li><?= e($line['quantity']) ?> × <?= e($line['name']) ?></li><?php endforeach ?></ul>
+      <ul><?php foreach ($readLines->fetchAll(PDO::FETCH_ASSOC) as $line): ?><li><?= e(lineQuantity($line['quantity'], (bool) $line['by_weight'])) ?> × <?= e($line['name']) ?></li><?php endforeach ?></ul>
       <?php if ($order['status'] === 'pendiente'): ?><form class="inline" method="post"><?= csrfField() ?>
         <input type="hidden" name="action" value="order"><input type="hidden" name="order" value="<?= e($order['id']) ?>">
         <button name="status" value="confirmado">Confirmar pedido</button><button name="status" value="cancelado">Cancelar pedido</button>
@@ -168,10 +177,10 @@ $readLines = $db->prepare('SELECT name,quantity FROM order_lines WHERE order_id=
   </section>
   <?php endif ?>
   <?php if ($stockAllowed): ?>
-  <section><h2>Stock</h2><p>Indica cuántas unidades de la presentación publicada quedan disponibles. Las cantidades vacías están pendientes de validar.</p>
-  <div class="table-wrap"><table><thead><tr><th>Insumo</th><th>Presentación</th><th>Paquetes disponibles</th></tr></thead><tbody>
+  <section><h2>Stock</h2><p>Registra en gramos los insumos fraccionables y en unidades los demás. Las cantidades vacías están pendientes de validar.</p>
+  <div class="table-wrap"><table><thead><tr><th>Insumo</th><th>Presentación</th><th>Cantidad disponible</th></tr></thead><tbody>
   <?php foreach ($products as $product): ?>
-    <tr><td><?= e($product['name']) ?><?php if (!$product['available']): ?> <small>Inactivo en el catálogo</small><?php endif ?></td><td><?= e($product['sale_unit']) ?></td><td><form class="inline" method="post">
+    <tr><td><?= e($product['name']) ?><?php if (!$product['available']): ?> <small>Inactivo en el catálogo</small><?php endif ?></td><td><?= e($product['split_weight'] ? 'g' : $product['sale_unit']) ?></td><td><form class="inline" method="post">
       <?= csrfField() ?><input type="hidden" name="product" value="<?= e($product['id']) ?>">
       <input type="number" name="stock" min="0" max="1000000" value="<?= e($product['stock']) ?>" aria-label="Stock de <?= e($product['name']) ?>" required>
       <button name="action" value="stock">Guardar</button>
