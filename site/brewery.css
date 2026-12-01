@@ -61,7 +61,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   mask-image: radial-gradient(ellipse 58% 77% at 58% 50%, #000 28%, #000b 58%, #0004 80%, transparent 100%);
 }
 .hero-product>img{width:100%;height:100%;object-fit:contain;object-position:center top}
-.hero-product > .hero-pour {
+.beer-pour-definitions { position: absolute; }
+
+.hero-product > .hero-pour,
+.beer-menu-pour > .hero-pour {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -813,7 +816,7 @@ html.landing {
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: clamp(370px, 54svh, 610px);
-  padding-block: clamp(64px, 9vw, 124px);
+  padding-block: clamp(44px, 5.5vw, 82px);
   text-align: center;
 }
 
@@ -836,6 +839,25 @@ html.landing {
   }
 }
 
+.beer-menu-pour {
+  position: relative;
+  width: clamp(162px, 22vw, 248px);
+  aspect-ratio: 2 / 3;
+  margin: 8px auto 0;
+  transform: translateX(4.5%);
+}
+
+.beer-menu-pour > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 16px #0805038c);
+}
+
+.beer-menu-pour > .hero-pour {
+  mask-image: linear-gradient(transparent, #000 12%);
+}
+
 .beer-menu-content h2 {
   max-width: 17ch;
   margin-inline: auto;
@@ -856,7 +878,7 @@ html.landing {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px 16px;
-  margin-top: clamp(22px, 3vw, 32px);
+  margin-top: clamp(14px, 2vw, 24px);
 }
 
 .beer-menu-links .button {
