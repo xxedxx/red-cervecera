@@ -56,9 +56,10 @@ if (!in_array('by_weight', $lineColumns, true)) {
 }
 $catalog = json_decode(file_get_contents(dirname(__DIR__) . '/catalog.json'), true, flags: JSON_THROW_ON_ERROR);
 // The hosting runtime links SQLite 3.7, which predates ON CONFLICT ... DO UPDATE.
-$update = $db->prepare('UPDATE products SET name=?,category=?,price=?,image=?,url=?,legacy_id=?,sale_unit=?,available=?,
+$update = $db->prepare("UPDATE products SET name=?,category=?,price=CASE WHEN category='cervezas' THEN price ELSE ? END,
+    image=?,url=?,legacy_id=?,sale_unit=?,available=CASE WHEN category='cervezas' THEN available ELSE ? END,
     stock=CASE WHEN split_weight=0 AND CAST(? AS INTEGER)=1 THEN stock*1000 WHEN split_weight=1 AND CAST(? AS INTEGER)=0 THEN NULL ELSE stock END,
-    split_weight=? WHERE id=?');
+    split_weight=? WHERE id=?");
 $insert = $db->prepare('INSERT OR IGNORE INTO products(name,category,price,image,url,legacy_id,sale_unit,available,split_weight,id) VALUES(?,?,?,?,?,?,?,?,?,?)');
 foreach ($catalog['products'] as $product) {
     // An advertised one-kilo presentation can be split. A sealed 25 kg sack keeps its original price and stock unit.

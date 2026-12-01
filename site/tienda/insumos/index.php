@@ -13,6 +13,7 @@ function filterIcon(string $icon): string
         'levaduras' => 'M12 2v7m-3 0v6a3 3 0 1 0 6 0V9Zm-4 3v2m14-2v2M8 4h8M4 21h16',
         'equipos' => 'M6 8h12l-1 11H7L6 8Zm-2 0h16M9 5h6m-5 7v4m4-4v4',
         'homebrew-kits-cerveceros' => 'M3 7l9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10m-5-16 9 4',
+        'cervezas' => 'M5 8h11v12H5zm11 2h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-3M5 8a2.5 2.5 0 0 1 4-3 3 3 0 0 1 5-1 2.5 2.5 0 0 1 2 4M9 12v4m3-4v4',
         'availability' => 'M4 6h16v12H4zM4 10h16m-11 4 2 2 4-4',
         'price' => 'M3 3h8l10 10-8 8L3 11V3Zm5 5h.01',
         'sort' => 'M8 20V4L4 8m4-4 4 4m4-4v16l-4-4m4 4 4-4',
@@ -25,7 +26,10 @@ function filterIcon(string $icon): string
 shopSession();
 $db = store();
 $catalog = json_decode(file_get_contents(shopCatalogFile()), true, flags: JSON_THROW_ON_ERROR);
-$products = $db->query('SELECT id,name,category,price,image,url,stock,available,sale_unit,split_weight FROM products ORDER BY name')->fetchAll(PDO::FETCH_ASSOC);
+$products = $db->query("SELECT id,name,category,price,image,stock,sale_unit,split_weight
+    FROM products WHERE available=1 AND (stock IS NULL OR stock>0)
+    AND (category<>'cervezas' OR price>0) ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
+$metadata = array_column($catalog['products'], null, 'key');
 $notice = $_SESSION['notice'] ?? '';
 unset($_SESSION['notice']);
 if (!empty($_SESSION['order_prepared'])) {
@@ -33,26 +37,21 @@ if (!empty($_SESSION['order_prepared'])) {
 }
 $_SESSION['order_key'] ??= bin2hex(random_bytes(24));
 $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
-$inStock = [];
-$unavailable = [];
-foreach ($products as $product) {
-    if ($product['available'] === 1 && $product['stock'] !== 0) {
-        $inStock[] = $product;
-    } else {
-        $unavailable[] = $product;
-    }
-}
 ?>
 <!doctype html>
 <html lang="es-PE">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="<?= shopLive() ? 'index,follow' : 'noindex,nofollow' ?>">
-<title>Insumos cerveceros | Red Cervecera</title>
-<link rel="stylesheet" href="shop.css?v=20261201-grams">
-<header class="header">
+<title>Tienda cervecera | Red Cervecera</title>
+<link rel="stylesheet" href="shop.css?v=20261201-fichas">
+<header class="header shop-header">
   <div><a class="brand" href="/"><img src="https://www.redcervecera.com/assets/logo.png" alt="" width="48" height="48"> Red Cervecera</a></div>
-  <nav><a href="admin.php">Administración</a></nav>
+  <div class="shop-search" role="search">
+    <label class="sr-only" for="search">Buscar en la tienda</label>
+    <?= filterIcon('search') ?><input id="search" type="search" autocomplete="off" aria-controls="products" placeholder="Busca maltas, lúpulos, cervezas…">
+  </div>
+  <a class="landing-link" href="/">← Volver al landing</a>
 </header>
 <main class="shop">
   <aside class="filters" aria-label="Filtros del catálogo">
@@ -60,7 +59,6 @@ foreach ($products as $product) {
       <summary><?= filterIcon('filters') ?> Filtros del catálogo</summary>
       <form id="catalog-filters" class="filter-body">
         <h2><?= filterIcon('filters') ?> Filtros del catálogo</h2>
-        <label for="search"><span><?= filterIcon('search') ?> Buscar insumo</span><input id="search" type="search" placeholder="Malta, lúpulo, levadura…"></label>
         <fieldset class="filter-categories">
           <legend><?= filterIcon('categories') ?> Categorías</legend>
           <label><input type="radio" name="category" value="" checked> <?= filterIcon('categories') ?> Todas las categorías</label>
@@ -71,9 +69,7 @@ foreach ($products as $product) {
         <label for="availability"><span><?= filterIcon('availability') ?> Disponibilidad</span>
           <select id="availability">
             <option value="">Todas</option>
-            <option value="consultable">Se puede solicitar</option>
             <option value="verified">Stock registrado</option>
-            <option value="unavailable">No disponible</option>
           </select>
         </label>
         <fieldset class="filter-price">
@@ -93,18 +89,26 @@ foreach ($products as $product) {
     </details>
   </aside>
   <section class="catalog" aria-labelledby="shop-title">
-    <h1 id="shop-title">Tienda de insumos</h1>
+    <h1 id="shop-title">Tienda cervecera</h1>
     <p>Maltas, lúpulos, levaduras y equipos para elaborar tu cerveza.</p>
     <?php if ($notice): ?><p class="notice" role="alert"><?= e($notice) ?></p><?php endif ?>
     <div class="catalog-count"><p id="result-count" role="status"><?= count($products) ?> productos</p></div>
-    <p id="no-results" hidden>No encontramos insumos con estos filtros.</p>
+    <p id="no-results" hidden>No hay productos que coincidan con tu búsqueda.</p>
     <div class="products" id="products">
-      <?php foreach ($inStock as $product):
+      <?php foreach ($products as $product):
           $byWeight = $product['split_weight'] === 1;
           $name = displayProductName($product['name'], $byWeight);
+          $category = $catalog['categories'][$product['category']] ?? '';
+          $details = $metadata[$product['id']] ?? [];
+          $style = $details['style'] ?? '';
+          $abv = $details['abv'] ?? '';
+          $presentation = $byWeight ? 'Venta por peso' : ($product['sale_unit'] === 'Gr' ? 'Venta por gramo' : 'Venta por unidad');
       ?>
-      <article class="product" data-id="<?= e($product['id']) ?>" data-name="<?= e($name) ?>" data-category="<?= e($product['category']) ?>" data-price="<?= e($product['price']) ?>" data-stock="<?= e($product['stock']) ?>" data-weight="<?= (int) $byWeight ?>" data-unit="<?= e($product['sale_unit']) ?>">
-        <a class="product-link" href="<?= e($product['url']) ?>" target="_blank" rel="noopener"><img src="<?= e($product['image']) ?>" alt="" width="320" height="240" loading="lazy"><h2><?= e($name) ?></h2></a>
+      <article class="product" data-id="<?= e($product['id']) ?>" data-name="<?= e($name) ?>" data-category="<?= e($product['category']) ?>" data-price="<?= e($product['price']) ?>" data-stock="<?= e($product['stock']) ?>" data-weight="<?= (int) $byWeight ?>" data-unit="<?= e($product['sale_unit']) ?>" data-collection="<?= e($category) ?>" data-description="<?= e($details['description'] ?? '') ?>" data-style="<?= e($style) ?>" data-abv="<?= e($abv) ?>" data-presentation="<?= e($presentation) ?>">
+        <button class="product-link" type="button" aria-haspopup="dialog" aria-label="Ver ficha de <?= e($name) ?>">
+          <span class="product-photo"><img src="<?= e($product['image']) ?>" alt="" width="320" height="240" loading="lazy"><span class="product-detail-symbol" aria-hidden="true">+</span></span>
+          <span class="product-title"><span class="product-category"><?= e($style ?: $category) ?></span><span class="product-name"><?= e($name) ?></span></span>
+        </button>
         <div class="product-footer">
           <div class="product-price"><strong><?= e(soles($product['price'])) ?></strong><?php if ($byWeight || $product['sale_unit'] === 'Gr'): ?><small> / <?= $byWeight ? 'kg' : 'g' ?></small><?php endif ?></div>
           <?php if ($byWeight || $product['sale_unit'] === 'Gr'): ?>
@@ -115,16 +119,6 @@ foreach ($products as $product) {
       </article>
       <?php endforeach ?>
     </div>
-    <section id="unavailable" class="unavailable" aria-labelledby="unavailable-title">
-      <h2 id="unavailable-title">No disponibles</h2>
-      <ul id="unavailable-list">
-      <?php foreach ($unavailable as $product): ?>
-        <li class="unavailable-product" data-name="<?= e($product['name']) ?>" data-category="<?= e($product['category']) ?>" data-price="<?= e($product['price']) ?>" data-stock="0">
-          <a href="<?= e($product['url']) ?>" target="_blank" rel="noopener" title="<?= e($product['name']) ?>"><?= e($product['name']) ?></a><span><?= e(soles($product['price'])) ?></span>
-        </li>
-      <?php endforeach ?>
-      </ul>
-    </section>
   </section>
   <aside id="cart-panel" class="cart" aria-labelledby="cart-title">
     <div class="cart-header">
@@ -141,6 +135,24 @@ foreach ($products as $product) {
 </main>
 <button class="cart-floating" type="button" aria-controls="cart-panel" aria-expanded="false"><span id="mobile-cart-count">Tu carrito</span><strong id="mobile-cart-total">S/ 0.00</strong></button>
 <p id="cart-status" class="sr-only" role="status"></p>
+<dialog id="product-dialog" aria-labelledby="product-dialog-title">
+  <button class="product-dialog-close" type="button" aria-label="Cerrar ficha">✕</button>
+  <div class="product-dialog-grid">
+    <img id="product-dialog-image" alt="" width="420" height="420">
+    <div class="product-dialog-copy">
+      <p id="product-dialog-category" class="product-category"></p>
+      <h2 id="product-dialog-title"></h2>
+      <p id="product-dialog-info"></p>
+      <p id="product-dialog-description"></p>
+      <p class="product-dialog-price"><strong id="product-dialog-price"></strong><small id="product-dialog-unit"></small></p>
+      <form id="product-dialog-form">
+        <label><span id="product-dialog-quantity-label">Cantidad</span><input id="product-dialog-quantity" type="number" step="1" min="1" inputmode="numeric" required></label>
+        <button class="add" type="submit">Agregar al carrito</button>
+      </form>
+      <p id="product-dialog-status" role="status"></p>
+    </div>
+  </div>
+</dialog>
 <dialog id="checkout-dialog" aria-labelledby="checkout-title">
   <div class="dialog-heading"><h2 id="checkout-title">Tus datos de contacto</h2><button id="checkout-close" type="button" aria-label="Cerrar">✕</button></div>
   <p>Ingresa tu nombre y teléfono para preparar tu pedido.</p>
@@ -154,5 +166,5 @@ foreach ($products as $product) {
     <button class="checkout" type="submit" <?= $whatsappConfigured ? '' : 'disabled' ?>>Continuar a Whatsapp</button>
   </form>
 </dialog>
-<script src="shop.js?v=20261201-grams" defer></script>
+<script src="shop.js?v=20261201-fichas" defer></script>
 </html>

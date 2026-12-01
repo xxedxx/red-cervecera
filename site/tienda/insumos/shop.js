@@ -1,6 +1,5 @@
 'use strict';
 const cards = [...document.querySelectorAll('.product')];
-const unavailable = [...document.querySelectorAll('.unavailable-product')];
 const items = new Map(cards.map(card => [card.dataset.id, { ...card.dataset, image: card.querySelector('img').src }]));
 const moneyFormat = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
 const byId = id => document.getElementById(id);
@@ -95,7 +94,7 @@ function render() {
   for (const [id, quantity] of basket) {
     list.append(cartLine(id, quantity, items.get(id)));
   }
-  if (!basket.size) list.append(element('p', 'cart-empty', 'Agrega insumos del catálogo para armar tu pedido.'));
+  if (!basket.size) list.append(element('p', 'cart-empty', 'Agrega productos del catálogo para armar tu pedido.'));
   byId('cart-lines').replaceChildren(list);
   renderSummary();
 }
@@ -160,62 +159,121 @@ function updateFilterPanel() {
   byId('filter-panel').open = !narrow.matches;
 }
 
+const search = byId('search');
+const searchableCards = cards.map(card => {
+  const { name, collection, style, description } = card.dataset;
+  return { card, keywords: normalize([name, collection, style, description].join(' ')) };
+});
+
 function filter() {
-  const term = normalize(byId('search').value.trim());
+  const terms = normalize(search.value.trim()).split(/\s+/);
   const category = filters.elements.category.value;
-  const availability = byId('availability').value;
+  const requireStock = byId('availability').value === 'verified';
   const min = byId('price-min').valueAsNumber * 100;
   const max = byId('price-max').valueAsNumber * 100;
-  const sort = byId('sort').value;
   let visible = 0;
-  let unavailableCount = 0;
-  for (const card of [...cards, ...unavailable]) {
-    const { stock, name, price, category: group } = card.dataset;
-    const matchesAvailability =
-      !availability ||
-      (availability === 'consultable' && stock !== '0') ||
-      (availability === 'verified' && Number(stock) > 0) ||
-      (availability === 'unavailable' && stock === '0');
-    card.hidden = !normalize(name).includes(term) || (!!category && group !== category) || !matchesAvailability ||
-      Number(price) < min || Number(price) > max;
-    if (!card.hidden) {
-      visible++;
-      if (stock === '0') unavailableCount++;
-    }
+  for (const { card, keywords } of searchableCards) {
+    const { stock, price, category: group } = card.dataset;
+    card.hidden = !terms.every(term => keywords.includes(term)) || (!!category && group !== category) ||
+      (requireStock && Number(stock) < 1) || Number(price) < min || Number(price) > max;
+    if (!card.hidden) visible++;
   }
+  byId('result-count').textContent = visible === 1 ? '1 producto' : visible + ' productos';
+  const empty = byId('no-results');
+  empty.hidden = visible !== 0;
+  empty.textContent = category === 'cervezas' && !search.value.trim() && !cards.some(card => card.dataset.category === 'cervezas')
+    ? 'Aún no hay cervezas para pedir desde la tienda.'
+    : 'No hay productos que coincidan con los filtros.';
+}
+
+function sortProducts() {
+  const sort = byId('sort').value;
   const direction = sort === 'price-asc' ? 1 : sort === 'price-desc' ? -1 : 0;
   const compare = (a, b) => direction * (a.dataset.price - b.dataset.price) ||
     sortName.compare(a.dataset.name, b.dataset.name);
   byId('products').append(...[...cards].sort(compare));
-  byId('unavailable-list').append(...[...unavailable].sort(compare));
-  byId('unavailable').hidden = unavailableCount === 0;
-  byId('result-count').textContent = visible === 1 ? '1 producto' : visible + ' productos';
-  byId('no-results').hidden = visible !== 0;
 }
+
+function addProduct(id, amount) {
+  const item = items.get(id);
+  const requested = (basket.get(id) ?? 0) + amount;
+  if (requested > stepLimit(item)) {
+    return 'Ya alcanzaste el máximo que puedes pedir de este producto.';
+  }
+  setQuantity(id, requested);
+  return item.name + ' agregado al carrito.';
+}
+
+const productDialog = byId('product-dialog');
+const productQuantity = byId('product-dialog-quantity');
+const productStatus = byId('product-dialog-status');
+let currentProduct;
+let productTrigger;
+
+function openProduct(id, startingAmount, trigger) {
+  const item = items.get(id);
+  currentProduct = item;
+  productTrigger = trigger;
+  const grams = isWeight(item) || item.unit === 'Gr';
+  byId('product-dialog-image').src = item.image;
+  byId('product-dialog-title').textContent = item.name;
+  byId('product-dialog-category').textContent = item.collection;
+  byId('product-dialog-info').textContent = [item.style, item.abv && item.abv + ' ABV', item.presentation].filter(Boolean).join(' · ');
+  byId('product-dialog-description').textContent = item.description;
+  byId('product-dialog-description').hidden = !item.description;
+  byId('product-dialog-price').textContent = money(Number(item.price));
+  byId('product-dialog-unit').textContent = isWeight(item) ? ' / kg' : item.unit === 'Gr' ? ' / g' : ' / ud.';
+  byId('product-dialog-quantity-label').textContent = grams ? 'Peso (g)' : 'Cantidad';
+  productQuantity.max = String(stepLimit(item));
+  productQuantity.value = startingAmount;
+  productStatus.textContent = '';
+  productDialog.showModal();
+}
+
+productDialog.addEventListener('close', () => productTrigger?.focus({ preventScroll: true }));
+productDialog.querySelector('.product-dialog-close').onclick = () => productDialog.close();
+productDialog.addEventListener('click', event => {
+  if (event.target === productDialog) productDialog.close();
+});
+byId('product-dialog-form').addEventListener('submit', event => {
+  event.preventDefault();
+  productStatus.textContent = addProduct(currentProduct.id, productQuantity.valueAsNumber);
+});
 
 for (const card of cards) {
   const id = card.dataset.id;
-  const item = items.get(id);
+  const quickAdd = card.querySelector('.add');
   const input = card.querySelector('.weight-input');
-  card.querySelector('.add').addEventListener('click', () => {
+  const trigger = card.querySelector('.product-link');
+  trigger.onclick = () => openProduct(id, input?.valueAsNumber || 1, trigger);
+  quickAdd.addEventListener('click', () => {
     if (input && !input.reportValidity()) return;
-    const quantity = basket.get(id) ?? 0;
-    const requested = quantity + (input ? input.valueAsNumber : 1);
-    if (requested > stepLimit(item)) {
-      byId('cart-status').textContent = 'Ya alcanzaste la cantidad disponible para ' + item.name + '.';
-      return;
-    }
-    setQuantity(id, requested);
-    byId('cart-status').textContent = item.name + ' agregado al carrito.';
+    const size = basket.get(id) ?? 0;
+    const message = addProduct(id, input ? input.valueAsNumber : 1);
+    byId('cart-status').textContent = message;
+    quickAdd.textContent = (basket.get(id) ?? 0) > size ? 'Agregado ✓' : 'Límite alcanzado';
+    clearTimeout(quickAdd.restoreLabel);
+    quickAdd.restoreLabel = setTimeout(() => { quickAdd.textContent = 'Agregar'; }, 1500);
   });
 }
-filters.addEventListener('input', filter);
-filters.addEventListener('reset', () => requestAnimationFrame(filter));
+search.addEventListener('input', filter);
+filters.addEventListener('input', event => {
+  if (event.target.id === 'sort') sortProducts();
+  filter();
+});
+filters.addEventListener('reset', () => {
+  search.value = '';
+  requestAnimationFrame(() => {
+    sortProducts();
+    filter();
+  });
+});
 filters.addEventListener('submit', event => event.preventDefault());
 narrow.addEventListener('change', () => {
   if (!narrow.matches) showCart(false);
   updateFilterPanel();
 });
 updateFilterPanel();
+sortProducts();
 filter();
 render();

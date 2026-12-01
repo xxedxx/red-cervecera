@@ -83,6 +83,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         adminRedirect($query->rowCount() ? 'Stock actualizado.' : 'Producto no encontrado.');
     }
 
+    if ($action === 'beer' && $stockAllowed) {
+        $price = trim(postText('price'));
+        $stockText = trim(postText('stock'));
+        $stock = $stockText === '' ? null : filter_var($stockText, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 1000000]]);
+        $available = (int) (postText('available') === '1');
+        if (!preg_match('/^\d{1,6}(?:[.,]\d{1,2})?$/D', $price) || $stock === false) {
+            adminRedirect('Ingresa un precio y una cantidad válidos.');
+        }
+        $cents = (int) round(100 * (float) str_replace(',', '.', $price));
+        if ($available && $cents < 1) {
+            adminRedirect('Registra un precio mayor a cero para habilitar la cerveza.');
+        }
+        $query = $db->prepare("UPDATE products SET stock=?,price=?,available=? WHERE id=? AND category='cervezas'");
+        $query->execute([$stock, $cents, $available, postText('product')]);
+        adminRedirect($query->rowCount() ? 'Cerveza actualizada.' : 'Cerveza no encontrada.');
+    }
+
     if ($action === 'staff' && $role === 'master') {
         $email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
         $password = postText('password');
@@ -134,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $orders = $ordersAllowed ? $db->query('SELECT o.*,SUM(CASE WHEN l.by_weight=1 THEN (l.price*l.quantity+500)/1000 ELSE l.price*l.quantity END) AS total FROM orders o JOIN order_lines l ON l.order_id=o.id GROUP BY o.id ORDER BY o.created DESC')->fetchAll(PDO::FETCH_ASSOC) : [];
-$products = $stockAllowed ? $db->query('SELECT id,name,stock,sale_unit,available,split_weight FROM products ORDER BY name')->fetchAll(PDO::FETCH_ASSOC) : [];
+$products = $stockAllowed ? $db->query('SELECT id,name,stock,sale_unit,available,split_weight,category,price FROM products ORDER BY name')->fetchAll(PDO::FETCH_ASSOC) : [];
 $team = $role === 'master' ? $db->query('SELECT email,role FROM staff ORDER BY role,email')->fetchAll(PDO::FETCH_ASSOC) : [];
 $readLines = $db->prepare('SELECT name,quantity,by_weight FROM order_lines WHERE order_id=? ORDER BY name');
 ?>
@@ -179,7 +196,7 @@ $readLines = $db->prepare('SELECT name,quantity,by_weight FROM order_lines WHERE
   <?php if ($stockAllowed): ?>
   <section><h2>Stock</h2><p>Registra en gramos los insumos fraccionables y en unidades los demás. Las cantidades vacías están pendientes de validar.</p>
   <div class="table-wrap"><table><thead><tr><th>Insumo</th><th>Presentación</th><th>Cantidad disponible</th></tr></thead><tbody>
-  <?php foreach ($products as $product): ?>
+  <?php foreach ($products as $product): if ($product['category'] === 'cervezas') continue; ?>
     <tr><td><?= e($product['name']) ?><?php if (!$product['available']): ?> <small>Inactivo en el catálogo</small><?php endif ?></td><td><?= e($product['split_weight'] ? 'g' : $product['sale_unit']) ?></td><td><form class="inline" method="post">
       <?= csrfField() ?><input type="hidden" name="product" value="<?= e($product['id']) ?>">
       <input type="number" name="stock" min="0" max="1000000" value="<?= e($product['stock']) ?>" aria-label="Stock de <?= e($product['name']) ?>" required>
@@ -187,6 +204,19 @@ $readLines = $db->prepare('SELECT name,quantity,by_weight FROM order_lines WHERE
     </form></td></tr>
   <?php endforeach ?>
   </tbody></table></div></section>
+  <section><h2>Cervezas para llevar</h2><p>Registra el precio por unidad y habilita la venta cuando la cerveza pueda pedirse. Puedes dejar el stock vacío para confirmarlo por WhatsApp.</p>
+    <?php foreach ($products as $product): if ($product['category'] !== 'cervezas') continue; ?>
+    <article><h3><?= e($product['name']) ?></h3>
+      <form class="inline" method="post">
+        <?= csrfField() ?><input type="hidden" name="product" value="<?= e($product['id']) ?>">
+        <label>Precio (S/)<input type="number" name="price" min="0" max="999999.99" step="0.01" value="<?= e(number_format($product['price'] / 100, 2, '.', '')) ?>" required></label>
+        <label>Stock en unidades<input type="number" name="stock" min="0" max="1000000" value="<?= e($product['stock']) ?>"></label>
+        <label>Venta<select name="available"><option value="0">Oculta</option><option value="1" <?= $product['available'] ? 'selected' : '' ?>>Habilitada</option></select></label>
+        <button name="action" value="beer">Guardar</button>
+      </form>
+    </article>
+    <?php endforeach ?>
+  </section>
   <?php endif ?>
   <?php if ($role === 'master'): ?>
   <section><h2>Usuarios y roles</h2><ul><?php foreach ($team as $member): ?><li><?= e($member['email']) ?> · <?= e(ucfirst($member['role'])) ?></li><?php endforeach ?></ul>

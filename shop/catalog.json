@@ -1,5 +1,6 @@
 {
   "categories": {
+    "cervezas": "Cervezas",
     "maltas": "Maltas",
     "lupulos": "Lúpulos",
     "levaduras": "Levaduras",
@@ -27,7 +28,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/crushed-oat-malt",
       "legacyId": 50,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Este grano es usado para una suave sensación en boca y retención de espuma, deja una característica dulce en tu cerveza."
     },
     {
       "key": "/tienda/maltas/Pale-Ale-EBC-5-saco-de-25-Kg",
@@ -38,7 +40,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/Pale-Ale-EBC-5-saco-de-25-Kg",
       "legacyId": 24,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Pale Ale profundiza el color ligero “golden” de cervezas de alta fermentación, creando un sabor agradable."
     },
     {
       "key": "/tienda/maltas/best-red-x-ebc-28-0-32-0-1-kg",
@@ -71,7 +74,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/pilsen-malt-ebc-3-0-4-9-1-kg",
       "legacyId": 27,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Pilsen malta le da a la cerveza un sabor fresco y redondeada."
     },
     {
       "key": "/tienda/maltas/pale-ale-ebc-5-0-7-0-1-kg",
@@ -82,7 +86,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/pale-ale-ebc-5-0-7-0-1-kg",
       "legacyId": 26,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Pale Ale profundiza el color ligero “golden” de cervezas de alta fermentación, creando un sabor agradable."
     },
     {
       "key": "/tienda/maltas/pilsen-malt-ebc-3-0-4-9-saco-de-25-kg",
@@ -93,7 +98,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/pilsen-malt-ebc-3-0-4-9-saco-de-25-kg",
       "legacyId": 25,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Pilsen malta le da a la cerveza un sabor fresco y redondeada."
     },
     {
       "key": "/tienda/maltas/best-wheat-malt-ebc-3-5-6-0-1-kg",
@@ -104,7 +110,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-wheat-malt-ebc-3-5-6-0-1-kg",
       "legacyId": 32,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "BEST Wheat Malt (Malta de trigo) hace hincapié en la evervescente frescura e y típico sabor fermentado de la cerveza de trigo."
     },
     {
       "key": "/tienda/maltas/best-vienna-ebc-8-0-10-0-1-kg",
@@ -115,7 +122,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-vienna-ebc-8-0-10-0-1-kg",
       "legacyId": 31,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Vienna profundiza el color claro y brillante de la cerveza y crea un sabor agradable, maltoso y con mucho cuerpo."
     },
     {
       "key": "/tienda/maltas/best-munich-malt-ebc-11-20-1-kg",
@@ -126,7 +134,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-munich-malt-ebc-11-20-1-kg",
       "legacyId": 28,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Múnich fortalece agradablemente el delicioso sabor propio de la malta tanto en las cervezas color ámbar como en las oscuras."
     },
     {
       "key": "/tienda/maltas/best-caramel-munich-iii-ebc-131-200-1-kg",
@@ -137,7 +146,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-caramel-munich-iii-ebc-131-200-1-kg",
       "legacyId": 42,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "BEST Caramel Múnich 3 (malta cristal) intensifica el color de la cerveza y el aroma a malta de caramelos oscuros y frutos secos."
     },
     {
       "key": "/tienda/maltas/Carafa-Special-III",
@@ -148,7 +158,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/Carafa-Special-III",
       "legacyId": 46,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Es un producto único de Weyermann, 100% descascarado y natural hecho de cebada."
     },
     {
       "key": "/tienda/maltas/best-munich-dark-ebc-21-0-35-0-1-kg",
@@ -192,7 +203,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-roasted-barley-ebc-1200-1400-1-kg",
       "legacyId": 44,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "BEST Roasted Barley imparte un profundo color oscuro característico a la cerveza."
     },
     {
       "key": "/tienda/maltas/best-black-malt-ebc-1100-1200-1-kg",
@@ -203,7 +215,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-black-malt-ebc-1100-1200-1-kg",
       "legacyId": 45,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "BEST Black Malt Negro (malta tostada) da a la cerveza una mayor profundidad de color y añade matices más intensos de caromas de hocolate…"
     },
     {
       "key": "/tienda/maltas/best-chocolate-1-kg",
@@ -214,7 +227,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-chocolate-1-kg",
       "legacyId": 43,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "BEST Chocolate da a la cerveza un color más oscuro – como el chocolate oscuro."
     },
     {
       "key": "/tienda/maltas/best-caramel-amber-ebc-61-0-80-1-1-kg",
@@ -225,7 +239,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-caramel-amber-ebc-61-0-80-1-1-kg",
       "legacyId": 34,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Caramel Amber refuerza el típico aroma malta “acaramelada” de la cerveza."
     },
     {
       "key": "/tienda/maltas/best-caramel-aromatic-ebc-41-0-60-0-1-kg",
@@ -236,7 +251,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-caramel-aromatic-ebc-41-0-60-0-1-kg",
       "legacyId": 35,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Caramel Aromatic impartirá un distinto, casi exagerado, aroma de malta y sabor a lagers rojos, lagers ámbar, lagers oscuras, bock alemanas y otros estilos…"
     },
     {
       "key": "/tienda/maltas/best-caramel-pils-ebc-3-0-7-0-1-kg",
@@ -247,7 +263,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-caramel-pils-ebc-3-0-7-0-1-kg",
       "legacyId": 38,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "BEST Caramel Pils optimiza las propiedades de la espuma y el dulce carácter corpulento de la cerveza."
     },
     {
       "key": "/tienda/maltas/best-melanoidin-ebc-61-0-80-0-1-kg",
@@ -258,7 +275,8 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-melanoidin-ebc-61-0-80-0-1-kg",
       "legacyId": 37,
       "saleUnit": "Kg",
-      "available": true
+      "available": true,
+      "description": "Meloindin contiene una particularmente gran cantidad de dextrinas. Da a la cerveza un sabor fuerte y un color rojizo."
     },
     {
       "key": "/tienda/lupulos/riwaka-41-aa-1g",
@@ -269,7 +287,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/riwaka-41-aa-1g",
       "legacyId": 171,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Tiene potentes sabores citricos, especialmente pomelo. Con una proporcion de casi 1:1 de acidos alfa y beta, le dan una fuerte nota citrica dulce."
     },
     {
       "key": "/tienda/lupulos/lupulo-Hallertau-Blanc",
@@ -280,7 +299,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Hallertau-Blanc",
       "legacyId": 56,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: Alemania Descripción: Sus principales cualidades son de aroma, con un pronunciado perfil tropical tiene una fuerte afinidad con muchos lúpulos del hemisferio sur…"
     },
     {
       "key": "/tienda/lupulos/lupulo-Wakatu-4-7",
@@ -313,7 +333,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Chinook-11-5",
       "legacyId": 69,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: Estados Unidos. Descripción: variedad de amargor lanzada al mercado en el año 1985."
     },
     {
       "key": "/tienda/lupulos/lupulo-Mosaic-Cryo-Hops-21-5",
@@ -324,7 +345,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Mosaic-Cryo-Hops-21-5",
       "legacyId": 78,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Cryo Hops es la lupulina concentrada del lúpulo de hojas enteras que contiene resinas y aceites aromáticos."
     },
     {
       "key": "/tienda/lupulos/lupulo-Simcoe-12-4",
@@ -335,7 +357,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Simcoe-12-4",
       "legacyId": 81,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: Estados Unidos. Descripción: Cultivado en Yakima Valley, se trata de un lúpulo muy amargo que tiene un sabor afrutado y tropical, con aromas…"
     },
     {
       "key": "/tienda/lupulos/lupulo-Nelson-Sauvin",
@@ -346,7 +369,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Nelson-Sauvin",
       "legacyId": 54,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: Nueva Zelanda. Descripción: Es uno de los lúpulos mas sorprendentes que existen, debido a su aroma y sabor."
     },
     {
       "key": "/tienda/lupulos/lupulo-Mandarina-Bavaria-9-2",
@@ -357,7 +381,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Mandarina-Bavaria-9-2",
       "legacyId": 75,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Ideal para cervezas lupuladas, con alto AA para amargor pero tambien con buenperfil frutal para aromas"
     },
     {
       "key": "/tienda/lupulos/lupulo-Saaz-2-8",
@@ -368,7 +393,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Saaz-2-8",
       "legacyId": 80,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Lúpulo “noble” aromático con gran tradición. Sabor muy suave y agradable con notas florales, terroso y especiado."
     },
     {
       "key": "/tienda/lupulos/lupulo-Idaho",
@@ -379,7 +405,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Idaho",
       "legacyId": 57,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: USA Descripción: Perfecto para aroma y amargor. Aromas : Frutas tropicales albaricoque, naranja, papaya y pomelo."
     },
     {
       "key": "/tienda/lupulos/lupulo-Mosaic-12",
@@ -390,7 +417,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Mosaic-12",
       "legacyId": 77,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: Estados Unidos. Descripción: Mosaic ofrece una mezcla única y compleja de características florales, tropicales, frutales y terrosas que traducen cada uno de los…"
     },
     {
       "key": "/tienda/lupulos/lupulo-Citra-13-4",
@@ -401,7 +429,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Citra-13-4",
       "legacyId": 66,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Lúpulo americano con carácter cítrico y de frutas tropicales. Proporciona un alto nivel de alpha ácidos con un bajo nivel de cohumulona."
     },
     {
       "key": "/tienda/lupulos/lupulo-Citra-Cryo-Hops",
@@ -412,7 +441,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Citra-Cryo-Hops",
       "legacyId": 67,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Cryo Hops es la lupulina concentrada del lúpulo de hojas enteras que contiene resinas y aceites aromáticos."
     },
     {
       "key": "/tienda/lupulos/lupulo-Cascade-5-9",
@@ -423,7 +453,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Cascade-5-9",
       "legacyId": 59,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: Estados Unidos. Descripción: Creado a partir del Fuggle y el Serebrianker, este lúpulo es muy popular en EUA."
     },
     {
       "key": "/tienda/lupulos/lupulo-Centennial-8-8",
@@ -434,7 +465,8 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Centennial-8-8",
       "legacyId": 65,
       "saleUnit": "Gr",
-      "available": true
+      "available": true,
+      "description": "Origen: Estados Unidos. Descripción: De aroma floral, cítrico y especiado, este lúpulo es similar al Cascade pero con un nivel de alfa-ácidos superior."
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo-3",
@@ -445,7 +477,8 @@
       "url": "https://www.redcervecera.com/tienda/levaduras/safale-us-04-1-2-kilo-3",
       "legacyId": 87,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "La Safale US-05 es posiblemente la levadura más utilizada en USA para hacer cervezas Ale."
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo",
@@ -456,7 +489,8 @@
       "url": "https://www.redcervecera.com/tienda/levaduras/safale-us-04-1-2-kilo",
       "legacyId": 85,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Levadura de cepa tipo Ale Inglesa para cerveza. Esta cepa Ale Inglesa, es seleccionada por su rápida capacidad de fermentación y por ser capaz…"
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo-4",
@@ -467,7 +501,8 @@
       "url": "https://www.redcervecera.com/tienda/levaduras/safale-us-04-1-2-kilo-4",
       "legacyId": 88,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "La Safale US-05 es posiblemente la levadura más utilizada en USA para hacer cervezas Ale."
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo-2",
@@ -478,7 +513,8 @@
       "url": "https://www.redcervecera.com/tienda/levaduras/safale-us-04-1-2-kilo-2",
       "legacyId": 86,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Levadura de cepa tipo Ale Inglesa para cerveza. Esta cepa Ale Inglesa, es seleccionada por su rápida capacidad de fermentación y por ser capaz…"
     },
     {
       "key": "/tienda/equipos/serpentin-de-cobre-15-mts",
@@ -500,7 +536,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/beergun",
       "legacyId": 100,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Llenadora de botellas con inyección de co2 para purgar el oxigeno de tu botella."
     },
     {
       "key": "/tienda/equipos/autosifon",
@@ -511,7 +548,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/autosifon",
       "legacyId": 127,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Autosifon 45cm"
     },
     {
       "key": "/tienda/equipos/chapas-ciento",
@@ -522,7 +560,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/chapas-ciento",
       "legacyId": 154,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "chapas negras"
     },
     {
       "key": "/tienda/equipos/chugger-pump-classic-cpss-in-2-230v-agotado",
@@ -533,7 +572,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/chugger-pump-classic-cpss-in-2-230v-agotado",
       "legacyId": 122,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Bomba de Acero inoxidable 316 ideal para traspasar mosto caliente o frío."
     },
     {
       "key": "/tienda/equipos/damajuana-4lt",
@@ -555,7 +595,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/bolsa-de-maceracion",
       "legacyId": 141,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Bolsa perfecta para biab, medidas 60x60"
     },
     {
       "key": "/tienda/equipos/barril-eur-30-litros",
@@ -610,7 +651,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/chapadora-tipo-cangrejo",
       "legacyId": 151,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Chapadora tipo cangrejo (Metal) en Perú"
     },
     {
       "key": "/tienda/equipos/chapadora-de-banco",
@@ -632,7 +674,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/molino-de-2-rodillos-con-base-de-madera",
       "legacyId": 120,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Molino de rodillos ajustable con base de madera"
     },
     {
       "key": "/tienda/equipos/arbol-de-secado-45-botellas",
@@ -643,7 +686,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/arbol-de-secado-45-botellas",
       "legacyId": 149,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Arbol para secado de botellas desmontable. *Imagen referencial del Arbol de 96 Botellas (NO DISPONIBLE)*"
     },
     {
       "key": "/tienda/equipos/lavador-de-botellas",
@@ -654,7 +698,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/lavador-de-botellas",
       "legacyId": 107,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Caño de 3/8″, ideal para embotellar o transferir de un fermentador a otro"
     },
     {
       "key": "/tienda/equipos/falso-fondo-inox-169-lt",
@@ -698,7 +743,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/manguera-sanitaria-de-1-2-metro",
       "legacyId": 101,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Manguera de uso alimentario de 1/2 pulgada"
     },
     {
       "key": "/tienda/equipos/manguera-sanitaria-de-3-8-metro",
@@ -709,7 +755,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/manguera-sanitaria-de-3-8-metro",
       "legacyId": 99,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Manguera de uso alimentario de 3/8 pulgada"
     },
     {
       "key": "/tienda/equipos/manguera-sanitaria-de-1-4-metro",
@@ -720,7 +767,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/manguera-sanitaria-de-1-4-metro",
       "legacyId": 97,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Manguera de uso alimentario 1/4"
     },
     {
       "key": "/tienda/equipos/detergente-alcalino-120ml",
@@ -786,7 +834,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/probeta-100ml",
       "legacyId": 145,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Probeta"
     },
     {
       "key": "/tienda/equipos/densimetro-triple-escala",
@@ -830,7 +879,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/acido-peracetico-30ml",
       "legacyId": 155,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Producto especial para desinfectar. La aplicación es 1 ml x 10 litros de agua. Vienen 30 ml."
     },
     {
       "key": "/tienda/equipos/dextrosa-1-kg",
@@ -852,7 +902,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/manguera-silicona-de-1-2-metro",
       "legacyId": 98,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Manguera de uso alimentario 1/4"
     },
     {
       "key": "/tienda/equipos/conectores-ball-lock-el-par",
@@ -874,7 +925,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/cano-para-embotellar-redondo",
       "legacyId": 106,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Caño de 3/8″, ideal para embotellar o transferir de un fermentador a otro"
     },
     {
       "key": "/tienda/equipos/airlock-3-piezas",
@@ -885,7 +937,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/airlock-3-piezas",
       "legacyId": 108,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Airlock 3 piezas no incluye tapón"
     },
     {
       "key": "/tienda/equipos/bidon-de-fermentacion-20-lt",
@@ -896,7 +949,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/bidon-de-fermentacion-20-lt",
       "legacyId": 112,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Bidón de Fermentación 20 lt. con caño de salida"
     },
     {
       "key": "/tienda/equipos/fermentador-speidel-60-litros",
@@ -962,7 +1016,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/molino-tipo-corona",
       "legacyId": 119,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Molino tipo corona para moler malta y todo tipo de granos"
     },
     {
       "key": "/tienda/equipos/enfriador-de-placas-grande",
@@ -973,7 +1028,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/enfriador-de-placas-grande",
       "legacyId": 121,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "30cm de largo, 30 placas"
     },
     {
       "key": "/tienda/equipos/sparge-arm",
@@ -984,7 +1040,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/sparge-arm",
       "legacyId": 123,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Sparge Arm para recirculado de mosto y lavado de grano, acero inoxidable 304. no incluye olla"
     },
     {
       "key": "/tienda/equipos/tiraled",
@@ -995,7 +1052,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/tiraled",
       "legacyId": 124,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Termometro de cinta para medir temperatura del fermentador"
     },
     {
       "key": "/tienda/equipos/refractometro",
@@ -1006,7 +1064,8 @@
       "url": "https://www.redcervecera.com/tienda/equipos/refractometro",
       "legacyId": 125,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "Refractometro para medir azucares en grados Brix y SG"
     },
     {
       "key": "/tienda/equipos/cano-de-acero-inoxidable",
@@ -1182,7 +1241,8 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-98-lt",
       "legacyId": 164,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "8 Airlocks con tapon 8 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Home-Brew-Starter-Kit-Receta-18-Lts",
@@ -1193,7 +1253,8 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Home-Brew-Starter-Kit-Receta-18-Lts",
       "legacyId": 159,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "1 olla de acero inox 25 litros con caño desmontable. 1 bolsa maceradora. 1 fermentador con caño, tapon y airlock."
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-20-lt",
@@ -1204,7 +1265,8 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-20-lt",
       "legacyId": 160,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "2 Airlocks con tapon 2 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-30-lt",
@@ -1215,7 +1277,8 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-30-lt",
       "legacyId": 161,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "2 Airlocks con tapon 2 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-50-lt",
@@ -1226,7 +1289,8 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-50-lt",
       "legacyId": 162,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "4 Airlocks con tapon 4 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-70-lt",
@@ -1237,7 +1301,8 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-70-lt",
       "legacyId": 163,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "6 Airlocks con tapon 6 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-169-lt",
@@ -1248,7 +1313,8 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-169-lt",
       "legacyId": 165,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "8 Airlocks con tapon 8 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-200-lt",
@@ -1259,7 +1325,73 @@
       "url": "https://www.redcervecera.com/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-200-lt",
       "legacyId": 166,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "description": "10 Airlocks con tapon 10 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+    },
+    {
+      "key": "/tienda/cervezas/sunny-day-in-a-tropical-pale",
+      "name": "Sunny Day in a Tropical Pale",
+      "category": "cervezas",
+      "priceCents": 0,
+      "image": "/assets/beers/sunny-day-in-a-tropical-pale.jpg",
+      "url": "https://www.redcervecera.com/tienda/cervezas/sunny-day-in-a-tropical-pale",
+      "saleUnit": "Und",
+      "available": false,
+      "description": "Notas de pino y cítricos, con un final seco.",
+      "style": "American Pale Ale",
+      "abv": "5.5%"
+    },
+    {
+      "key": "/tienda/cervezas/fruit-punch",
+      "name": "Fruit Punch",
+      "category": "cervezas",
+      "priceCents": 0,
+      "image": "/assets/beers/fruit-punch.jpg",
+      "url": "https://www.redcervecera.com/tienda/cervezas/fruit-punch",
+      "saleUnit": "Und",
+      "available": false,
+      "description": "Coco, piña y frutas tropicales en una cerveza de menor graduación.",
+      "style": "Hazy Session Ipa",
+      "abv": "4.5%"
+    },
+    {
+      "key": "/tienda/cervezas/tropical-waves",
+      "name": "Tropical Waves",
+      "category": "cervezas",
+      "priceCents": 0,
+      "image": "/assets/beers/tropical-waves.jpg",
+      "url": "https://www.redcervecera.com/tienda/cervezas/tropical-waves",
+      "saleUnit": "Und",
+      "available": false,
+      "description": "Refrescante y burbujeante, con notas cítricas y florales.",
+      "style": "New Zealand Pilsner",
+      "abv": "5.3%"
+    },
+    {
+      "key": "/tienda/cervezas/red-hot-moon",
+      "name": "Red Hot Moon",
+      "category": "cervezas",
+      "priceCents": 0,
+      "image": "/assets/beers/red-hot-moon.jpg",
+      "url": "https://www.redcervecera.com/tienda/cervezas/red-hot-moon",
+      "saleUnit": "Und",
+      "available": false,
+      "description": "Caramelo, toffee y frutos rojos en la roja de la casa.",
+      "style": "American Red Ale",
+      "abv": "5.5%"
+    },
+    {
+      "key": "/tienda/cervezas/the-darkness",
+      "name": "The Darkness",
+      "category": "cervezas",
+      "priceCents": 0,
+      "image": "/assets/beers/the-darkness.jpg",
+      "url": "https://www.redcervecera.com/tienda/cervezas/the-darkness",
+      "saleUnit": "Und",
+      "available": false,
+      "description": "Intensa y con cuerpo, con notas de coco tostado, cacao y café.",
+      "style": "Imperial Stout",
+      "abv": "9%"
     }
   ]
 }
