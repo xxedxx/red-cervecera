@@ -506,7 +506,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     min-height: 0;
     padding-block: clamp(145px, 24svh, 218px) 56px;
   }
-  .beers { background: #111; }
 
   .contract-brewing .parallax-frame {
     --photo-travel: clamp(90px, 15svh, 140px);
@@ -600,9 +599,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .whatsapp-float-panel a:hover { color: #146c43; }
 
 @media (max-width: 760px) {
-  .hero-copy { padding-bottom: 44px; }
+  .hero {
+    min-height: max(620px, calc(100svh - var(--landing-header-height)));
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-copy {
+    margin-inline: 0;
+    padding: 32px 0;
+    text-align: center;
+  }
+
+  .hero-copy > p:not(.hero-kicker) { margin-inline: auto; }
+
+  .hero-actions {
+    align-items: center;
+    justify-content: center;
+  }
+
   .hero::after {
-    background: linear-gradient(0deg, #141210fa, #141210d9 34%, #14121073 53%, #1412100d 88%);
+    background: linear-gradient(0deg, #141210f7, #141210dc 30%, #141210a8 62%, #14121022 95%);
   }
   .hero-product::before {
     background: #090a0b8c;
@@ -816,27 +833,9 @@ html.landing {
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: clamp(370px, 54svh, 610px);
-  padding-block: clamp(44px, 5.5vw, 82px);
+  padding-block: clamp(40px, 4.6vw, 68px);
+  background: radial-gradient(ellipse at 50% 61%, #26211c 0%, #151310 28%, #090909 67%);
   text-align: center;
-}
-
-.beers .parallax-frame {
-  --photo-travel: clamp(140px, 28svh, 270px);
-  --photo-focus: 50% 55%;
-}
-
-.beers .parallax-frame::after {
-  background: radial-gradient(ellipse at center, #100b08a8, #100b0828 78%),
-    linear-gradient(0deg, #100b0854, transparent 32%, transparent 78%, #100b0840);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .beers .has-scroll-fallback img {
-    position: absolute;
-    top: -60px;
-    height: calc(100% + 120px);
-    transform: translateY(var(--beer-parallax-offset, 0px));
-  }
 }
 
 .beer-menu-pour {
@@ -894,13 +893,6 @@ html.landing {
 
 .beer-menu-links .button:hover { background: #ffebac; }
 .beer-menu-links .button:focus-visible { outline-color: #fff2b2; }
-
-@media (max-width: 560px) {
-  .beers .parallax-frame {
-    --photo-focus: 85% center;
-    --photo-travel: clamp(85px, 17svh, 140px);
-  }
-}
 
 .venue-photo-button > img {
   position: absolute;

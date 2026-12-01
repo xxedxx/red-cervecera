@@ -104,34 +104,6 @@ document.querySelector('#booking-form').addEventListener('submit',event=>{event.
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Use the same scroll effect when CSS scroll timelines are unavailable.
-if (!CSS.supports('(view-timeline-name: --photo-view) and (animation-range: cover 12% cover 88%)')) {
-  const beerFrame = document.querySelector('#cervezas .parallax-frame');
-  let frameRequest = 0;
-
-  function updateBeerParallax() {
-    frameRequest = 0;
-    if (reducedMotion.matches) return;
-
-    const { top, bottom, height } = beerFrame.getBoundingClientRect();
-    if (bottom <= 0 || top >= innerHeight) return;
-
-    const progress = (innerHeight - top) / (innerHeight + height);
-    beerFrame.style.setProperty('--beer-parallax-offset', `${(progress - .5) * 120}px`);
-  }
-
-  function scheduleBeerParallax() {
-    if (!frameRequest && !reducedMotion.matches) {
-      frameRequest = requestAnimationFrame(updateBeerParallax);
-    }
-  }
-
-  beerFrame.classList.add('has-scroll-fallback');
-  window.addEventListener('scroll', scheduleBeerParallax, { passive: true });
-  window.addEventListener('resize', scheduleBeerParallax);
-  reducedMotion.addEventListener('change', scheduleBeerParallax);
-  scheduleBeerParallax();
-}
 // Keep the mobile WhatsApp bar out of the hero and booking form.
 function updateMobileWhatsApp() {
   const visible = !heroVisible && !bookingVisible;
