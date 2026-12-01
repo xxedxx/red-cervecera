@@ -176,13 +176,88 @@ const photoDialog=document.querySelector('.photo-dialog'),photoStage=document.qu
 const previousPhoto=document.querySelector('.photo-previous'),nextPhoto=document.querySelector('.photo-next');
 let activeGallery=[],photoIndex=0,photoOpener=null,previousBodyOverflow='';
 function renderVenuePhoto(){const photo=activeGallery[photoIndex];fullPhoto.src='/assets/'+photo.src;fullPhoto.alt=photo.alt;photoCaption.textContent=`${photo.caption} · ${photoIndex+1} / ${activeGallery.length}`;previousPhoto.hidden=nextPhoto.hidden=activeGallery.length<2;photoStage.classList.toggle('single',activeGallery.length<2)}
-function changeVenuePhoto(step){photoIndex=(photoIndex+step+activeGallery.length)%activeGallery.length;renderVenuePhoto()}
-document.querySelectorAll('.venue-photo-button').forEach(button=>button.addEventListener('click',()=>{const venue=button.dataset.gallery;activeGallery=venueGalleries[venue];photoIndex=0;photoOpener=button;photoTitle.textContent='Red Cervecera '+(venue==='barranco'?'Barranco':'Miraflores');renderVenuePhoto();previousBodyOverflow=document.body.style.overflow;document.body.style.overflow='hidden';photoDialog.showModal()}));
+const galleryDelay = 4200;
+let dialogTimer;
+
+function scheduleVenueDialog() {
+  clearTimeout(dialogTimer);
+  if (photoDialog.open && !document.hidden && !reducedMotion.matches && activeGallery.length > 1) {
+    dialogTimer = setTimeout(() => changeVenuePhoto(1), galleryDelay);
+  }
+}
+
+function changeVenuePhoto(step) {
+  photoIndex = (photoIndex + step + activeGallery.length) % activeGallery.length;
+  renderVenuePhoto();
+  scheduleVenueDialog();
+}
+
+document.querySelectorAll('.venue-photo-button').forEach(button => {
+  const venue = button.dataset.gallery;
+  const gallery = venueGalleries[venue];
+  const images = [button.querySelector('img')];
+  let current = 0;
+  let visible = false;
+  let timer;
+
+  gallery.slice(1).forEach(photo => {
+    const image = new Image();
+    image.alt = photo.alt;
+    image.loading = 'lazy';
+    image.src = '/assets/' + photo.src;
+    button.append(image);
+    images.push(image);
+  });
+
+  const canPlay = () => visible && !document.hidden && !reducedMotion.matches && !photoDialog.open;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (canPlay()) timer = setTimeout(advance, galleryDelay);
+  }
+
+  function advance() {
+    for (let step = 1; step < images.length; step += 1) {
+      const next = (current + step) % images.length;
+      if (!images[next].naturalWidth) continue;
+      images[current].classList.remove('is-current');
+      images[next].classList.add('is-current');
+      current = next;
+      break;
+    }
+    schedule();
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }, { threshold: .25 }).observe(button);
+
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', schedule);
+  photoDialog.addEventListener('close', schedule);
+
+  button.addEventListener('click', () => {
+    clearTimeout(timer);
+    activeGallery = gallery;
+    photoIndex = current;
+    photoOpener = button;
+    photoTitle.textContent = 'Red Cervecera ' + (venue === 'barranco' ? 'Barranco' : 'Miraflores');
+    renderVenuePhoto();
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    photoDialog.showModal();
+    scheduleVenueDialog();
+  });
+});
+
+document.addEventListener('visibilitychange', scheduleVenueDialog);
+reducedMotion.addEventListener('change', scheduleVenueDialog);
 document.querySelector('.photo-close').addEventListener('click',()=>photoDialog.close());
 previousPhoto.addEventListener('click',()=>changeVenuePhoto(-1));nextPhoto.addEventListener('click',()=>changeVenuePhoto(1));
 photoDialog.addEventListener('keydown',event=>{if(activeGallery.length<2)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();changeVenuePhoto(event.key==='ArrowRight'?1:-1)}});
 photoDialog.addEventListener('click',event=>{if(event.target!==photoDialog)return;const rect=photoDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)photoDialog.close()});
-photoDialog.addEventListener('close',()=>{document.body.style.overflow=previousBodyOverflow;photoOpener?.focus({preventScroll:true})});
+photoDialog.addEventListener('close',()=>{clearTimeout(dialogTimer);document.body.style.overflow=previousBodyOverflow;photoOpener?.focus({preventScroll:true})});
 
 // Review pagination follows the number of cards visible at each viewport width.
 (()=>{
