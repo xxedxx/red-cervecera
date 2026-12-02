@@ -13,7 +13,6 @@ function filterIcon(string $icon): string
         'levaduras' => 'M12 2v7m-3 0v6a3 3 0 1 0 6 0V9Zm-4 3v2m14-2v2M8 4h8M4 21h16',
         'equipos' => 'M6 8h12l-1 11H7L6 8Zm-2 0h16M9 5h6m-5 7v4m4-4v4',
         'homebrew-kits-cerveceros' => 'M3 7l9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10m-5-16 9 4',
-        'cervezas' => 'M5 8h11v12H5zm11 2h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-3M5 8a2.5 2.5 0 0 1 4-3 3 3 0 0 1 5-1 2.5 2.5 0 0 1 2 4M9 12v4m3-4v4',
         'availability' => 'M4 6h16v12H4zM4 10h16m-11 4 2 2 4-4',
         'price' => 'M3 3h8l10 10-8 8L3 11V3Zm5 5h.01',
         'sort' => 'M8 20V4L4 8m4-4 4 4m4-4v16l-4-4m4 4 4-4',
@@ -28,7 +27,7 @@ $db = store();
 $catalog = json_decode(file_get_contents(shopCatalogFile()), true, flags: JSON_THROW_ON_ERROR);
 $products = $db->query("SELECT id,name,category,price,image,stock,sale_unit,split_weight
     FROM products WHERE available=1 AND (stock IS NULL OR stock>0)
-    AND (category<>'cervezas' OR price>0) ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
+    AND category<>'cervezas' ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 $metadata = array_column($catalog['products'], null, 'key');
 $catalogGroups = [];
 foreach ($products as $product) {
@@ -60,7 +59,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
   </div>
   <div class="shop-search" role="search">
     <label class="sr-only" for="search">Buscar en la tienda</label>
-    <?= filterIcon('search') ?><input id="search" type="search" autocomplete="off" aria-controls="products" placeholder="Busca maltas, lúpulos, cervezas…">
+    <?= filterIcon('search') ?><input id="search" type="search" autocomplete="off" aria-controls="products" placeholder="Busca maltas, lúpulos, equipos…">
   </div>
   <a class="landing-link" href="/">← Volver al landing</a>
 </header>
@@ -187,5 +186,5 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
     <button class="checkout" type="submit" <?= $whatsappConfigured ? '' : 'disabled' ?>>Continuar a Whatsapp</button>
   </form>
 </dialog>
-<script src="shop.js?v=20261201-foto-carrito" defer></script>
+<script src="shop.js?v=20261202-insumos" defer></script>
 </html>

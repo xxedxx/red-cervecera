@@ -261,11 +261,7 @@ function filter() {
   const context = category ? selected.closest('label').textContent.trim() : 'Todos los productos';
   byId('catalog-context').textContent = query ? 'Resultados de búsqueda' : context;
   byId('result-count').textContent = visible === 1 ? '1 producto' : visible + ' productos';
-  const empty = byId('no-results');
-  empty.hidden = visible !== 0;
-  empty.textContent = category === 'cervezas' && !query && !cards.some(card => card.dataset.category === 'cervezas')
-    ? 'Aún no hay cervezas para pedir desde la tienda.'
-    : 'No hay productos que coincidan con los filtros.';
+  byId('no-results').hidden = visible !== 0;
 }
 
 function sortProducts() {

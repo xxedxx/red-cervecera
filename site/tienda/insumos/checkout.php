@@ -37,7 +37,7 @@ $existing->execute([$key]);
 $order = $existing->fetch(PDO::FETCH_ASSOC);
 
 if (!$order) {
-    $lookup = $db->prepare('SELECT name,price,stock,available,split_weight,category FROM products WHERE id=?');
+    $lookup = $db->prepare("SELECT name,price,stock,available,split_weight FROM products WHERE id=? AND category<>'cervezas'");
     $lines = [];
     foreach ($items as $item) {
         if (!is_array($item) || !in_array(count($item), [2, 3], true) || (count($item) === 3 && ($item[2] ?? null) !== 'g') || !is_string($item[0] ?? null) || !is_int($item[1] ?? null)) {
@@ -52,7 +52,7 @@ if (!$order) {
             $quantity *= 1000;
             $inGrams = true;
         }
-        if (!$entry || $inGrams !== $byWeight || $entry['available'] !== 1 || ($entry['category'] === 'cervezas' && $entry['price'] < 1) || isset($lines[$product]) || $quantity < 1 || $quantity > ($byWeight ? 99000 : 99)
+        if (!$entry || $inGrams !== $byWeight || $entry['available'] !== 1 || isset($lines[$product]) || $quantity < 1 || $quantity > ($byWeight ? 99000 : 99)
             || ($entry['stock'] !== null && $quantity > $entry['stock'])) {
             returnToStore('Revisa el stock y las cantidades del carrito.');
         }
