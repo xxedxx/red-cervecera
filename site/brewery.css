@@ -262,7 +262,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .review-dot:hover{color:#916719}.review-dot[aria-current=true]{color:#ad7415}.review-dot[aria-current=true]::before{transform:scale(1.25);box-shadow:0 0 8px #ffc95055}
 @media(prefers-reduced-motion:reduce){.review-dot::before{transition:none}}
 
-.header nav .nav-store { color: #765017; text-decoration: underline; text-underline-offset: 5px; }
+.nav-actions { display: flex; align-items: stretch; gap: 9px; }
+.site-header nav .nav-store { background: var(--yellow); border-color: var(--yellow); color: #211a0c; }
+.site-header nav .nav-store:hover { background: var(--yellow-hover); border-color: var(--yellow-hover); color: #211a0c; }
+@media (max-width: 1080px) {
+  .site-header .nav-actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px; }
+  .site-header .nav-actions .button { padding: 11px 8px; font-size: 13px; text-align: center; }
+}
 .hero-actions .hero-store { color: #ffe29b; }
 .pizza-photo .food-photo-button > img:first-child { object-position: center 65%; }
 

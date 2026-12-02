@@ -17,7 +17,17 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-caramel-hell-ebc-20-0-40-0-1-kg",
       "legacyId": 36,
       "saleUnit": "Kg",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/5ff94b2d4310fb6d3864-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/5ff94b2d4310fb6d3864-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/crushed-oat-malt",
@@ -29,7 +39,17 @@
       "legacyId": 50,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Este grano es usado para una suave sensación en boca y retención de espuma, deja una característica dulce en tu cerveza."
+      "description": "Este grano es usado para una suave sensación en boca y retención de espuma, deja una característica dulce en tu cerveza.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4f94a702265115b9789f-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4f94a702265115b9789f-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/Pale-Ale-EBC-5-saco-de-25-Kg",
@@ -41,7 +61,17 @@
       "legacyId": 24,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Pale Ale profundiza el color ligero “golden” de cervezas de alta fermentación, creando un sabor agradable."
+      "description": "Pale Ale profundiza el color ligero “golden” de cervezas de alta fermentación, creando un sabor agradable.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4dde00be7f9e1b64481f-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4dde00be7f9e1b64481f-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-red-x-ebc-28-0-32-0-1-kg",
@@ -52,7 +82,17 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-red-x-ebc-28-0-32-0-1-kg",
       "legacyId": 30,
       "saleUnit": "Kg",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/fdcd08084156bb30f482-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/fdcd08084156bb30f482-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-caramel-munich-i-ebc-81-100-1-kg",
@@ -63,7 +103,17 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-caramel-munich-i-ebc-81-100-1-kg",
       "legacyId": 40,
       "saleUnit": "Kg",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/a23ce4d797e3733d0b55-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/a23ce4d797e3733d0b55-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/pilsen-malt-ebc-3-0-4-9-1-kg",
@@ -75,7 +125,17 @@
       "legacyId": 27,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Pilsen malta le da a la cerveza un sabor fresco y redondeada."
+      "description": "Pilsen malta le da a la cerveza un sabor fresco y redondeada.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/19d14d2282813a5feddb-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/19d14d2282813a5feddb-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/pale-ale-ebc-5-0-7-0-1-kg",
@@ -87,7 +147,17 @@
       "legacyId": 26,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Pale Ale profundiza el color ligero “golden” de cervezas de alta fermentación, creando un sabor agradable."
+      "description": "Pale Ale profundiza el color ligero “golden” de cervezas de alta fermentación, creando un sabor agradable.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/ab2e24c9e322d9e3706c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/ab2e24c9e322d9e3706c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/pilsen-malt-ebc-3-0-4-9-saco-de-25-kg",
@@ -99,7 +169,17 @@
       "legacyId": 25,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Pilsen malta le da a la cerveza un sabor fresco y redondeada."
+      "description": "Pilsen malta le da a la cerveza un sabor fresco y redondeada.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/05012012747b8ccff87a-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/05012012747b8ccff87a-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-wheat-malt-ebc-3-5-6-0-1-kg",
@@ -111,7 +191,17 @@
       "legacyId": 32,
       "saleUnit": "Kg",
       "available": true,
-      "description": "BEST Wheat Malt (Malta de trigo) hace hincapié en la evervescente frescura e y típico sabor fermentado de la cerveza de trigo."
+      "description": "BEST Wheat Malt (Malta de trigo) hace hincapié en la evervescente frescura e y típico sabor fermentado de la cerveza de trigo.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/c45cd6af86c8b173c892-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/c45cd6af86c8b173c892-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-vienna-ebc-8-0-10-0-1-kg",
@@ -123,7 +213,17 @@
       "legacyId": 31,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Vienna profundiza el color claro y brillante de la cerveza y crea un sabor agradable, maltoso y con mucho cuerpo."
+      "description": "Vienna profundiza el color claro y brillante de la cerveza y crea un sabor agradable, maltoso y con mucho cuerpo.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/95be25131528d8963cfe-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/95be25131528d8963cfe-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-munich-malt-ebc-11-20-1-kg",
@@ -135,7 +235,17 @@
       "legacyId": 28,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Múnich fortalece agradablemente el delicioso sabor propio de la malta tanto en las cervezas color ámbar como en las oscuras."
+      "description": "Múnich fortalece agradablemente el delicioso sabor propio de la malta tanto en las cervezas color ámbar como en las oscuras.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/84106fc0b5fea8603221-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/84106fc0b5fea8603221-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-caramel-munich-iii-ebc-131-200-1-kg",
@@ -147,7 +257,17 @@
       "legacyId": 42,
       "saleUnit": "Kg",
       "available": true,
-      "description": "BEST Caramel Múnich 3 (malta cristal) intensifica el color de la cerveza y el aroma a malta de caramelos oscuros y frutos secos."
+      "description": "BEST Caramel Múnich 3 (malta cristal) intensifica el color de la cerveza y el aroma a malta de caramelos oscuros y frutos secos.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/5ac9255949d59dcc6571-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/5ac9255949d59dcc6571-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/Carafa-Special-III",
@@ -159,7 +279,17 @@
       "legacyId": 46,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Es un producto único de Weyermann, 100% descascarado y natural hecho de cebada."
+      "description": "Es un producto único de Weyermann, 100% descascarado y natural hecho de cebada.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/341d5683f9103143c63a-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/341d5683f9103143c63a-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-munich-dark-ebc-21-0-35-0-1-kg",
@@ -170,7 +300,17 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-munich-dark-ebc-21-0-35-0-1-kg",
       "legacyId": 29,
       "saleUnit": "Kg",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/1530e4ebaeda099ca280-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/1530e4ebaeda099ca280-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-caramel-munich-ii-ebc-110-130-1-kg",
@@ -181,7 +321,17 @@
       "url": "https://www.redcervecera.com/tienda/maltas/best-caramel-munich-ii-ebc-110-130-1-kg",
       "legacyId": 41,
       "saleUnit": "Kg",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/12ecb2654663bc272926-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/12ecb2654663bc272926-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/Smoked-Malt-3-8",
@@ -192,7 +342,17 @@
       "url": "https://www.redcervecera.com/tienda/maltas/Smoked-Malt-3-8",
       "legacyId": 51,
       "saleUnit": "Kg",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/0c06b6e10bc08c258bbe-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/0c06b6e10bc08c258bbe-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-roasted-barley-ebc-1200-1400-1-kg",
@@ -204,7 +364,17 @@
       "legacyId": 44,
       "saleUnit": "Kg",
       "available": true,
-      "description": "BEST Roasted Barley imparte un profundo color oscuro característico a la cerveza."
+      "description": "BEST Roasted Barley imparte un profundo color oscuro característico a la cerveza.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/ecc1da8dfaf1f6696c2c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/ecc1da8dfaf1f6696c2c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-black-malt-ebc-1100-1200-1-kg",
@@ -216,7 +386,17 @@
       "legacyId": 45,
       "saleUnit": "Kg",
       "available": true,
-      "description": "BEST Black Malt Negro (malta tostada) da a la cerveza una mayor profundidad de color y añade matices más intensos de caromas de hocolate…"
+      "description": "BEST Black Malt Negro (malta tostada) da a la cerveza una mayor profundidad de color y añade matices más intensos de caromas de hocolate…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9ff3cc9cd7b0e1cae6be-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9ff3cc9cd7b0e1cae6be-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-chocolate-1-kg",
@@ -228,7 +408,17 @@
       "legacyId": 43,
       "saleUnit": "Kg",
       "available": true,
-      "description": "BEST Chocolate da a la cerveza un color más oscuro – como el chocolate oscuro."
+      "description": "BEST Chocolate da a la cerveza un color más oscuro – como el chocolate oscuro.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/daa03f6a1e0180962beb-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/daa03f6a1e0180962beb-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-caramel-amber-ebc-61-0-80-1-1-kg",
@@ -240,7 +430,17 @@
       "legacyId": 34,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Caramel Amber refuerza el típico aroma malta “acaramelada” de la cerveza."
+      "description": "Caramel Amber refuerza el típico aroma malta “acaramelada” de la cerveza.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9375b306d149431a4b1e-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9375b306d149431a4b1e-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-caramel-aromatic-ebc-41-0-60-0-1-kg",
@@ -252,7 +452,17 @@
       "legacyId": 35,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Caramel Aromatic impartirá un distinto, casi exagerado, aroma de malta y sabor a lagers rojos, lagers ámbar, lagers oscuras, bock alemanas y otros estilos…"
+      "description": "Caramel Aromatic impartirá un distinto, casi exagerado, aroma de malta y sabor a lagers rojos, lagers ámbar, lagers oscuras, bock alemanas y otros estilos…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/6e01b2b27b51bf357095-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/6e01b2b27b51bf357095-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-caramel-pils-ebc-3-0-7-0-1-kg",
@@ -264,7 +474,17 @@
       "legacyId": 38,
       "saleUnit": "Kg",
       "available": true,
-      "description": "BEST Caramel Pils optimiza las propiedades de la espuma y el dulce carácter corpulento de la cerveza."
+      "description": "BEST Caramel Pils optimiza las propiedades de la espuma y el dulce carácter corpulento de la cerveza.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/486e5a5a6ee468e44b7a-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/486e5a5a6ee468e44b7a-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/maltas/best-melanoidin-ebc-61-0-80-0-1-kg",
@@ -276,7 +496,17 @@
       "legacyId": 37,
       "saleUnit": "Kg",
       "available": true,
-      "description": "Meloindin contiene una particularmente gran cantidad de dextrinas. Da a la cerveza un sabor fuerte y un color rojizo."
+      "description": "Meloindin contiene una particularmente gran cantidad de dextrinas. Da a la cerveza un sabor fuerte y un color rojizo.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/2e0c62696db62ae0ad9e-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/2e0c62696db62ae0ad9e-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/riwaka-41-aa-1g",
@@ -288,7 +518,17 @@
       "legacyId": 171,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Tiene potentes sabores citricos, especialmente pomelo. Con una proporcion de casi 1:1 de acidos alfa y beta, le dan una fuerte nota citrica dulce."
+      "description": "Tiene potentes sabores citricos, especialmente pomelo. Con una proporcion de casi 1:1 de acidos alfa y beta, le dan una fuerte nota citrica dulce.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/a53a714c9a71a09af018-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/a53a714c9a71a09af018-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Hallertau-Blanc",
@@ -300,7 +540,17 @@
       "legacyId": 56,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: Alemania Descripción: Sus principales cualidades son de aroma, con un pronunciado perfil tropical tiene una fuerte afinidad con muchos lúpulos del hemisferio sur…"
+      "description": "Origen: Alemania Descripción: Sus principales cualidades son de aroma, con un pronunciado perfil tropical tiene una fuerte afinidad con muchos lúpulos del hemisferio sur…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/fa3e6a6e98b6b7c6a407-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/fa3e6a6e98b6b7c6a407-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Wakatu-4-7",
@@ -311,7 +561,17 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Wakatu-4-7",
       "legacyId": 83,
       "saleUnit": "Gr",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/508c54092d94a212255e-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/508c54092d94a212255e-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Amarillo-7-8",
@@ -322,7 +582,17 @@
       "url": "https://www.redcervecera.com/tienda/lupulos/lupulo-Amarillo-7-8",
       "legacyId": 53,
       "saleUnit": "Gr",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/aad3ece198c9aa35509c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/aad3ece198c9aa35509c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Chinook-11-5",
@@ -334,7 +604,17 @@
       "legacyId": 69,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: Estados Unidos. Descripción: variedad de amargor lanzada al mercado en el año 1985."
+      "description": "Origen: Estados Unidos. Descripción: variedad de amargor lanzada al mercado en el año 1985.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/82a864674cdfa5614eed-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/82a864674cdfa5614eed-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Mosaic-Cryo-Hops-21-5",
@@ -346,7 +626,17 @@
       "legacyId": 78,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Cryo Hops es la lupulina concentrada del lúpulo de hojas enteras que contiene resinas y aceites aromáticos."
+      "description": "Cryo Hops es la lupulina concentrada del lúpulo de hojas enteras que contiene resinas y aceites aromáticos.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/b2e53fd0976c10c4edba-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/b2e53fd0976c10c4edba-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Simcoe-12-4",
@@ -358,7 +648,17 @@
       "legacyId": 81,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: Estados Unidos. Descripción: Cultivado en Yakima Valley, se trata de un lúpulo muy amargo que tiene un sabor afrutado y tropical, con aromas…"
+      "description": "Origen: Estados Unidos. Descripción: Cultivado en Yakima Valley, se trata de un lúpulo muy amargo que tiene un sabor afrutado y tropical, con aromas…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/a025b431563a60ca5d12-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/a025b431563a60ca5d12-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Nelson-Sauvin",
@@ -370,7 +670,17 @@
       "legacyId": 54,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: Nueva Zelanda. Descripción: Es uno de los lúpulos mas sorprendentes que existen, debido a su aroma y sabor."
+      "description": "Origen: Nueva Zelanda. Descripción: Es uno de los lúpulos mas sorprendentes que existen, debido a su aroma y sabor.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/93b4e14d22f2c22bfd3b-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/93b4e14d22f2c22bfd3b-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Mandarina-Bavaria-9-2",
@@ -382,7 +692,17 @@
       "legacyId": 75,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Ideal para cervezas lupuladas, con alto AA para amargor pero tambien con buenperfil frutal para aromas"
+      "description": "Ideal para cervezas lupuladas, con alto AA para amargor pero tambien con buenperfil frutal para aromas",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/db0934c109de6140e466-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/db0934c109de6140e466-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Saaz-2-8",
@@ -394,7 +714,17 @@
       "legacyId": 80,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Lúpulo “noble” aromático con gran tradición. Sabor muy suave y agradable con notas florales, terroso y especiado."
+      "description": "Lúpulo “noble” aromático con gran tradición. Sabor muy suave y agradable con notas florales, terroso y especiado.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9dd522c25fa2047a013c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9dd522c25fa2047a013c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Idaho",
@@ -406,7 +736,17 @@
       "legacyId": 57,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: USA Descripción: Perfecto para aroma y amargor. Aromas : Frutas tropicales albaricoque, naranja, papaya y pomelo."
+      "description": "Origen: USA Descripción: Perfecto para aroma y amargor. Aromas : Frutas tropicales albaricoque, naranja, papaya y pomelo.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/66c51a056b511023c8ab-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/66c51a056b511023c8ab-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Mosaic-12",
@@ -418,7 +758,17 @@
       "legacyId": 77,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: Estados Unidos. Descripción: Mosaic ofrece una mezcla única y compleja de características florales, tropicales, frutales y terrosas que traducen cada uno de los…"
+      "description": "Origen: Estados Unidos. Descripción: Mosaic ofrece una mezcla única y compleja de características florales, tropicales, frutales y terrosas que traducen cada uno de los…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/d96c01e963db40581d4d-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/d96c01e963db40581d4d-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Citra-13-4",
@@ -430,7 +780,17 @@
       "legacyId": 66,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Lúpulo americano con carácter cítrico y de frutas tropicales. Proporciona un alto nivel de alpha ácidos con un bajo nivel de cohumulona."
+      "description": "Lúpulo americano con carácter cítrico y de frutas tropicales. Proporciona un alto nivel de alpha ácidos con un bajo nivel de cohumulona.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/0bf29ecf69374dec7ded-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/0bf29ecf69374dec7ded-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Citra-Cryo-Hops",
@@ -442,7 +802,17 @@
       "legacyId": 67,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Cryo Hops es la lupulina concentrada del lúpulo de hojas enteras que contiene resinas y aceites aromáticos."
+      "description": "Cryo Hops es la lupulina concentrada del lúpulo de hojas enteras que contiene resinas y aceites aromáticos.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/0fe2aec8064308f8407e-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/0fe2aec8064308f8407e-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Cascade-5-9",
@@ -454,7 +824,17 @@
       "legacyId": 59,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: Estados Unidos. Descripción: Creado a partir del Fuggle y el Serebrianker, este lúpulo es muy popular en EUA."
+      "description": "Origen: Estados Unidos. Descripción: Creado a partir del Fuggle y el Serebrianker, este lúpulo es muy popular en EUA.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/58f10d064b3b38936ce4-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/58f10d064b3b38936ce4-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/lupulos/lupulo-Centennial-8-8",
@@ -466,7 +846,17 @@
       "legacyId": 65,
       "saleUnit": "Gr",
       "available": true,
-      "description": "Origen: Estados Unidos. Descripción: De aroma floral, cítrico y especiado, este lúpulo es similar al Cascade pero con un nivel de alfa-ácidos superior."
+      "description": "Origen: Estados Unidos. Descripción: De aroma floral, cítrico y especiado, este lúpulo es similar al Cascade pero con un nivel de alfa-ácidos superior.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/3f71d9b0726cb657203f-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/3f71d9b0726cb657203f-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo-3",
@@ -478,7 +868,17 @@
       "legacyId": 87,
       "saleUnit": "Und",
       "available": true,
-      "description": "La Safale US-05 es posiblemente la levadura más utilizada en USA para hacer cervezas Ale."
+      "description": "La Safale US-05 es posiblemente la levadura más utilizada en USA para hacer cervezas Ale.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/197d48885c59e59dc46c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/197d48885c59e59dc46c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo",
@@ -490,7 +890,17 @@
       "legacyId": 85,
       "saleUnit": "Und",
       "available": true,
-      "description": "Levadura de cepa tipo Ale Inglesa para cerveza. Esta cepa Ale Inglesa, es seleccionada por su rápida capacidad de fermentación y por ser capaz…"
+      "description": "Levadura de cepa tipo Ale Inglesa para cerveza. Esta cepa Ale Inglesa, es seleccionada por su rápida capacidad de fermentación y por ser capaz…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/eea9710f6e33042ffb99-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/eea9710f6e33042ffb99-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo-4",
@@ -502,7 +912,17 @@
       "legacyId": 88,
       "saleUnit": "Und",
       "available": true,
-      "description": "La Safale US-05 es posiblemente la levadura más utilizada en USA para hacer cervezas Ale."
+      "description": "La Safale US-05 es posiblemente la levadura más utilizada en USA para hacer cervezas Ale.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/91c7b4f046db1a03efa3-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/91c7b4f046db1a03efa3-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/levaduras/safale-us-04-1-2-kilo-2",
@@ -514,7 +934,17 @@
       "legacyId": 86,
       "saleUnit": "Und",
       "available": true,
-      "description": "Levadura de cepa tipo Ale Inglesa para cerveza. Esta cepa Ale Inglesa, es seleccionada por su rápida capacidad de fermentación y por ser capaz…"
+      "description": "Levadura de cepa tipo Ale Inglesa para cerveza. Esta cepa Ale Inglesa, es seleccionada por su rápida capacidad de fermentación y por ser capaz…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/16db967568ebe19660f3-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/16db967568ebe19660f3-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/serpentin-de-cobre-15-mts",
@@ -525,7 +955,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/serpentin-de-cobre-15-mts",
       "legacyId": 143,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/48bc3e1708900f5ccf32-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/48bc3e1708900f5ccf32-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/beergun",
@@ -537,7 +977,17 @@
       "legacyId": 100,
       "saleUnit": "Und",
       "available": true,
-      "description": "Llenadora de botellas con inyección de co2 para purgar el oxigeno de tu botella."
+      "description": "Llenadora de botellas con inyección de co2 para purgar el oxigeno de tu botella.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/55f39d3ef567654f9e92-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/55f39d3ef567654f9e92-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/autosifon",
@@ -549,7 +999,17 @@
       "legacyId": 127,
       "saleUnit": "Und",
       "available": true,
-      "description": "Autosifon 45cm"
+      "description": "Autosifon 45cm",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/f3756511d3fe6a8336a3-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/f3756511d3fe6a8336a3-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/chapas-ciento",
@@ -561,7 +1021,17 @@
       "legacyId": 154,
       "saleUnit": "Und",
       "available": true,
-      "description": "chapas negras"
+      "description": "chapas negras",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/c2fbfb2a823be93903af-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/c2fbfb2a823be93903af-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/chugger-pump-classic-cpss-in-2-230v-agotado",
@@ -573,7 +1043,17 @@
       "legacyId": 122,
       "saleUnit": "Und",
       "available": true,
-      "description": "Bomba de Acero inoxidable 316 ideal para traspasar mosto caliente o frío."
+      "description": "Bomba de Acero inoxidable 316 ideal para traspasar mosto caliente o frío.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/1e8a6c94318fcfc923df-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/1e8a6c94318fcfc923df-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/damajuana-4lt",
@@ -584,7 +1064,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/damajuana-4lt",
       "legacyId": 111,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/af83ad14416b7b28ad3c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/af83ad14416b7b28ad3c-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/bolsa-de-maceracion",
@@ -596,7 +1086,17 @@
       "legacyId": 141,
       "saleUnit": "Und",
       "available": true,
-      "description": "Bolsa perfecta para biab, medidas 60x60"
+      "description": "Bolsa perfecta para biab, medidas 60x60",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/bd78bd0a81a43db0a8ee-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/bd78bd0a81a43db0a8ee-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/barril-eur-30-litros",
@@ -607,7 +1107,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/barril-eur-30-litros",
       "legacyId": 102,
       "saleUnit": "Und",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/be9d4be8ce77acd8bdf7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/be9d4be8ce77acd8bdf7-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/barril-eur-50-litros",
@@ -618,7 +1128,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/barril-eur-50-litros",
       "legacyId": 103,
       "saleUnit": "Und",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/bdafa9cdd3cea751beec-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/bdafa9cdd3cea751beec-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/tapon-de-bidon-20-lt",
@@ -629,7 +1149,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/tapon-de-bidon-20-lt",
       "legacyId": 110,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/796e6367c0ce8711b30d-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/796e6367c0ce8711b30d-570.webp",
+          "width": 570
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/tapon-de-bidon-4-lts",
@@ -640,7 +1170,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/tapon-de-bidon-4-lts",
       "legacyId": 109,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/12fcab398e15640e19a9-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/12fcab398e15640e19a9-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/chapadora-tipo-cangrejo",
@@ -652,7 +1192,17 @@
       "legacyId": 151,
       "saleUnit": "Und",
       "available": true,
-      "description": "Chapadora tipo cangrejo (Metal) en Perú"
+      "description": "Chapadora tipo cangrejo (Metal) en Perú",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/0dd4533b7721a1dd98be-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/0dd4533b7721a1dd98be-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/chapadora-de-banco",
@@ -663,7 +1213,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/chapadora-de-banco",
       "legacyId": 150,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/20fe19a88d836af154ee-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/20fe19a88d836af154ee-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/molino-de-2-rodillos-con-base-de-madera",
@@ -675,7 +1235,17 @@
       "legacyId": 120,
       "saleUnit": "Und",
       "available": true,
-      "description": "Molino de rodillos ajustable con base de madera"
+      "description": "Molino de rodillos ajustable con base de madera",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/d1e559aaa4ac2b071784-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/d1e559aaa4ac2b071784-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/arbol-de-secado-45-botellas",
@@ -687,7 +1257,17 @@
       "legacyId": 149,
       "saleUnit": "Und",
       "available": true,
-      "description": "Arbol para secado de botellas desmontable. *Imagen referencial del Arbol de 96 Botellas (NO DISPONIBLE)*"
+      "description": "Arbol para secado de botellas desmontable. *Imagen referencial del Arbol de 96 Botellas (NO DISPONIBLE)*",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/38a60e81edff17152ac2-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/38a60e81edff17152ac2-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/lavador-de-botellas",
@@ -699,7 +1279,17 @@
       "legacyId": 107,
       "saleUnit": "Und",
       "available": true,
-      "description": "Caño de 3/8″, ideal para embotellar o transferir de un fermentador a otro"
+      "description": "Caño de 3/8″, ideal para embotellar o transferir de un fermentador a otro",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/81fd0de298e4bf38d4f3-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/81fd0de298e4bf38d4f3-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/falso-fondo-inox-169-lt",
@@ -710,7 +1300,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/falso-fondo-inox-169-lt",
       "legacyId": 139,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/fermentador-speidel-20-litros",
@@ -721,7 +1321,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/fermentador-speidel-20-litros",
       "legacyId": 113,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/f948162ac89ee63b226e-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/f948162ac89ee63b226e-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/grifo-salida-de-cerveza",
@@ -732,7 +1342,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/grifo-salida-de-cerveza",
       "legacyId": 105,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/3a4120ae10a5c1da79c0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/3a4120ae10a5c1da79c0-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/manguera-sanitaria-de-1-2-metro",
@@ -744,7 +1364,17 @@
       "legacyId": 101,
       "saleUnit": "Und",
       "available": true,
-      "description": "Manguera de uso alimentario de 1/2 pulgada"
+      "description": "Manguera de uso alimentario de 1/2 pulgada",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/0400c1cc109e4394439c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/0400c1cc109e4394439c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/manguera-sanitaria-de-3-8-metro",
@@ -756,7 +1386,17 @@
       "legacyId": 99,
       "saleUnit": "Und",
       "available": true,
-      "description": "Manguera de uso alimentario de 3/8 pulgada"
+      "description": "Manguera de uso alimentario de 3/8 pulgada",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/fce29ea93e775a5927fe-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/fce29ea93e775a5927fe-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/manguera-sanitaria-de-1-4-metro",
@@ -768,7 +1408,17 @@
       "legacyId": 97,
       "saleUnit": "Und",
       "available": true,
-      "description": "Manguera de uso alimentario 1/4"
+      "description": "Manguera de uso alimentario 1/4",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/e8dec5f4376e282f1732-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/e8dec5f4376e282f1732-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/detergente-alcalino-120ml",
@@ -779,7 +1429,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/detergente-alcalino-120ml",
       "legacyId": 157,
       "saleUnit": "Und",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/992fc8219da11bf791eb-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/992fc8219da11bf791eb-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/acido-fosforico-30ml",
@@ -790,7 +1450,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/acido-fosforico-30ml",
       "legacyId": 156,
       "saleUnit": "Und",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/d8de91c9b25a65a1a815-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/d8de91c9b25a65a1a815-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/llenador-de-botellas-1-2",
@@ -801,7 +1471,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/llenador-de-botellas-1-2",
       "legacyId": 152,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/33100fb80960de6ac4aa-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/33100fb80960de6ac4aa-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/balon-co2-9-kilos-nuevos",
@@ -812,7 +1492,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/balon-co2-9-kilos-nuevos",
       "legacyId": 96,
       "saleUnit": "Und",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/7748f7fb58a51c9295d9-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/7748f7fb58a51c9295d9-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/termometro-redondo-con-clip",
@@ -823,7 +1513,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/termometro-redondo-con-clip",
       "legacyId": 147,
       "saleUnit": "Und",
-      "available": false
+      "available": false,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/c510006436dd2c895335-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/c510006436dd2c895335-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/probeta-100ml",
@@ -835,7 +1535,17 @@
       "legacyId": 145,
       "saleUnit": "Und",
       "available": true,
-      "description": "Probeta"
+      "description": "Probeta",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/0d5c6836336ceeb2f699-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/0d5c6836336ceeb2f699-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/densimetro-triple-escala",
@@ -846,7 +1556,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/densimetro-triple-escala",
       "legacyId": 146,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/43b51b0df237989baddc-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/43b51b0df237989baddc-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/termometro",
@@ -857,7 +1577,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/termometro",
       "legacyId": 148,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/16ef68ab005767ccb5af-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/16ef68ab005767ccb5af-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/botella-ambar-330ml-un",
@@ -868,7 +1598,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/botella-ambar-330ml-un",
       "legacyId": 153,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/f0e50ae97a1783396f09-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/f0e50ae97a1783396f09-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/acido-peracetico-30ml",
@@ -880,7 +1620,17 @@
       "legacyId": 155,
       "saleUnit": "Und",
       "available": true,
-      "description": "Producto especial para desinfectar. La aplicación es 1 ml x 10 litros de agua. Vienen 30 ml."
+      "description": "Producto especial para desinfectar. La aplicación es 1 ml x 10 litros de agua. Vienen 30 ml.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/f878de3b3d7b74ed5d5b-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/f878de3b3d7b74ed5d5b-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/dextrosa-1-kg",
@@ -891,7 +1641,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/dextrosa-1-kg",
       "legacyId": 158,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/8f5b995f43b7694b2ef6-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/8f5b995f43b7694b2ef6-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/manguera-silicona-de-1-2-metro",
@@ -903,7 +1663,17 @@
       "legacyId": 98,
       "saleUnit": "Und",
       "available": true,
-      "description": "Manguera de uso alimentario 1/4"
+      "description": "Manguera de uso alimentario 1/4",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/d10f2958034ca103eb9f-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/d10f2958034ca103eb9f-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/conectores-ball-lock-el-par",
@@ -914,7 +1684,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/conectores-ball-lock-el-par",
       "legacyId": 104,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9c8594d99c8a84c688b7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9c8594d99c8a84c688b7-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/cano-para-embotellar-redondo",
@@ -926,7 +1706,17 @@
       "legacyId": 106,
       "saleUnit": "Und",
       "available": true,
-      "description": "Caño de 3/8″, ideal para embotellar o transferir de un fermentador a otro"
+      "description": "Caño de 3/8″, ideal para embotellar o transferir de un fermentador a otro",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/364a93bc63efdf2bde9c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/364a93bc63efdf2bde9c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/airlock-3-piezas",
@@ -938,7 +1728,17 @@
       "legacyId": 108,
       "saleUnit": "Und",
       "available": true,
-      "description": "Airlock 3 piezas no incluye tapón"
+      "description": "Airlock 3 piezas no incluye tapón",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9663c934dd4041c64c25-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9663c934dd4041c64c25-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/bidon-de-fermentacion-20-lt",
@@ -950,7 +1750,17 @@
       "legacyId": 112,
       "saleUnit": "Und",
       "available": true,
-      "description": "Bidón de Fermentación 20 lt. con caño de salida"
+      "description": "Bidón de Fermentación 20 lt. con caño de salida",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/860ecdc2fdc699f33d0c-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/860ecdc2fdc699f33d0c-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/fermentador-speidel-60-litros",
@@ -961,7 +1771,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/fermentador-speidel-60-litros",
       "legacyId": 114,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/a5344180cad7899238a9-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/a5344180cad7899238a9-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/fermentador-speidel-120-litros",
@@ -972,7 +1792,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/fermentador-speidel-120-litros",
       "legacyId": 115,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/2834c31ff1458ea9bd8b-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/2834c31ff1458ea9bd8b-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/fermentador-speidel-60-litros-acero-inoxidable",
@@ -983,7 +1813,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/fermentador-speidel-60-litros-acero-inoxidable",
       "legacyId": 116,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/8cae01ec621497697801-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/8cae01ec621497697801-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/fermentador-speidel-120-litros-acero-inoxidable",
@@ -994,7 +1834,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/fermentador-speidel-120-litros-acero-inoxidable",
       "legacyId": 117,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/c50897c8557cde14ebed-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/c50897c8557cde14ebed-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/fermentador-speidel-240-litros-acero-inoxidable",
@@ -1005,7 +1855,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/fermentador-speidel-240-litros-acero-inoxidable",
       "legacyId": 118,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/1eaf91573fcb940d7600-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/1eaf91573fcb940d7600-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/molino-tipo-corona",
@@ -1017,7 +1877,17 @@
       "legacyId": 119,
       "saleUnit": "Und",
       "available": true,
-      "description": "Molino tipo corona para moler malta y todo tipo de granos"
+      "description": "Molino tipo corona para moler malta y todo tipo de granos",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/7cde51bbb158af691fca-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/7cde51bbb158af691fca-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/enfriador-de-placas-grande",
@@ -1029,7 +1899,17 @@
       "legacyId": 121,
       "saleUnit": "Und",
       "available": true,
-      "description": "30cm de largo, 30 placas"
+      "description": "30cm de largo, 30 placas",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/f90e5585db7bf99cc941-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/f90e5585db7bf99cc941-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/sparge-arm",
@@ -1041,7 +1921,17 @@
       "legacyId": 123,
       "saleUnit": "Und",
       "available": true,
-      "description": "Sparge Arm para recirculado de mosto y lavado de grano, acero inoxidable 304. no incluye olla"
+      "description": "Sparge Arm para recirculado de mosto y lavado de grano, acero inoxidable 304. no incluye olla",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/bab861fee5a01d607ec4-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/bab861fee5a01d607ec4-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/tiraled",
@@ -1053,7 +1943,17 @@
       "legacyId": 124,
       "saleUnit": "Und",
       "available": true,
-      "description": "Termometro de cinta para medir temperatura del fermentador"
+      "description": "Termometro de cinta para medir temperatura del fermentador",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/119f0a5b41ca1c736a76-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/119f0a5b41ca1c736a76-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/refractometro",
@@ -1065,7 +1965,17 @@
       "legacyId": 125,
       "saleUnit": "Und",
       "available": true,
-      "description": "Refractometro para medir azucares en grados Brix y SG"
+      "description": "Refractometro para medir azucares en grados Brix y SG",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/98c9a58ac87a04f30005-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/98c9a58ac87a04f30005-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/cano-de-acero-inoxidable",
@@ -1076,7 +1986,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/cano-de-acero-inoxidable",
       "legacyId": 126,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/ce103502725a31864bf0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/ce103502725a31864bf0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/olla-de-acero-inoxidable-20-lt",
@@ -1087,7 +2007,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/olla-de-acero-inoxidable-20-lt",
       "legacyId": 128,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/olla-de-acero-inoxidable-30-lt",
@@ -1098,7 +2028,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/olla-de-acero-inoxidable-30-lt",
       "legacyId": 129,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/olla-de-acero-inoxidable-50-lt",
@@ -1109,7 +2049,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/olla-de-acero-inoxidable-50-lt",
       "legacyId": 130,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/olla-de-acero-inoxidable-70-lt",
@@ -1120,7 +2070,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/olla-de-acero-inoxidable-70-lt",
       "legacyId": 131,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/olla-de-acero-inoxidable-98-lt",
@@ -1131,7 +2091,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/olla-de-acero-inoxidable-98-lt",
       "legacyId": 132,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/olla-de-acero-inoxidable-169-lt",
@@ -1142,7 +2112,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/olla-de-acero-inoxidable-169-lt",
       "legacyId": 133,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/4fae96cbbdfbad3d86d7-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/falso-fondo-inox-20-lt",
@@ -1153,7 +2133,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/falso-fondo-inox-20-lt",
       "legacyId": 134,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/falso-fondo-inox-30-lt",
@@ -1164,7 +2154,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/falso-fondo-inox-30-lt",
       "legacyId": 135,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/falso-fondo-inox-50-lt",
@@ -1175,7 +2175,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/falso-fondo-inox-50-lt",
       "legacyId": 136,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/falso-fondo-inox-70-lt",
@@ -1186,7 +2196,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/falso-fondo-inox-70-lt",
       "legacyId": 137,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/falso-fondo-inox-98-lt",
@@ -1197,7 +2217,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/falso-fondo-inox-98-lt",
       "legacyId": 138,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/9f285c5dee9698f49392-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/bolsa-dry-hop",
@@ -1208,7 +2238,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/bolsa-dry-hop",
       "legacyId": 140,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/ee5daa6a1c2ae8761d20-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/ee5daa6a1c2ae8761d20-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/serpentin-de-cobre-7-mts",
@@ -1219,7 +2259,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/serpentin-de-cobre-7-mts",
       "legacyId": 142,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/cfda4d1f71dd94fb6bff-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/cfda4d1f71dd94fb6bff-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/equipos/matraz-250-ml-con-tapa",
@@ -1230,7 +2280,17 @@
       "url": "https://www.redcervecera.com/tienda/equipos/matraz-250-ml-con-tapa",
       "legacyId": 144,
       "saleUnit": "Und",
-      "available": true
+      "available": true,
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/f23354f2c5d7bf5b27d4-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/f23354f2c5d7bf5b27d4-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-98-lt",
@@ -1242,7 +2302,17 @@
       "legacyId": 164,
       "saleUnit": "Und",
       "available": true,
-      "description": "8 Airlocks con tapon 8 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+      "description": "8 Airlocks con tapon 8 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Home-Brew-Starter-Kit-Receta-18-Lts",
@@ -1254,7 +2324,17 @@
       "legacyId": 159,
       "saleUnit": "Und",
       "available": true,
-      "description": "1 olla de acero inox 25 litros con caño desmontable. 1 bolsa maceradora. 1 fermentador con caño, tapon y airlock."
+      "description": "1 olla de acero inox 25 litros con caño desmontable. 1 bolsa maceradora. 1 fermentador con caño, tapon y airlock.",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/3f54823f7bfd30770230-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/3f54823f7bfd30770230-720.webp",
+          "width": 720
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-20-lt",
@@ -1266,7 +2346,17 @@
       "legacyId": 160,
       "saleUnit": "Und",
       "available": true,
-      "description": "2 Airlocks con tapon 2 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+      "description": "2 Airlocks con tapon 2 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-30-lt",
@@ -1278,7 +2368,17 @@
       "legacyId": 161,
       "saleUnit": "Und",
       "available": true,
-      "description": "2 Airlocks con tapon 2 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+      "description": "2 Airlocks con tapon 2 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-50-lt",
@@ -1290,7 +2390,17 @@
       "legacyId": 162,
       "saleUnit": "Und",
       "available": true,
-      "description": "4 Airlocks con tapon 4 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+      "description": "4 Airlocks con tapon 4 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-70-lt",
@@ -1302,7 +2412,17 @@
       "legacyId": 163,
       "saleUnit": "Und",
       "available": true,
-      "description": "6 Airlocks con tapon 6 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+      "description": "6 Airlocks con tapon 6 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-169-lt",
@@ -1314,7 +2434,17 @@
       "legacyId": 165,
       "saleUnit": "Und",
       "available": true,
-      "description": "8 Airlocks con tapon 8 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+      "description": "8 Airlocks con tapon 8 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/homebrew-kits-cerveceros/Homebrew-Kit-Avanzado-200-lt",
@@ -1326,7 +2456,17 @@
       "legacyId": 166,
       "saleUnit": "Und",
       "available": true,
-      "description": "10 Airlocks con tapon 10 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…"
+      "description": "10 Airlocks con tapon 10 fermentadores de 20 litros con caño Densimetro triple escala Probeta Molino de granos Termometro de alcohol 2 ollas de…",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/18d15efdef6ba77123f0-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/cervezas/sunny-day-in-a-tropical-pale",
@@ -1339,7 +2479,17 @@
       "available": false,
       "description": "Notas de pino y cítricos, con un final seco.",
       "style": "American Pale Ale",
-      "abv": "5.5%"
+      "abv": "5.5%",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/04992431c2c04d84060b-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/04992431c2c04d84060b-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/cervezas/fruit-punch",
@@ -1352,7 +2502,17 @@
       "available": false,
       "description": "Coco, piña y frutas tropicales en una cerveza de menor graduación.",
       "style": "Hazy Session Ipa",
-      "abv": "4.5%"
+      "abv": "4.5%",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/d5d1f728891db3d68e9d-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/d5d1f728891db3d68e9d-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/cervezas/tropical-waves",
@@ -1365,7 +2525,17 @@
       "available": false,
       "description": "Refrescante y burbujeante, con notas cítricas y florales.",
       "style": "New Zealand Pilsner",
-      "abv": "5.3%"
+      "abv": "5.3%",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/af8ffbaed6e8c1c32d83-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/af8ffbaed6e8c1c32d83-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/cervezas/red-hot-moon",
@@ -1378,7 +2548,17 @@
       "available": false,
       "description": "Caramelo, toffee y frutos rojos en la roja de la casa.",
       "style": "American Red Ale",
-      "abv": "5.5%"
+      "abv": "5.5%",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/79c8f5b207091fc30f6b-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/79c8f5b207091fc30f6b-600.webp",
+          "width": 600
+        }
+      ]
     },
     {
       "key": "/tienda/cervezas/the-darkness",
@@ -1391,7 +2571,17 @@
       "available": false,
       "description": "Intensa y con cuerpo, con notas de coco tostado, cacao y café.",
       "style": "Imperial Stout",
-      "abv": "9%"
+      "abv": "9%",
+      "optimizedImages": [
+        {
+          "path": "/assets/insumos-v1/59c2d9508e81c6b8eafe-360.webp",
+          "width": 360
+        },
+        {
+          "path": "/assets/insumos-v1/59c2d9508e81c6b8eafe-600.webp",
+          "width": 600
+        }
+      ]
     }
   ]
 }

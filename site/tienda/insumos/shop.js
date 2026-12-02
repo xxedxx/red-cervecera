@@ -283,7 +283,7 @@ function openProduct(id, startingAmount, trigger) {
   currentProduct = item;
   productTrigger = trigger;
   const grams = isWeight(item) || item.unit === 'Gr';
-  byId('product-dialog-image').src = item.image;
+  byId('product-dialog-image').src = item.detailImage || item.image;
   byId('product-dialog-title').textContent = item.name;
   byId('product-dialog-category').textContent = item.collection;
   byId('product-dialog-info').textContent = [item.style, item.abv && item.abv + ' ABV', item.presentation].filter(Boolean).join(' · ');
