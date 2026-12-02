@@ -97,6 +97,9 @@ $_SESSION['order_prepared'] = true;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Pedido de insumos | Red Cervecera</title>
+<link rel="icon" href="/favicon.ico?v=red-1" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="shop.css">
 <main class="admin">
   <h1>Pedido <?= e($order['id']) ?></h1>

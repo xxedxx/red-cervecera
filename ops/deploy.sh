@@ -7,6 +7,8 @@ test -f "$target/index.php"
 test -f "$repo/site/index.html"
 # Keep the legacy application's directories, PHP entry point and rewrite rules.
 cp -a "$repo/site/assets" "$target/"
+install -m 644 "$repo/site/favicon.ico" "$target/favicon.ico.next"
+mv "$target/favicon.ico.next" "$target/favicon.ico"
 cp "$repo/site/styles.css" "$repo/site/layout.css" "$repo/site/brewery.css" "$repo/site/app.js" "$target/"
 cp "$repo/site/robots.txt" "$target/robots.txt"
 mkdir -p "$target/tienda"
