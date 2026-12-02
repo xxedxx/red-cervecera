@@ -143,17 +143,14 @@ if (whatsappFloat) {
   });
 }
 
-document.querySelectorAll('.food-photo-button').forEach(button => {
-  button.addEventListener('click', () => {
-    button.toggleAttribute('data-hover-suppressed', true);
-    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-  });
-  button.addEventListener('pointerleave', () => button.removeAttribute('data-hover-suppressed'));
-});
-
 // Venue photographs stay associated with their real location.
 const venueGalleries={
- barranco:[{src:'locales/barranco-musica.jpg',alt:'Músicos y clientes en Red Cervecera Barranco',caption:'Barranco · Música y encuentros en el local'},{src:'locales/barranco-ambiente.jpg',alt:'Ambiente del local de Red Cervecera Barranco',caption:'Barranco · Una mesa para compartir'}],
+ barranco:[
+  {src:'locales/barranco-salon.webp',alt:'Clientes reunidos en el salón de Red Cervecera Barranco',caption:'Barranco · El salón'},
+  {src:'locales/barranco-en-vivo.webp',alt:'Banda tocando frente a los clientes en Barranco',caption:'Barranco · Música en vivo'},
+  {src:'locales/barranco-billar.webp',alt:'Mesa de billar en el salón de Barranco',caption:'Barranco · Billar'},
+  {src:'locales/barranco-cerveza.webp',alt:'Vaso de cerveza artesanal con el salón de Barranco al fondo',caption:'Barranco · Cerveza de barril'}
+ ],
  miraflores:[
   {src:'fotos/miraflores-salon.webp',alt:'Salón y barra de Red Cervecera Miraflores',caption:'Miraflores · El salón'},
   {src:'fotos/miraflores-barra.webp',alt:'Barra de Miraflores con bancos amarillos',caption:'Miraflores · Nuestra barra'},
@@ -165,13 +162,13 @@ const photoDialog=document.querySelector('.photo-dialog'),photoStage=document.qu
 const previousPhoto=document.querySelector('.photo-previous'),nextPhoto=document.querySelector('.photo-next');
 let activeGallery=[],photoIndex=0,photoOpener=null,previousBodyOverflow='';
 function renderVenuePhoto(){const photo=activeGallery[photoIndex];fullPhoto.src='/assets/'+photo.src;fullPhoto.alt=photo.alt;photoCaption.textContent=`${photo.caption} · ${photoIndex+1} / ${activeGallery.length}`;previousPhoto.hidden=nextPhoto.hidden=activeGallery.length<2;photoStage.classList.toggle('single',activeGallery.length<2)}
-const galleryDelay = 4200;
+const galleryDelay = () => mobileLayout.matches ? 2400 : 4200;
 let dialogTimer;
 
 function scheduleVenueDialog() {
   clearTimeout(dialogTimer);
   if (photoDialog.open && !document.hidden && !reducedMotion.matches && activeGallery.length > 1) {
-    dialogTimer = setTimeout(() => changeVenuePhoto(1), galleryDelay);
+    dialogTimer = setTimeout(() => changeVenuePhoto(1), galleryDelay());
   }
 }
 
@@ -202,7 +199,7 @@ document.querySelectorAll('.venue-photo-button').forEach(button => {
 
   function schedule() {
     clearTimeout(timer);
-    if (canPlay()) timer = setTimeout(advance, galleryDelay);
+    if (canPlay()) timer = setTimeout(advance, galleryDelay());
   }
 
   function advance() {
@@ -224,6 +221,7 @@ document.querySelectorAll('.venue-photo-button').forEach(button => {
 
   document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', schedule);
+  mobileLayout.addEventListener('change', schedule);
   photoDialog.addEventListener('close', schedule);
 
   button.addEventListener('click', () => {
@@ -242,6 +240,7 @@ document.querySelectorAll('.venue-photo-button').forEach(button => {
 
 document.addEventListener('visibilitychange', scheduleVenueDialog);
 reducedMotion.addEventListener('change', scheduleVenueDialog);
+mobileLayout.addEventListener('change', scheduleVenueDialog);
 document.querySelector('.photo-close').addEventListener('click',()=>photoDialog.close());
 previousPhoto.addEventListener('click',()=>changeVenuePhoto(-1));nextPhoto.addEventListener('click',()=>changeVenuePhoto(1));
 photoDialog.addEventListener('keydown',event=>{if(activeGallery.length<2)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();changeVenuePhoto(event.key==='ArrowRight'?1:-1)}});
