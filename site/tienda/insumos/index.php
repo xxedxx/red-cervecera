@@ -48,7 +48,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="<?= shopLive() ? 'index,follow' : 'noindex,nofollow' ?>">
 <title>Tienda cervecera | Red Cervecera</title>
-<link rel="stylesheet" href="shop.css?v=20261201-catalogo">
+<link rel="stylesheet" href="shop.css?v=20261201-glow">
 <header class="header shop-header">
   <div class="shop-brand">
     <a class="brand" href="/" aria-label="Inicio de Red Cervecera"><img src="/assets/logo.png" alt="" width="48" height="48"></a>
