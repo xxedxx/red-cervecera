@@ -30,6 +30,10 @@ $products = $db->query("SELECT id,name,category,price,image,stock,sale_unit,spli
     FROM products WHERE available=1 AND (stock IS NULL OR stock>0)
     AND (category<>'cervezas' OR price>0) ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 $metadata = array_column($catalog['products'], null, 'key');
+$catalogGroups = [];
+foreach ($products as $product) {
+    $catalogGroups[$product['category']][] = $product;
+}
 $notice = $_SESSION['notice'] ?? '';
 unset($_SESSION['notice']);
 if (!empty($_SESSION['order_prepared'])) {
@@ -44,7 +48,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="<?= shopLive() ? 'index,follow' : 'noindex,nofollow' ?>">
 <title>Tienda cervecera | Red Cervecera</title>
-<link rel="stylesheet" href="shop.css?v=20261201-cabecera">
+<link rel="stylesheet" href="shop.css?v=20261201-grupos">
 <header class="header shop-header">
   <div class="shop-brand">
     <a class="brand" href="/" aria-label="Inicio de Red Cervecera"><img src="/assets/logo.png" alt="" width="48" height="48"></a>
@@ -97,10 +101,14 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
     <div class="catalog-count"><p id="result-count" role="status"><?= count($products) ?> productos</p></div>
     <p id="no-results" hidden>No hay productos que coincidan con tu búsqueda.</p>
     <div class="products" id="products">
-      <?php foreach ($products as $index => $product):
+      <?php $index = 0; ?>
+      <?php foreach ($catalog['categories'] as $group => $category):
+          if (empty($catalogGroups[$group])) continue;
+      ?>
+      <h2 class="category-heading" data-category-heading="<?= e($group) ?>"><?= e($category) ?></h2>
+      <?php foreach ($catalogGroups[$group] as $product):
           $byWeight = $product['split_weight'] === 1;
           $name = displayProductName($product['name'], $byWeight);
-          $category = $catalog['categories'][$product['category']] ?? '';
           $details = $metadata[$product['id']] ?? [];
           $style = $details['style'] ?? '';
           $abv = $details['abv'] ?? '';
@@ -124,7 +132,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
           <button class="add" type="button" aria-label="Agregar <?= e($name) ?>">Agregar</button>
         </div>
       </article>
-      <?php endforeach ?>
+      <?php $index++; endforeach; endforeach ?>
     </div>
   </section>
   <aside id="cart-panel" class="cart" aria-labelledby="cart-title">
@@ -173,5 +181,5 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
     <button class="checkout" type="submit" <?= $whatsappConfigured ? '' : 'disabled' ?>>Continuar a Whatsapp</button>
   </form>
 </dialog>
-<script src="shop.js?v=20261201-imagenes" defer></script>
+<script src="shop.js?v=20261201-grupos" defer></script>
 </html>

@@ -161,6 +161,7 @@ function updateFilterPanel() {
 
 const search = byId('search');
 const productGrid = byId('products');
+const categoryHeadings = [...productGrid.querySelectorAll('[data-category-heading]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let categoryAnimations = [];
 
@@ -240,11 +241,18 @@ function filter() {
   const min = byId('price-min').valueAsNumber * 100;
   const max = byId('price-max').valueAsNumber * 100;
   let visible = 0;
+  const visibleCategories = new Set();
   for (const { card, keywords } of searchableCards) {
     const { stock, price, category: group } = card.dataset;
     card.hidden = !terms.every(term => keywords.includes(term)) || (!!category && group !== category) ||
       (requireStock && Number(stock) < 1) || Number(price) < min || Number(price) > max;
-    if (!card.hidden) visible++;
+    if (!card.hidden) {
+      visible++;
+      visibleCategories.add(group);
+    }
+  }
+  for (const heading of categoryHeadings) {
+    heading.hidden = Boolean(category) || !visibleCategories.has(heading.dataset.categoryHeading);
   }
   byId('result-count').textContent = visible === 1 ? '1 producto' : visible + ' productos';
   const empty = byId('no-results');
@@ -259,7 +267,10 @@ function sortProducts() {
   const direction = sort === 'price-asc' ? 1 : sort === 'price-desc' ? -1 : 0;
   const compare = (a, b) => direction * (a.dataset.price - b.dataset.price) ||
     sortName.compare(a.dataset.name, b.dataset.name);
-  productGrid.append(...[...cards].sort(compare));
+  const sorted = [...cards].sort(compare);
+  for (const heading of categoryHeadings) {
+    productGrid.append(heading, ...sorted.filter(card => card.dataset.category === heading.dataset.categoryHeading));
+  }
 }
 
 function addProduct(id, amount) {
