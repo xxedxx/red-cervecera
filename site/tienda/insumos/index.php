@@ -51,7 +51,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
 <link rel="icon" href="/favicon.ico?v=red-1" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="shop.css?v=20261201-busqueda-carrito">
+<link rel="stylesheet" href="shop.css?v=20261201-foto-carrito">
 <header class="header shop-header">
   <div class="shop-brand">
     <a class="brand" href="/" aria-label="Inicio de Red Cervecera"><img src="/assets/logo.png" alt="" width="48" height="48"></a>
@@ -186,5 +186,5 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
     <button class="checkout" type="submit" <?= $whatsappConfigured ? '' : 'disabled' ?>>Continuar a Whatsapp</button>
   </form>
 </dialog>
-<script src="shop.js?v=20261201-resumen" defer></script>
+<script src="shop.js?v=20261201-foto-carrito" defer></script>
 </html>

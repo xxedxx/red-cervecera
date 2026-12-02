@@ -46,9 +46,11 @@ function element(tag, className, text) {
 
 function cartLine(id, quantity, item) {
   const line = element('div', 'cart-line');
+  const media = element('div', 'cart-media');
   const image = element('img', 'cart-thumb');
   image.src = item.image;
   image.alt = '';
+  media.append(image);
   const detail = element('div', 'cart-detail');
   const heading = element('div', 'cart-item-heading');
   const remove = element('button', 'cart-remove', '×');
@@ -85,7 +87,7 @@ function cartLine(id, quantity, item) {
   const price = element('strong', 'cart-line-price', money(lineAmount(item, quantity)));
   row.append(field, price);
   detail.append(heading, row);
-  line.append(image, detail);
+  line.append(media, detail);
   return line;
 }
 
