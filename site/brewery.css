@@ -102,7 +102,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(transparent, #101113 9%);
+      background: linear-gradient(transparent, #0b0b0a 9%);
       animation: footer-unveil auto cubic-bezier(.65, 0, .76, 1) both;
       animation-timeline: --footer-view;
       animation-range: entry 0% entry 100%;
@@ -911,18 +911,26 @@ html.landing {
 
 /* Black surfaces keep the photography and the label colors in focus. */
 html.landing{background:var(--red-black);color-scheme:dark}
-.landing body,.landing-content,.landing :is(.brewery-story,.locations,.food,.reviews){background:var(--red-black);color:var(--red-cream)}
-.site-header,.landing .plan,.landing .site-footer{background:#101113;color:var(--red-cream)}
+.landing body,.landing-content{background:var(--red-black);color:var(--red-cream)}
+.landing .brewery-story{background:var(--cream);color:var(--ink)}
+.landing .locations{background:linear-gradient(180deg,#070707,#101010)}
+.landing .food{background:linear-gradient(180deg,#101010,#151311)}
+.landing .reviews{background:linear-gradient(180deg,#101011,#131416)}
+.site-header{background:#101113;color:var(--red-cream)}
+.landing .plan{background:linear-gradient(180deg,#131416,#171512);color:var(--red-cream)}
+.landing .site-footer{background:#0b0b0a;color:var(--red-cream)}
 .site-header,.site-header .brand span,.landing .food-heading,.landing .review-reservation,.landing .venue-content{border-color:var(--red-line)}
 .site-header.is-compact{box-shadow:0 4px 20px #0008}
 .site-header nav a[aria-current="location"]:not(.button),.site-header nav>a:not(.button):hover{color:var(--red-blue);text-decoration-color:var(--red-blue)}
-.site-header nav .nav-actions a[href="#reservas"]{background:var(--red-scarlet);border-color:var(--red-scarlet);color:var(--red-ink)}
-.site-header nav .nav-actions a[href="#reservas"]:hover{background:#ff6376;border-color:#ff6376}
+.site-header nav .nav-actions a[href="#reservas"]{background:transparent;border-color:var(--red-yellow);color:var(--red-yellow)}
+.site-header nav .nav-actions a[href="#reservas"]:hover,.site-header nav .nav-actions a[href="#reservas"][aria-current="location"]{background:#d7c56018}
 .landing :is(a,button,input,select,textarea):focus-visible{outline-color:var(--red-blue)}
 .landing .text-link:hover{color:var(--red-yellow)}
-.landing .story-copy .text-link,.landing .venue-actions .text-link,.landing .maquila-email{color:var(--red-blue)}
+.landing .venue-actions .text-link,.landing .maquila-email{color:var(--red-blue)}
 .landing .section-label,.landing .events-copy>.section-label,.landing .booking-eyebrow,.landing .site-footer h2{color:var(--red-yellow)}
-.landing .story-copy>p:not(.story-lead),.landing .story-photo figcaption,.landing .locations .section-heading p,.landing .venue p,.landing .food-photo p,.landing .food-heading p,.landing .reviews-bottom>p{color:var(--red-muted)}
+.landing .brewery-story .section-label,.landing .story-copy .text-link:hover{color:#7a581f}
+.landing .brewery-story a:focus-visible{outline-color:#7a581f}
+.landing .locations .section-heading p,.landing .venue p,.landing .food-photo p,.landing .food-heading p,.landing .reviews-bottom>p{color:var(--red-muted)}
 .landing .venue p span{color:var(--red-cream)}
 .landing .venue-label{background:#21343b;color:#aee4f5}
 .landing .venue-reserve,.landing .review-reservation .button{background:var(--red-yellow);border-color:var(--red-yellow);color:var(--red-ink)}
