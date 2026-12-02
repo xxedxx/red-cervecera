@@ -54,8 +54,11 @@ button:disabled{cursor:default;opacity:.5}
 .brand img{object-fit:contain}
 .header{background:#f9f4e9}
 .header nav a{font-size:.875rem;text-underline-offset:4px}
-.catalog h1{font:400 clamp(2.35rem,4.5vw,4.1rem)/1.08 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
-.catalog-count{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+.shop-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.shop-brand .brand{flex:none}
+.shop-brand h1{font:400 clamp(1.25rem,2vw,1.6rem)/1.12 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em}
+.catalog-intro{color:#544d3d}
+.catalog-count{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 #result-count{margin:0;font-size:.88rem}
 .products{gap:16px}
 .product{border-radius:12px}
@@ -170,7 +173,8 @@ button:disabled{cursor:default;opacity:.5}
 body:has(#product-dialog[open]){overflow:hidden}
 @media(max-width:760px){
   .shop-header{grid-template-columns:minmax(0,1fr) max-content;gap:7px 12px;padding:8px 14px 11px}
-  .shop-header .brand{font-size:.82rem}
+  .shop-brand{gap:8px}
+  .shop-brand h1{font-size:1.05rem}
   .shop-header .brand img{width:34px;height:34px}
   .shop-search{grid-column:1/-1;grid-row:2}
   .shop-search input{font-size:16px}

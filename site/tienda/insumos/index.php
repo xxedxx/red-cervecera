@@ -44,9 +44,12 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="<?= shopLive() ? 'index,follow' : 'noindex,nofollow' ?>">
 <title>Tienda cervecera | Red Cervecera</title>
-<link rel="stylesheet" href="shop.css?v=20261201-categorias">
+<link rel="stylesheet" href="shop.css?v=20261201-cabecera">
 <header class="header shop-header">
-  <div><a class="brand" href="/"><img src="https://www.redcervecera.com/assets/logo.png" alt="" width="48" height="48"> Red Cervecera</a></div>
+  <div class="shop-brand">
+    <a class="brand" href="/" aria-label="Inicio de Red Cervecera"><img src="/assets/logo.png" alt="" width="48" height="48"></a>
+    <h1 id="shop-title">Tienda cervecera</h1>
+  </div>
   <div class="shop-search" role="search">
     <label class="sr-only" for="search">Buscar en la tienda</label>
     <?= filterIcon('search') ?><input id="search" type="search" autocomplete="off" aria-controls="products" placeholder="Busca maltas, lúpulos, cervezas…">
@@ -89,8 +92,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
     </details>
   </aside>
   <section class="catalog" aria-labelledby="shop-title">
-    <h1 id="shop-title">Tienda cervecera</h1>
-    <p>Maltas, lúpulos, levaduras y equipos para elaborar tu cerveza.</p>
+    <p class="catalog-intro">Maltas, lúpulos, levaduras y equipos para elaborar tu cerveza.</p>
     <?php if ($notice): ?><p class="notice" role="alert"><?= e($notice) ?></p><?php endif ?>
     <div class="catalog-count"><p id="result-count" role="status"><?= count($products) ?> productos</p></div>
     <p id="no-results" hidden>No hay productos que coincidan con tu búsqueda.</p>
