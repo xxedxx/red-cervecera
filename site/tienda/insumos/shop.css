@@ -57,7 +57,6 @@ button:disabled{cursor:default;opacity:.5}
 .shop-brand{display:flex;align-items:center;gap:12px;min-width:0}
 .shop-brand .brand{flex:none}
 .shop-brand h1{font:400 clamp(1.25rem,2vw,1.6rem)/1.12 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em}
-.catalog-intro{color:#544d3d}
 .catalog-count{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 #result-count{margin:0;font-size:.88rem}
 .products{gap:16px}
