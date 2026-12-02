@@ -94,13 +94,14 @@ $_SESSION['order_prepared'] = true;
 <!doctype html>
 <html lang="es-PE">
 <meta charset="utf-8">
+<meta name="theme-color" content="#070707">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Pedido de insumos | Red Cervecera</title>
 <link rel="icon" href="/favicon.ico?v=red-1" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="shop.css?v=20261202-paleta">
 <main class="admin">
   <h1>Pedido <?= e($order['id']) ?></h1>
   <p>Abre WhatsApp y envía tu solicitud para que el equipo confirme disponibilidad y entrega.</p>

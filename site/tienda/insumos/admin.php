@@ -158,13 +158,14 @@ $readLines = $db->prepare('SELECT name,quantity,by_weight FROM order_lines WHERE
 <!doctype html>
 <html lang="es-PE">
 <meta charset="utf-8">
+<meta name="theme-color" content="#070707">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Administración de insumos | Red Cervecera</title>
 <link rel="icon" href="/favicon.ico?v=red-1" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="shop.css?v=20261202-paleta">
 <header class="header"><a href="index.php">Volver a la tienda</a>
 <?php if ($staff): ?><form method="post"><?= csrfField() ?><button name="action" value="logout">Salir</button></form><?php endif ?></header>
 <main class="admin">

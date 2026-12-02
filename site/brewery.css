@@ -102,7 +102,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(#15131000, #151310 9%);
+      background: linear-gradient(transparent, #101113 9%);
       animation: footer-unveil auto cubic-bezier(.65, 0, .76, 1) both;
       animation-timeline: --footer-view;
       animation-range: entry 0% entry 100%;
@@ -908,3 +908,51 @@ html.landing {
 }
 
 .venue-photo-button > span { z-index: 1; }
+
+/* Black surfaces keep the photography and the label colors in focus. */
+html.landing{background:var(--red-black);color-scheme:dark}
+.landing body,.landing-content,.landing :is(.brewery-story,.locations,.food,.reviews){background:var(--red-black);color:var(--red-cream)}
+.site-header,.landing .plan,.landing .site-footer{background:#101113;color:var(--red-cream)}
+.site-header,.site-header .brand span,.landing .food-heading,.landing .review-reservation,.landing .venue-content{border-color:var(--red-line)}
+.site-header.is-compact{box-shadow:0 4px 20px #0008}
+.site-header nav a[aria-current="location"]:not(.button),.site-header nav>a:not(.button):hover{color:var(--red-blue);text-decoration-color:var(--red-blue)}
+.site-header nav .nav-actions a[href="#reservas"]{background:var(--red-scarlet);border-color:var(--red-scarlet);color:var(--red-ink)}
+.site-header nav .nav-actions a[href="#reservas"]:hover{background:#ff6376;border-color:#ff6376}
+.landing :is(a,button,input,select,textarea):focus-visible{outline-color:var(--red-blue)}
+.landing .text-link:hover{color:var(--red-yellow)}
+.landing .story-copy .text-link,.landing .venue-actions .text-link,.landing .maquila-email{color:var(--red-blue)}
+.landing .section-label,.landing .events-copy>.section-label,.landing .booking-eyebrow,.landing .site-footer h2{color:var(--red-yellow)}
+.landing .story-copy>p:not(.story-lead),.landing .story-photo figcaption,.landing .locations .section-heading p,.landing .venue p,.landing .food-photo p,.landing .food-heading p,.landing .reviews-bottom>p{color:var(--red-muted)}
+.landing .venue p span{color:var(--red-cream)}
+.landing .venue-label{background:#21343b;color:#aee4f5}
+.landing .venue-reserve,.landing .review-reservation .button{background:var(--red-yellow);border-color:var(--red-yellow);color:var(--red-ink)}
+.landing .venue-reserve:hover,.landing .review-reservation .button:hover{background:var(--red-yellow-hover)}
+.landing .venue-photo-button>span{background:#141517e8;color:var(--red-cream)}
+.landing .ticker{background:#101113;border-color:#61572c}
+.landing .events{background-color:var(--red-black)}
+.landing .review-track .review{background:var(--red-surface);border-color:var(--red-line);color:var(--red-cream);box-shadow:none}
+.landing .review-person h3,.landing .review-track .review-summary{color:var(--red-cream)}
+.landing .review-person>div>span,.landing .review-stars b,.landing .review-track .review-source,.landing .review-track .review:first-child .review-source,.landing #review-position{color:var(--red-muted)}
+.landing .review-track .review-source{border-color:var(--red-line)}
+.landing .review-photo-link small,.landing .review-source a{color:#85cfe8}
+.landing .review-controls .carousel-button{background:var(--red-surface);border-color:#64666b;color:var(--red-cream)}
+.landing .review-controls .carousel-button:hover{background:var(--red-raised)}
+.landing .review-dot{color:#898782}
+.landing .review-dot:hover,.landing .review-dot[aria-current=true]{color:var(--red-yellow)}
+#booking-form{background:var(--red-surface);color:var(--red-cream);border:1px solid var(--red-line)}
+#booking-form .booking-note{color:var(--red-muted)}
+.landing .fields :is(input,select,textarea),.landing .booking-date-preview{background:var(--red-raised);color:var(--red-cream);border-color:#65666a}
+.landing .fields :is(input,textarea)::placeholder,.landing .fields .optional{color:var(--red-muted)}
+.landing .fields :is(input,select,textarea):focus{border-color:var(--red-blue);outline-color:var(--red-blue)}
+.landing .fields :user-invalid{border-color:var(--red-scarlet)}
+.landing .booking-status{background:#28261d;color:var(--red-yellow)}
+.landing .whatsapp-float>summary,.landing .whatsapp-float-panel{background:var(--red-surface);color:var(--red-cream);border-color:#61572c}
+.landing .whatsapp-float>summary:hover,.landing .whatsapp-float[open]>summary{background:var(--red-raised)}
+.landing .whatsapp-float-label{color:var(--red-cream)}
+.landing .whatsapp-float-panel a{border-color:var(--red-line)}
+.landing .whatsapp-float-panel a:hover{color:var(--red-blue)}
+@media(max-width:1080px){
+  .site-header nav{background:var(--red-surface);border-color:var(--red-line)}
+  .site-header .menu-button{border-color:#65666a}
+  .site-header .menu-button span{background:var(--red-cream)}
+}
