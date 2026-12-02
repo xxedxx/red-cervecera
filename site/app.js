@@ -162,7 +162,7 @@ const photoDialog=document.querySelector('.photo-dialog'),photoStage=document.qu
 const previousPhoto=document.querySelector('.photo-previous'),nextPhoto=document.querySelector('.photo-next');
 let activeGallery=[],photoIndex=0,photoOpener=null,previousBodyOverflow='';
 function renderVenuePhoto(){const photo=activeGallery[photoIndex];fullPhoto.src='/assets/'+photo.src;fullPhoto.alt=photo.alt;photoCaption.textContent=`${photo.caption} · ${photoIndex+1} / ${activeGallery.length}`;previousPhoto.hidden=nextPhoto.hidden=activeGallery.length<2;photoStage.classList.toggle('single',activeGallery.length<2)}
-const galleryDelay = () => mobileLayout.matches ? 2400 : 4200;
+const galleryDelay = () => mobileLayout.matches ? 1500 : 4200;
 let dialogTimer;
 
 function scheduleVenueDialog() {
