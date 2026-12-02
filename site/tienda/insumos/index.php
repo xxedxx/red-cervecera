@@ -105,12 +105,13 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
           $images = $details['optimizedImages'] ?? [];
           $thumb = $images[0]['path'] ?? $product['image'];
           $largeImage = $images[array_key_last($images)]['path'] ?? $thumb;
+          $imageSizes = ($index < 2 ? '' : 'auto, ') . '(max-width: 760px) 45vw, 320px';
           $imageSet = implode(', ', array_map(static fn (array $image): string => $image['path'] . ' ' . $image['width'] . 'w', $images));
           $presentation = $byWeight ? 'Venta por peso' : ($product['sale_unit'] === 'Gr' ? 'Venta por gramo' : 'Venta por unidad');
       ?>
       <article class="product" data-id="<?= e($product['id']) ?>" data-name="<?= e($name) ?>" data-category="<?= e($product['category']) ?>" data-price="<?= e($product['price']) ?>" data-stock="<?= e($product['stock']) ?>" data-weight="<?= (int) $byWeight ?>" data-unit="<?= e($product['sale_unit']) ?>" data-collection="<?= e($category) ?>" data-description="<?= e($details['description'] ?? '') ?>" data-style="<?= e($style) ?>" data-abv="<?= e($abv) ?>" data-presentation="<?= e($presentation) ?>" data-detail-image="<?= e($largeImage) ?>">
         <button class="product-link" type="button" aria-haspopup="dialog" aria-label="Ver ficha de <?= e($name) ?>">
-          <span class="product-photo"><img src="<?= e($thumb) ?>" <?php if (count($images) > 1): ?>srcset="<?= e($imageSet) ?>" sizes="auto, (max-width: 760px) 45vw, 320px"<?php endif ?> alt="" width="320" height="240" <?= $index < 2 ? 'loading="eager"' : 'loading="lazy"' ?> decoding="async"><span class="product-detail-symbol" aria-hidden="true">+</span></span>
+          <span class="product-photo"><img src="<?= e($thumb) ?>" <?php if (count($images) > 1): ?>srcset="<?= e($imageSet) ?>" sizes="<?= e($imageSizes) ?>"<?php endif ?> alt="" width="320" height="240" <?= $index < 2 ? 'loading="eager"' : 'loading="lazy"' ?> decoding="async"><span class="product-detail-symbol" aria-hidden="true">+</span></span>
           <span class="product-title"><span class="product-category"><?= e($style ?: $category) ?></span><span class="product-name"><?= e($name) ?></span></span>
         </button>
         <div class="product-footer">
