@@ -208,10 +208,10 @@ async function changeCategory() {
     panel.open = false;
     panel.querySelector('summary').focus({ preventScroll: true });
   }
-  const count = byId('result-count');
-  const countTop = count.getBoundingClientRect().top;
+  const summary = byId('catalog-summary');
+  const countTop = summary.getBoundingClientRect().top;
   if (countTop < document.querySelector('.shop-header').getBoundingClientRect().bottom || countTop > innerHeight - 120) {
-    count.scrollIntoView({ block: 'start', behavior: 'instant' });
+    summary.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   if (reducedMotion.matches || typeof productGrid.animate !== 'function') {
     filter();
@@ -235,7 +235,8 @@ const searchableCards = cards.map(card => {
 });
 
 function filter() {
-  const terms = normalize(search.value.trim()).split(/\s+/);
+  const query = search.value.trim();
+  const terms = normalize(query).split(/\s+/);
   const category = filters.elements.category.value;
   const requireStock = byId('availability').value === 'verified';
   const min = byId('price-min').valueAsNumber * 100;
@@ -254,10 +255,13 @@ function filter() {
   for (const heading of categoryHeadings) {
     heading.hidden = Boolean(category) || !visibleCategories.has(heading.dataset.categoryHeading);
   }
+  const selected = filters.querySelector('input[name="category"]:checked');
+  const context = category ? selected.closest('label').textContent.trim() : 'Todos los productos';
+  byId('catalog-context').textContent = query ? 'Resultados de búsqueda' : context;
   byId('result-count').textContent = visible === 1 ? '1 producto' : visible + ' productos';
   const empty = byId('no-results');
   empty.hidden = visible !== 0;
-  empty.textContent = category === 'cervezas' && !search.value.trim() && !cards.some(card => card.dataset.category === 'cervezas')
+  empty.textContent = category === 'cervezas' && !query && !cards.some(card => card.dataset.category === 'cervezas')
     ? 'Aún no hay cervezas para pedir desde la tienda.'
     : 'No hay productos que coincidan con los filtros.';
 }

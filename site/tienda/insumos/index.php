@@ -48,7 +48,7 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="<?= shopLive() ? 'index,follow' : 'noindex,nofollow' ?>">
 <title>Tienda cervecera | Red Cervecera</title>
-<link rel="stylesheet" href="shop.css?v=20261201-glow">
+<link rel="stylesheet" href="shop.css?v=20261201-resumen">
 <header class="header shop-header">
   <div class="shop-brand">
     <a class="brand" href="/" aria-label="Inicio de Red Cervecera"><img src="/assets/logo.png" alt="" width="48" height="48"></a>
@@ -97,7 +97,10 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
   </aside>
   <section class="catalog" aria-labelledby="shop-title">
     <?php if ($notice): ?><p class="notice" role="alert"><?= e($notice) ?></p><?php endif ?>
-    <div class="catalog-count"><p id="result-count" role="status"><?= count($products) ?> productos</p></div>
+    <div class="catalog-summary" id="catalog-summary">
+      <h2 id="catalog-context">Todos los productos</h2>
+      <p id="result-count" role="status"><?= count($products) ?> <?= count($products) === 1 ? 'producto' : 'productos' ?></p>
+    </div>
     <p id="no-results" hidden>No hay productos que coincidan con tu búsqueda.</p>
     <div class="products" id="products">
       <?php $index = 0; ?>
@@ -180,5 +183,5 @@ $whatsappConfigured = preg_match('/^[1-9]\d{7,14}$/D', shopWhatsApp()) === 1;
     <button class="checkout" type="submit" <?= $whatsappConfigured ? '' : 'disabled' ?>>Continuar a Whatsapp</button>
   </form>
 </dialog>
-<script src="shop.js?v=20261201-grupos" defer></script>
+<script src="shop.js?v=20261201-resumen" defer></script>
 </html>
