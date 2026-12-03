@@ -2,7 +2,7 @@ const siteHeader = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('#navigation');
 const hero = document.querySelector('.hero');
-const curtainEdge = document.querySelector('.ticker');
+const landingContent = document.querySelector('.landing-content');
 const whatsappFloat = document.querySelector('.whatsapp-float');
 const mobileLayout = matchMedia('(max-width: 760px)');
 const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
@@ -23,7 +23,7 @@ function updateLandingHeader() {
   siteHeader.classList.toggle('is-compact', scrollY > threshold);
 
   const headerBottom = siteHeader.offsetHeight;
-  const heroInView = curtainEdge.getBoundingClientRect().top > headerBottom;
+  const heroInView = landingContent.getBoundingClientRect().top > headerBottom;
 
   // Ignore scroll shifts caused by the 20% height change.
   if (!mobileLayout.matches || heroInView || scrollY <= 20 || navigation.classList.contains('open')) {
