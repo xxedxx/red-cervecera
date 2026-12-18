@@ -172,8 +172,15 @@ const reveal = new IntersectionObserver(entries => {
     entry.target.classList.add('reveal');
     reveal.unobserve(entry.target);
   }
+}, {rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.block h2, .special, #agenda img, #bar, .beer, #agenda li').forEach(element => {
+  if (element.matches('.beer, li')) {
+    const siblings = [...element.parentElement.children];
+    const index = siblings.indexOf(element);
+    element.style.setProperty('--delay', (index % 6) * 65 + 'ms');
+  }
+  reveal.observe(element);
 });
-document.querySelectorAll('.block h2, .special, #agenda img').forEach(element => reveal.observe(element));
 
 const nearbyControls = document.querySelectorAll('main a, main button, footer a, footer button');
 const chat = get('#chat');
