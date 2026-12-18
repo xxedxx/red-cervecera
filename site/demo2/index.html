@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#11110f">
   <title>RED Cervecera · Barranco, Lima</title>
+  <link rel="preload" as="image" href="/assets/logo.png" fetchpriority="high">
   <link rel="icon" href="/assets/favicon-48.png">
   <link rel="stylesheet" href="./red.css">
   <script defer src="./red.js"></script>
@@ -13,8 +14,8 @@
 <body>
 <dialog id="age" aria-labelledby="question">
   <div class="check">
-    <img src="/assets/logo.png" width="94" height="94" alt="RED Cervecera">
-    <h2 id="question">¿Tienes 18 años<br>o más?</h2>
+    <img src="/assets/logo.png" fetchpriority="high" width="94" height="94" alt="RED Cervecera">
+    <h2 id="question">¿Tienes 18 años o más?</h2>
     <div class="actions"><button class="pill" id="yes">Sí, entrar</button><button class="pill outline" id="no">No</button></div>
     <button hidden id="again">Volver a la pregunta ↗</button>
     <small>Tomar bebidas alcohólicas en exceso es dañino.</small>
@@ -33,7 +34,7 @@
 <main>
   <section id="inicio">
     <div class="slides" aria-hidden="true">
-      <img src="./foto-0.jpeg" alt="" fetchpriority="high" class="active">
+      <img src="./foto-0.jpeg" alt="" class="active">
       <img src="./foto-5.webp" alt="">
       <img src="/assets/locales/barranco-billar.webp" alt="">
     </div>
