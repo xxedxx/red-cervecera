@@ -142,9 +142,10 @@ function carousel(container, delay, update) {
   document.addEventListener('visibilitychange', schedule);
   info.addEventListener('close', schedule);
   reduced.addEventListener('change', schedule);
+  const swipeTarget = container.closest("#inicio") || container;
   let start;
-  container.addEventListener('touchstart', event => start = event.touches[0].clientX, {passive:true});
-  container.addEventListener('touchend', event => {
+  swipeTarget.addEventListener('touchstart', event => start = event.touches[0].clientX, {passive:true});
+  swipeTarget.addEventListener('touchend', event => {
     const distance = start - event.changedTouches[0].clientX;
     if (Math.abs(distance) > 50) go(current + Math.sign(distance));
   });
@@ -169,6 +170,7 @@ const reveal = new IntersectionObserver(entries => {
 });
 document.querySelectorAll('.block h2, .special, #agenda img').forEach(element => reveal.observe(element));
 
+const nearbyControls = document.querySelectorAll('main a, main button, footer a, footer button');
 const chat = get('#chat');
 const heroSection = get('#inicio');
 const navLinks = [...navigation.querySelectorAll('a[href^="#"]')];
@@ -181,7 +183,7 @@ function updateNavigation() {
     link.classList.toggle('current', rect.top <= line && rect.bottom > line);
   }
   const box = chat.getBoundingClientRect();
-  const obstructed = [...document.querySelectorAll('main a, main button, footer a, footer button')].some(control => {
+  const obstructed = [...nearbyControls].some(control => {
     const rect = control.getBoundingClientRect();
     return rect.right > box.left - 4 && rect.bottom > box.top - 4 && rect.top < box.bottom + 4;
   });
