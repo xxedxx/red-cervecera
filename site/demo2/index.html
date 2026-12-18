@@ -8,8 +8,8 @@
   <title>RED Cervecera · Barranco, Lima</title>
   <link rel="preload" as="image" href="/assets/logo.png" fetchpriority="high">
   <link rel="icon" href="/assets/favicon-48.png">
-  <link rel="stylesheet" href="./red.css?v=video1">
-  <script defer src="./red.js?v=video1"></script>
+  <link rel="stylesheet" href="./red.css?v=unveil1">
+  <script defer src="./red.js?v=unveil1"></script>
 </head>
 <body>
 <dialog id="age" aria-labelledby="question">
@@ -31,14 +31,15 @@
   </nav>
   <button class="pill" data-modal="reserva">Reserva</button>
 </header>
-<main>
-  <section id="inicio">
+<main id="inicio">
+  <section class="hero">
     <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
     <div class="intro">
       <h1>Cerveza fresca.<br>Música que conecta.<br><em>Suena a RED.</em></h1>
       <div class="actions"><button class="pill" data-modal="reserva">Reserva <span>↗</span></button><a href="#rotacion">Ver cervezas ↓</a></div>
     </div>
   </section>
+  <div class="curtain">
   <div class="status"><span>Mar–sáb · 16:00 a 03:00</span><a class="map">Barranco · Bolognesi 721 ↗</a></div>
   <section class="block" id="rotacion">
     <div class="heading"><h2>En rotación</h2><a href="https://business.untappd.com/prints/45328.pdf" target="_blank" rel="noopener">Carta de barril ↗</a></div>
@@ -84,6 +85,7 @@
     <div class="soon"><h3>Miraflores</h3><span>Próximamente</span><a href="https://wa.me/51970738207?text=Hola%20RED%2C%20av%C3%ADsenme%20cuando%20abra%20Miraflores.">Avísame ↗</a></div>
     <button class="line" data-modal="historia">Conoce más de nosotros ＋</button>
   </section>
+  </div>
 </main>
 <footer>
   <a class="brand" href="#inicio"><img src="/assets/logo.png" alt="" width="48" height="48">RED Cervecera</a>

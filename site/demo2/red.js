@@ -16,7 +16,7 @@ function loadFilm() {
   film.poster = base + '-poster.jpg';
   film.muted = true;
   film.src = base + '.mp4';
-  film.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+  if (!film.closest('.covered')) film.play().catch(() => {}); // Keep the poster if autoplay is blocked.
 }
 function enter() {
   page.hidden = false;
@@ -177,11 +177,20 @@ document.querySelectorAll('.block h2, .special, #agenda img').forEach(element =>
 
 const nearbyControls = document.querySelectorAll('main a, main button, footer a, footer button');
 const chat = get('#chat');
-const heroSection = get('#inicio');
+const heroSection = get('.hero');
+const curtain = get('.curtain');
+const header = get('header');
+let lastVisible;
 const navLinks = [...navigation.querySelectorAll('a[href^="#"]')];
 function updateNavigation() {
-  const heroVisible = heroSection.getBoundingClientRect().bottom > 80;
-  heroSection.classList.toggle('visible', heroVisible);
+  const heroVisible = curtain.getBoundingClientRect().top > header.getBoundingClientRect().bottom;
+  if (lastVisible !== heroVisible) {
+    lastVisible = heroVisible;
+    heroSection.classList.toggle('visible', heroVisible);
+    heroSection.classList.toggle('covered', !heroVisible);
+    if (!heroVisible) film.pause();
+    else if (film.paused && film.src) film.play().catch(() => {});
+  }
   const line = innerHeight * .36;
   for (const link of navLinks) {
     const rect = get(link.hash).getBoundingClientRect();
