@@ -9,9 +9,20 @@ const whatsapp = text => 'https://wa.me/51946221482?text=' + encodeURIComponent(
 const navigation = get('#nav');
 const toggle = get('#toggle');
 
+const film = get('#inicio video');
+const portrait = matchMedia('(max-width: 1000px)');
+function loadFilm() {
+  const base = portrait.matches ? '/assets/hero-reels-mobile-barranco' : '/assets/hero-reels-triptych-barranco';
+  film.poster = base + '-poster.jpg';
+  film.muted = true;
+  film.src = base + '.mp4';
+  film.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+}
 function enter() {
   page.hidden = false;
   age.close();
+  loadFilm();
+  portrait.addEventListener("change", loadFilm);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 let verified = false;
@@ -142,20 +153,14 @@ function carousel(container, delay, update) {
   document.addEventListener('visibilitychange', schedule);
   info.addEventListener('close', schedule);
   reduced.addEventListener('change', schedule);
-  const swipeTarget = container.closest("#inicio") || container;
   let start;
-  swipeTarget.addEventListener('touchstart', event => start = event.touches[0].clientX, {passive:true});
-  swipeTarget.addEventListener('touchend', event => {
+  container.addEventListener('touchstart', event => start = event.touches[0].clientX, {passive:true});
+  container.addEventListener('touchend', event => {
     const distance = start - event.changedTouches[0].clientX;
     if (Math.abs(distance) > 50) go(current + Math.sign(distance));
   });
   return {go, step: direction => go(current + direction)};
 }
-const dots = document.querySelectorAll('.dots button');
-const hero = carousel(get('#inicio .slides'), () => 6000, index => {
-  dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
-});
-dots.forEach((dot, i) => dot.onclick = () => hero.go(i));
 const bar = carousel(get('#bar'), () => innerWidth <= 760 ? 1500 : 4200, (index, alt) => {
   get('#caption').textContent = `0${index + 1} / 04 · ${alt}`;
 });

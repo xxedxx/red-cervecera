@@ -41,15 +41,10 @@ nav details div>*{text-align:left;padding-block:12px}
 .slides{position:relative;overflow:hidden}
 .slides img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s,transform 7s;transform:scale(1.045)}
 .slides .active{opacity:1;transform:scale(1)}
-#inicio .slides{position:absolute;inset:0 0 0 34%;z-index:-2}
-#inicio .slides img:first-child{object-position:center 64%}
-#inicio:before{pointer-events:none;content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink) 33%,#10100fd9 41%,transparent 72%),linear-gradient(0deg,#08070688,transparent 32%)}
+#inicio video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 57%;pointer-events:none}
+#inicio:before{pointer-events:none;content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080807e6,#080807ab 41%,#08080725 78%),linear-gradient(0deg,#08070688,transparent 32%)}
 h1{font-size:clamp(66px,min(6.7vw,10.8svh),108px);line-height:1.01}
 em{font-style:normal;color:var(--gold)}
-.dots{position:absolute;bottom:16px;right:var(--edge);display:flex}
-.dots button{width:38px;display:grid;place-items:center}
-.dots button:before{content:'';width:30px;height:3px;background:#ffffff69}
-.dots [aria-pressed=true]:before{background:var(--gold)}
 .status,.heading{justify-content:space-between}
 .status{padding-block:21px;border-block:1px solid var(--line);background:#191916}
 .status a{font:inherit}
@@ -142,11 +137,8 @@ input,select{display:block;color:inherit;font:16px Inter,sans-serif;min-height:4
  .check{margin:40px var(--edge) max(36px,9svh);align-self:end}.check .actions{gap:12px}.check .pill{min-width:116px}
  .check h2{font-size:15vw}
  #inicio{align-items:end;min-height:74svh;padding-bottom:76px}
- #inicio .slides{left:0}
  #inicio:before{background:linear-gradient(0deg,#0d0d0ef5 6%,#0d0d0e90 56%,#0d0d0e15)}
- #inicio .slides img:first-child{object-position:center 50%}
  h1{font-size:10.7vw}
- .dots{left:var(--edge);right:auto;bottom:10px}
  .status{align-items:start;flex-direction:column;gap:4px;padding-block:15px}
  .status span:before{display:none}
  #beers{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin-top:30px}

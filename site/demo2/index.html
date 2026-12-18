@@ -8,8 +8,8 @@
   <title>RED Cervecera · Barranco, Lima</title>
   <link rel="preload" as="image" href="/assets/logo.png" fetchpriority="high">
   <link rel="icon" href="/assets/favicon-48.png">
-  <link rel="stylesheet" href="./red.css">
-  <script defer src="./red.js"></script>
+  <link rel="stylesheet" href="./red.css?v=video1">
+  <script defer src="./red.js?v=video1"></script>
 </head>
 <body>
 <dialog id="age" aria-labelledby="question">
@@ -33,17 +33,10 @@
 </header>
 <main>
   <section id="inicio">
-    <div class="slides" aria-hidden="true">
-      <img src="./foto-0.jpeg" alt="" class="active">
-      <img src="./foto-5.webp" alt="">
-      <img src="/assets/locales/barranco-billar.webp" alt="">
-    </div>
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
     <div class="intro">
       <h1>Cerveza fresca.<br>Música que conecta.<br><em>Suena a RED.</em></h1>
       <div class="actions"><button class="pill" data-modal="reserva">Reserva <span>↗</span></button><a href="#rotacion">Ver cervezas ↓</a></div>
-    </div>
-    <div class="dots" aria-label="Fotos de portada">
-      <button aria-label="Cerveza fresca" aria-pressed="true"></button><button aria-label="Música en vivo" aria-pressed="false"></button><button aria-label="Billar" aria-pressed="false"></button>
     </div>
   </section>
   <div class="status"><span>Mar–sáb · 16:00 a 03:00</span><a class="map">Barranco · Bolognesi 721 ↗</a></div>
