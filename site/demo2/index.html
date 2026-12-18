@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#11110f">
+  <title>RED Cervecera · Barranco, Lima</title>
+  <link rel="icon" href="/assets/favicon-48.png">
+  <link rel="stylesheet" href="./red.css">
+  <script defer src="./red.js"></script>
+</head>
+<body>
+<dialog id="age" aria-labelledby="question">
+  <div class="check">
+    <img src="/assets/logo.png" width="94" height="94" alt="RED Cervecera">
+    <h2 id="question">¿Tienes 18 años<br>o más?</h2>
+    <div class="actions"><button class="pill" id="yes">Sí, entrar</button><button class="pill outline" id="no">No</button></div>
+    <button hidden id="again">Volver a la pregunta ↗</button>
+    <small>Tomar bebidas alcohólicas en exceso es dañino.</small>
+  </div>
+</dialog>
+<div id="page" hidden>
+<header>
+  <a class="brand" href="#inicio"><img src="/assets/logo.png" alt="" width="46" height="46">RED Cervecera</a>
+  <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menú"><i></i><i></i></button>
+  <nav id="nav">
+    <a href="#rotacion">Cervezas</a><a href="#agenda">Agenda</a><a href="#bares">Visítanos</a>
+    <details><summary>Otros servicios</summary><div><button data-modal="maquila">Maquila</button><a href="/cursos">Cursos</a><a href="/tienda/insumos/">Tienda de insumos ↗</a></div></details>
+  </nav>
+  <button class="pill" data-modal="reserva">Reserva</button>
+</header>
+<main>
+  <section id="inicio">
+    <div class="slides" aria-hidden="true">
+      <img src="./foto-0.jpeg" alt="" fetchpriority="high" class="active">
+      <img src="./foto-5.webp" alt="">
+      <img src="/assets/locales/barranco-billar.webp" alt="">
+    </div>
+    <div class="intro">
+      <h1>Cerveza fresca.<br>Música que conecta.<br><em>Suena a RED.</em></h1>
+      <div class="actions"><button class="pill" data-modal="reserva">Reserva <span>↗</span></button><a href="#rotacion">Ver cervezas ↓</a></div>
+    </div>
+    <div class="dots" aria-label="Fotos de portada">
+      <button aria-label="Cerveza fresca" aria-pressed="true"></button><button aria-label="Música en vivo" aria-pressed="false"></button><button aria-label="Billar" aria-pressed="false"></button>
+    </div>
+  </section>
+  <div class="status"><span>Mar–sáb · 16:00 a 03:00</span><a class="map">Barranco · Bolognesi 721 ↗</a></div>
+  <section class="block" id="rotacion">
+    <div class="heading"><h2>En rotación</h2><a href="https://business.untappd.com/prints/45328.pdf" target="_blank" rel="noopener">Carta de barril ↗</a></div>
+    <div id="beers"></div>
+    <small>Latas ilustrativas · Disponibilidad variable</small>
+    <div class="special"><h3>Lado B</h3><p>Ediciones limitadas</p><a data-wa="Hola RED, ¿qué ediciones limitadas y latas tienen disponibles hoy?" class="pill">Consultar stock ↗</a></div>
+    <small>Pedidos de 9:00 a 17:00 · Entrega al día siguiente</small>
+  </section>
+  <section class="block split" id="agenda">
+    <div><h2>Esta semana suena</h2>
+      <small>Programación de ejemplo</small>
+      <ol>
+        <li><time>Jue 17 dic</time><b>Cata de Hazy IPA</b><time>19:00</time></li>
+        <li><time>Vie 18 dic</time><b>DJ en la barra</b><time>21:00</time></li>
+        <li><time>Sáb 19 dic</time><b>Banda en vivo</b><time>22:00</time></li>
+      </ol>
+      <div class="music-links">
+        <a class="line" href="https://www.instagram.com/redcerveceraperu/">Ver agenda en Instagram ↗</a>
+        <a data-wa="Hola RED, ¿me comparten la playlist de la barra?">♫ Pedir la playlist</a>
+      </div>
+    </div>
+    <img loading="lazy" src="./foto-5.webp" alt="Concierto en el bar de Barranco">
+  </section>
+  <section class="block" id="bares">
+    <div class="split">
+      <figure>
+        <div class="slides" id="bar">
+          <img loading="lazy" class="active" src="/assets/locales/barranco-salon.webp" alt="El salón">
+          <img loading="lazy" src="/assets/locales/barranco-billar.webp" alt="Billar">
+          <img loading="lazy" src="./foto-4.jpeg" alt="Los caños">
+          <img loading="lazy" src="/assets/locales/barranco-en-vivo.webp" alt="Música en vivo">
+        </div>
+        <figcaption><span id="caption">01 / 04 · El salón</span><button aria-label="Foto anterior" id="prev">←</button><button aria-label="Foto siguiente" id="next">→</button></figcaption>
+      </figure>
+      <div>
+        <h2>RED Barranco</h2>
+        <p>12 caños a pasos de la planta. Cócteles y música hasta el cierre.</p>
+        <p class="hours">Martes a sábado · 16:00 a 03:00<br><a class="map">Av. Francisco Bolognesi 721 ↗</a></p>
+        <div class="actions"><button class="pill" data-modal="reserva">Reserva ↗</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Red+Cervecera+Barranco&amp;query_place_id=ChIJLy4yXfC3BZERDGbPIube-pA">Reseñas en Google ↗</a></div>
+        <details class="reward"><summary>Tu novena lata va por la casa</summary><p>Beneficio propuesto, pendiente de confirmación. Suma ocho sellos por tus cervezas de barril o en lata y canjea una lata en el bar.</p></details>
+      </div>
+    </div>
+    <div class="soon"><h3>Miraflores</h3><span>Próximamente</span><a href="https://wa.me/51970738207?text=Hola%20RED%2C%20av%C3%ADsenme%20cuando%20abra%20Miraflores.">Avísame ↗</a></div>
+    <button class="line" data-modal="historia">Conoce más de nosotros ＋</button>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="#inicio"><img src="/assets/logo.png" alt="" width="48" height="48">RED Cervecera</a>
+  <a href="https://www.instagram.com/redcerveceraperu/">Síguenos en Instagram ↗</a>
+  <button data-modal="privacidad">Privacidad</button><button data-modal="libro">Libro de Reclamaciones</button>
+  <small>Solo para mayores de 18 años. Tomar bebidas alcohólicas en exceso es dañino.</small>
+  <a href="https://www.iawebfactory.com/">Desarrollado por IA WEB FACTORY</a>
+</footer>
+<a id="chat" aria-label="Escríbenos por WhatsApp" data-wa="Hola RED, tengo una consulta sobre Barranco."><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" fill="currentColor">
+<path fill="none" stroke="currentColor" stroke-width="2.3" d="M9.4 27.3 3 29l1.8-6.3a13 13 0 1 1 4.6 4.6Z"/>
+<path d="M11 8.7c.6-.1 1.1 0 1.4.7l1.6 3.7c.2.5-.2 1-1.3 2.2-.3.3-.3.6-.1.9a12.4 12.4 0 0 0 5.5 4.6c.5.2.8.1 1.1-.3l1.5-1.9c.3-.4.6-.4 1.1-.2l3.2 1.5c.5.3.5.5.4 1.1-.2 2.2-2.5 3.3-4.4 3.2-4.8-.5-10.5-5-12.3-9.7-.8-2.2-.1-4.3 1.1-5.4.3-.3.7-.4 1.2-.4Z"/>
+</svg></a>
+</div>
+<dialog id="info" aria-labelledby="title">
+  <button aria-label="Cerrar" id="close">×</button>
+  <div id="panel"></div>
+</dialog>
+<template id="reserva">
+  <h2 id="title">Reserva en Barranco</h2>
+  <form>
+    <label>¿Qué tienes en mente?<select name="plan"><option>Mesa</option><option>Cumpleaños</option><option>Evento privado</option><option>Evento corporativo</option></select></label>
+    <label>Tu nombre<input name="nombre" autocomplete="given-name" maxlength="70" required pattern=".*\S.*"></label>
+    <label>Personas<input name="personas" type="number" min="1" value="2" required></label>
+    <label>Fecha<input name="fecha" type="date" required></label>
+    <label>Hora<input name="hora" type="time" required></label>
+    <small>Martes a sábado, de 16:00 a 03:00. Elige la fecha de llegada. El bar confirma tu reserva por WhatsApp.</small>
+    <button class="pill">Reservemos por WhatsApp ↗</button>
+  </form>
+</template>
+<template id="historia"><img src="/assets/equipo-red-cervecera.jpg" alt="Equipo de Red Cervecera"><h2 id="title">Desde 2015</h2><p>Nacimos en Barranco y fuimos de los primeros en impulsar la cultura del craft beer en el Perú. Hoy elaboramos a metros de la barra. Si quieres probar una de la casa, empieza por nuestras Hazy IPA, jugosas y con el lúpulo por delante.</p><a class="line" href="/cursos">Aprende a hacer la tuya ↗</a></template>
+<template id="maquila"><h2 id="title">Maquila</h2><p>Elaboramos cerveza para tu marca en nuestra planta de Barranco. Cuéntanos el estilo, el volumen y la fecha que tienes en mente.</p><a class="pill" href="mailto:info@redcervecera.com?subject=Consulta%20de%20maquila">Consultar por maquila ↗</a></template>
+<template id="libro"><h2 id="title">Libro de Reclamaciones</h2><p>Solicita el libro al equipo de Barranco llamando al local.</p><a href="tel:+51946221482" class="pill">Llamar al 946 221 482</a></template>
+<template id="privacidad"><h2 id="title">Privacidad</h2><p>Guardamos tu confirmación de edad durante esta sesión. Las reservas se coordinan por WhatsApp. Puedes editar el mensaje antes de enviarlo y RED recibe los datos que compartas en el chat.</p></template>
+</body>
+</html>

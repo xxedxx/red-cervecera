@@ -25,6 +25,10 @@ if ! grep -q '^# Red Cervecera landing' "$target/.htaccess"; then
   { printf '# Red Cervecera landing\nDirectoryIndex index.html index.php\n'; cat "$target/.htaccess"; } > "$target/.htaccess.landing-new"
   mv "$target/.htaccess.landing-new" "$target/.htaccess"
 fi
+install -d "$target/demo2"
+install -m 644 "$repo/site/demo2/"*.{woff2,jpeg,webp,css,js} "$target/demo2/"
+install -m 644 "$repo/site/demo2/index.html" "$target/demo2/index.html.next"
+mv "$target/demo2/index.html.next" "$target/demo2/index.html"
 # Publish the entry point last so assets are ready before switching the home page.
 cp "$repo/site/index.html" "$target/index.html.next"
 mv "$target/index.html.next" "$target/index.html"
